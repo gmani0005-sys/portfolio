@@ -32,7 +32,7 @@ Order events stream from Event Hubs into a Databricks Lakeflow pipeline (contrac
 | 11 | [Inventory & Supplier Performance](11-supply-chain-inventory/) | [Live dashboard](https://gmani0005-sys.github.io/portfolio/11-supply-chain-inventory/) · Power BI kit | Fill rate, ABC-XYZ, excess stock, supplier OTIF |
 | 12 | [Marketing Performance & Attribution](12-marketing-attribution/) | [Live dashboard](https://gmani0005-sys.github.io/portfolio/12-marketing-attribution/) · Power BI kit | ROAS, funnel, five switchable attribution models |
 | 13 | [Shift Command app](13-shift-command-app/) | [Live app](https://gmani0005-sys.github.io/portfolio/13-shift-command-app/) · **Fabric Apps + Databricks Apps** | Operational app on the semantic model, one measure catalogue for DAX and metric views |
-| 14 | [Designed Power BI reports, reviewed](14-designed-power-bi-reports/) | **Power BI Desktop** | Four sector reports (PBIR/TMDL), plus a review of the generated DAX with fixes |
+| 14 | [Designed Power BI reports, reviewed](14-designed-power-bi-reports/) | **Power BI Desktop** | Four sector reports (PBIR/TMDL); DAX review; Plant OEE rebuilt on my own model |
 
 ---
 
@@ -66,9 +66,9 @@ A screen for the person running a production shift, built as an **app on top of 
 
 ## Designed Power BI reports, reviewed before use
 
-[![Plant OEE](14-designed-power-bi-reports/screenshots/plant_oee_1.jpg)](14-designed-power-bi-reports/)
+[![Plant OEE rebuilt](14-designed-power-bi-reports/screenshots/plant_oee_rebuilt_1.jpg)](14-designed-power-bi-reports/)
 
-Four generated three-page Power BI reports for manufacturing, finance, healthcare and retail, opened in Power BI Desktop. I then **reviewed the generated semantic models** the way I would before a business sees them. Plant OEE's headline was an average of percentages (74.3% shown, 72.7% weighted by output). Every report also had targets derived from the actual, and a "last refresh" stamp that was really `NOW()`. [The review and the corrected DAX →](14-designed-power-bi-reports/)
+Four generated three-page Power BI reports for manufacturing, finance, healthcare and retail, opened in Power BI Desktop. I reviewed their semantic models, then **rebuilt Plant OEE on my own model**: additive OEE components, a business-owned targets table and a real refresh stamp. On the same data, the generated formula reported 73.9% OEE (on target). Built from components, it is **71.2%, below target**, because the biggest line (Packaging) is also the worst. [The review and the corrected DAX →](14-designed-power-bi-reports/)
 
 ---
 

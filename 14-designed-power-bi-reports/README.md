@@ -1,6 +1,6 @@
 # Designed Power BI Reports: four sectors, reviewed before use
 
-**Power BI Desktop · PBIR · TMDL · DAX review · ChartCraft Forge**
+**Power BI Desktop · PBIR · TMDL · DAX review · Model rebuild · ChartCraft Forge**
 
 Four three-page Power BI reports generated with [ChartCraft](https://chartcraft.io) Forge, one per sector, each with a different layout and palette. I opened every report in Power BI Desktop, then **reviewed the generated semantic models the way I would before putting a report in front of a business**. The screenshots below are from Power BI Desktop, not from a mock-up.
 
@@ -41,6 +41,37 @@ The design is generated. The review and the fixes are mine, and they are the par
 |---|---|
 | ![](screenshots/store_sales_2.jpg) | ![](screenshots/store_sales_3.jpg) |
 
+## Rebuilt: Plant OEE on my own model
+
+I kept the generated design and replaced everything underneath it with [`rebuild/build_plant_oee_model.py`](rebuild/build_plant_oee_model.py):
+
+- **My own data, 12 months × 4 lines.** Each line-month stores additive OEE components: planned minutes, run minutes, ideal rate, total units and good units. There are no pre-computed rates.
+- **OEE built from those components:** good units ÷ (ideal rate × planned time) = Availability × Performance × Quality. It rolls up correctly by line, month or quarter.
+- **Targets from a `Targets` table**, not the actual × 1.08. Count KPIs (downtime, stock alerts, overdue maintenance) scale with the number of line-months in view.
+- **Real refresh stamp:** a `RefreshLog` table records the time of each refresh, replacing `NOW()`.
+- **Other rates rebuilt from their parts:** schedule attainment, maintenance compliance, stock health and cycle time are now ratios of sums.
+
+![Plant OEE rebuilt on my model](screenshots/plant_oee_rebuilt_1.jpg)
+
+| Line comparison (rebuilt) | Line detail: Packaging (rebuilt) |
+|---|---|
+| ![](screenshots/plant_oee_rebuilt_2.jpg) | ![](screenshots/plant_oee_rebuilt_3.jpg) |
+
+**Why it matters, on the same data:**
+
+| | Generated formula: `AVERAGE(OeeRate)` | Rebuilt: from components |
+|---|---|---|
+| Plant OEE, full year | 73.9% | **71.2%** |
+| Plant OEE, December | 73.6% | **69.9%** |
+
+Packaging makes the most units (41% of output) and has the lowest OEE (65.0%, worse in Q4 as SKU changeovers rise). A simple average gives it the same weight as Finishing, the smallest line, so the plant looks 2.7 to 3.7 points better than it is. Against a 72% target, the generated formula says the plant is on target. The rebuilt model says it is below target.
+
+The rebuilt `.pbip` stays on my machine for the same licence reason as the originals. The script, the data ([`rebuild/data/`](rebuild/data/)) and the measure definitions are committed. Run it against a copy of the generated project:
+
+```bash
+python rebuild/build_plant_oee_model.py "<copy>/Plant_OEE.SemanticModel/definition"
+```
+
 ## Model review: what I would fix before binding real data
 
 Each project ships with one flat `Data` table (sample data inside a `DATATABLE`) and about 95 measures. The layouts are strong. Several measures are not safe. Fixes are in [`dax/review_fixes.dax`](dax/review_fixes.dax).
@@ -63,6 +94,8 @@ Each project ships with one flat `Data` table (sample data inside a `DATATABLE`)
 ## What's in this folder
 - `screenshots/`: all 12 pages, captured from Power BI Desktop
 - `dax/review_fixes.dax`: the corrected measures, with the generated version and the reason for each change
+- `rebuild/`: the script that rebuilds Plant OEE on my own data and measures, plus that data
+- `screenshots/plant_oee_rebuilt_*`: the rebuilt report in Power BI Desktop
 - The `.pbip` projects themselves are **not committed**. ChartCraft's terms license them for personal and client use, but not for redistribution as a template, theme or asset pack, so they stay on my machine.
 
 > Generated with ChartCraft Forge (free plan) on its embedded sample data. Background images come from ChartCraft's Materials library (AI-generated). Icons: Tabler Icons, MIT licence.
