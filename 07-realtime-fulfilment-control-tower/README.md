@@ -4,6 +4,8 @@
 
 > Flags **98.6% of late deliveries before the promise time is missed**, a median **4.9 hours ahead**, while there is still time to expedite, re-route or warn the customer. These figures come from a replay of a 10-day, 7,000-order event stream.
 
+![Replay results](screenshots/replay_results.png)
+
 An omnichannel retailer ships from four warehouses with three carriers. Today it finds out about late deliveries the next morning, from a report. This platform watches every order event as it happens. It scores every open order against its promise every minute, sends the right team an alert, and gives leadership a live and historical view in Power BI. Databricks does the processing, Fabric does the real-time and BI serving, and everything is deployed and tested as code.
 
 ```mermaid

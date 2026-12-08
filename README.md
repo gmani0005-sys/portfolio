@@ -1,21 +1,24 @@
 # Manikandan Gunasekaran: Data & Analytics Portfolio
 
+[![Live gallery](https://img.shields.io/badge/▶_Live_gallery-open-257de0?style=for-the-badge)](https://gmani0005-sys.github.io/portfolio/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-manikandan--guna-0a66c2?style=for-the-badge)](https://www.linkedin.com/in/manikandan-guna)
 [![CI](https://github.com/gmani0005-sys/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/gmani0005-sys/portfolio/actions/workflows/ci.yml)
 
-**Senior Data Analyst / Analytics Engineer | Power BI · DAX · SQL · Python · Microsoft Fabric · Databricks · Azure Data Factory · Real-Time Analytics**
+**Senior Data Analyst / Analytics Engineer · Chennai · Power BI · DAX · SQL · Python · Microsoft Fabric · Databricks · Azure Data Factory**
 
-I have 10+ years of enterprise BI experience: semantic modelling, KPI frameworks, data governance and end-to-end pipeline delivery. This repository covers both halves of that work: **executive dashboards**, and the **data platforms** that feed them, built as code with automated tests.
+I have 10+ years of enterprise BI experience: semantic models, KPI frameworks, data governance and end-to-end pipelines. I currently work as a freelance analytics consultant for a global industrial technology company and lead a team of three analysts. This repository shows both halves of the job: **executive reporting**, and the **data platforms** that feed it, built as code and covered by 164 automated tests.
 
-## ⭐ Flagship: [Real-Time Order Fulfilment Control Tower](07-realtime-fulfilment-control-tower/)
+### Start here (2 minutes)
 
-**Databricks + Microsoft Fabric Real-Time Intelligence + Power BI Direct Lake**
+| | What it shows | Open |
+|---|---|---|
+| **Real-Time Fulfilment Control Tower** | Streaming on Databricks + Fabric RTI: 98.6% of late deliveries flagged a median 4.9 h before the promise | [Project](07-realtime-fulfilment-control-tower/) |
+| **Shift Command app** | An app on a governed semantic model: Fabric Apps (DAX) and Databricks Apps (metric views) from one measure catalogue | [Live app](https://gmani0005-sys.github.io/portfolio/13-shift-command-app/) · [Project](13-shift-command-app/) |
+| **Five live executive dashboards** | SaaS, hospital, credit risk, supply chain, marketing: each with a KPI framework and a Power BI kit | [Live gallery](https://gmani0005-sys.github.io/portfolio/) |
 
-Order events stream from Event Hubs into a Databricks Lakeflow pipeline (contract enforcement, watermark deduplication, Auto CDC SCD1/SCD2) and into a Fabric Eventhouse, where every open order is scored against its delivery promise **every minute**. Activator routes alerts to operations, dispatch and customer care. Power BI reads Unity Catalog gold tables through a mirrored catalog with Direct Lake, so there is no data copy.
+[![Shift Command](13-shift-command-app/screenshots/01_shift_1910.png)](https://gmani0005-sys.github.io/portfolio/13-shift-command-app/)
 
-- **98.6%** of late deliveries flagged before the promise is missed, a median **4.9 h ahead** (replay of a 7,000-order stream)
-- Rules tuned by replay: precision raised from **41.7% to 58.0%** at the same recall, after tracing false alerts to buffered warehouse scans
-- **One YAML file of risk rules** generates the KQL, so the hot path and the warm path cannot drift (enforced in CI)
-- 5 architecture decision records, SLOs and an on-call runbook, a data contract, region security in Unity Catalog and Power BI
+## All projects
 
 | # | Project | Platform | Highlights |
 |---|---|---|---|
@@ -32,43 +35,30 @@ Order events stream from Event Hubs into a Databricks Lakeflow pipeline (contrac
 | 11 | [Inventory & Supplier Performance](11-supply-chain-inventory/) | [Live dashboard](https://gmani0005-sys.github.io/portfolio/11-supply-chain-inventory/) · Power BI kit | Fill rate, ABC-XYZ, excess stock, supplier OTIF |
 | 12 | [Marketing Performance & Attribution](12-marketing-attribution/) | [Live dashboard](https://gmani0005-sys.github.io/portfolio/12-marketing-attribution/) · Power BI kit | ROAS, funnel, five switchable attribution models |
 | 13 | [Shift Command app](13-shift-command-app/) | [Live app](https://gmani0005-sys.github.io/portfolio/13-shift-command-app/) · **Fabric Apps + Databricks Apps** | Operational app on the semantic model, one measure catalogue for DAX and metric views |
-| 14 | [Designed Power BI reports, reviewed](14-designed-power-bi-reports/) | **Power BI Desktop** | Four sector reports (PBIR/TMDL); DAX review; Plant OEE rebuilt on my own model |
+| 14 | [Designed Power BI reports, reviewed](14-designed-power-bi-reports/) | [Showcase](https://gmani0005-sys.github.io/portfolio/14-designed-power-bi-reports/) · **Power BI Desktop** | Four sector reports (PBIR/TMDL); DAX review; Plant OEE rebuilt on my own model |
 
 ---
 
-## Business Intelligence
+## ⭐ Flagship: [Real-Time Order Fulfilment Control Tower](07-realtime-fulfilment-control-tower/)
 
-### 1. [Leadership Capacity, Revenue & Pipeline Analytics](01-leadership-capacity-revenue-analytics/)
-[![Executive Summary](01-leadership-capacity-revenue-analytics/screenshots/01_executive_summary.png)](01-leadership-capacity-revenue-analytics/)
+[![Replay results](07-realtime-fulfilment-control-tower/screenshots/replay_results.png)](07-realtime-fulfilment-control-tower/)
 
-A five-page executive dashboard built from six raw operational extracts. It shows which teams are stretched, whether revenue is on forecast, how healthy the pipeline is, and how far the data can be trusted.
+**Databricks + Microsoft Fabric Real-Time Intelligence + Power BI Direct Lake**
 
-`Power Query` `Star schema (15 relationships)` `78 DAX measures` `Dynamic headlines` `Data-quality scoring`
+Order events stream from Event Hubs into a Databricks Lakeflow pipeline (contract enforcement, watermark deduplication, Auto CDC SCD1/SCD2) and into a Fabric Eventhouse, where every open order is scored against its delivery promise **every minute**. Activator routes alerts to operations, dispatch and customer care. Power BI reads Unity Catalog gold tables through a mirrored catalog with Direct Lake, so there is no data copy.
 
-### 2. [Virtual Meeting Engagement Analytics](02-virtual-meeting-engagement-analytics/)
-[![Engagement Overview](02-virtual-meeting-engagement-analytics/screenshots/01_engagement_overview.png)](02-virtual-meeting-engagement-analytics/)
-
-Meeting-engagement KPIs (camera turn-on rate, engagement ratio, meeting-volume bands) for ~30,000 users, plus a Python model that predicts high-engagement users with 70% accuracy.
-
-`Power BI` `KPI design` `Python` `scikit-learn` `Logistic regression`
+- **98.6%** of late deliveries flagged before the promise is missed, a median **4.9 h ahead** (replay of a 7,000-order stream)
+- Rules tuned by replay: precision raised from **41.7% to 58.0%** at the same recall, after tracing false alerts to buffered warehouse scans
+- **One YAML file of risk rules** generates the KQL, so the hot path and the warm path cannot drift (enforced in CI)
+- 5 architecture decision records, SLOs and an on-call runbook, a data contract, region security in Unity Catalog and Power BI
 
 ---
 
 ## Apps on the semantic model: [Shift Command ▶](https://gmani0005-sys.github.io/portfolio/13-shift-command-app/)
 
-[![Shift Command](13-shift-command-app/screenshots/01_shift_1910.png)](https://gmani0005-sys.github.io/portfolio/13-shift-command-app/)
-
 A screen for the person running a production shift, built as an **app on top of the semantic model** instead of another report. It runs as a **Fabric App** (DAX through the Execute Queries API) or a **Databricks App** (SQL on Unity Catalog metric views). Both are generated from one measure catalogue, so the shift screen and the monthly OEE report cannot disagree. It shows whether the shift is on plan, what the bottleneck is doing, and what moving a changeover would do to end-of-shift output. **39 tests** include a metric-view emulator that runs the Databricks queries in DuckDB and checks them against the reference results.
 
 `Fabric Apps` `Power BI semantic model (TMDL)` `DAX queries` `Databricks Apps` `UC metric views` `What-if` `JavaScript`
-
----
-
-## Designed Power BI reports, reviewed before use
-
-[![Plant OEE rebuilt](14-designed-power-bi-reports/screenshots/plant_oee_rebuilt_1.jpg)](14-designed-power-bi-reports/)
-
-Four generated three-page Power BI reports for manufacturing, finance, healthcare and retail, opened in Power BI Desktop. I reviewed their semantic models, then **rebuilt Plant OEE on my own model**: additive OEE components, a business-owned targets table and a real refresh stamp. On the same data, the generated formula reported 73.9% OEE (on target). Built from components, it is **71.2%, below target**, because the biggest line (Packaging) is also the worst. [The review and the corrected DAX →](14-designed-power-bi-reports/)
 
 ---
 
@@ -112,6 +102,32 @@ Monthly HRIS snapshots become a **Type 2 employee dimension** through a Delta ME
 
 ---
 
+## Earlier Power BI work
+
+### 1. [Leadership Capacity, Revenue & Pipeline Analytics](01-leadership-capacity-revenue-analytics/)
+[![Executive Summary](01-leadership-capacity-revenue-analytics/screenshots/01_executive_summary.png)](01-leadership-capacity-revenue-analytics/)
+
+A five-page executive dashboard built from six raw operational extracts. It shows which teams are stretched, whether revenue is on forecast, how healthy the pipeline is, and how far the data can be trusted.
+
+`Power Query` `Star schema (15 relationships)` `78 DAX measures` `Dynamic headlines` `Data-quality scoring`
+
+### 2. [Virtual Meeting Engagement Analytics](02-virtual-meeting-engagement-analytics/)
+[![Engagement Overview](02-virtual-meeting-engagement-analytics/screenshots/01_engagement_overview.png)](02-virtual-meeting-engagement-analytics/)
+
+Meeting-engagement KPIs (camera turn-on rate, engagement ratio, meeting-volume bands) for ~30,000 users, plus a Python model that predicts high-engagement users with 70% accuracy.
+
+`Power BI` `KPI design` `Python` `scikit-learn` `Logistic regression`
+
+---
+
+## Designed Power BI reports, reviewed and rebuilt: [showcase ▶](https://gmani0005-sys.github.io/portfolio/14-designed-power-bi-reports/)
+
+[![Plant OEE rebuilt](14-designed-power-bi-reports/screenshots/plant_oee_rebuilt_1.jpg)](14-designed-power-bi-reports/)
+
+Four generated three-page Power BI reports for manufacturing, finance, healthcare and retail, opened in Power BI Desktop. I reviewed their semantic models, then **rebuilt Plant OEE on my own model**: additive OEE components, a business-owned targets table and a real refresh stamp. On the same data, the generated formula reported 73.9% OEE (on target). Built from components, it is **71.2%, below target**, because the biggest line (Packaging) is also the worst. [The review and the corrected DAX →](14-designed-power-bi-reports/)
+
+---
+
 ## Skills shown
 
 | Area | Evidence |
@@ -135,6 +151,6 @@ pytest -v
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/) · Chennai, India · Open to Senior Data Analyst / Analytics Engineer roles (remote)
+[LinkedIn](https://www.linkedin.com/in/manikandan-guna) · [Live gallery](https://gmani0005-sys.github.io/portfolio/) · Chennai, India · Open to Senior Data Analyst / Analytics Engineer roles (remote)
 
-> Projects 3–13 use synthetic data generated by the scripts in each project. No client data is used.
+> Projects 3–14 use synthetic or sample data generated by scripts or tools in each project. No client data is used.

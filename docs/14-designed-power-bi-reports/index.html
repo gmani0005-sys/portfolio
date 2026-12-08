@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designed Power BI reports, reviewed and rebuilt · Manikandan Gunasekaran</title>
+<style>
+  :root { --ink:#191919; --muted:#5f6368; --line:#e3e6ea; --bg:#f4f6f9; --brand:#0f3d82; --accent:#257de0; --bad:#c62828; --good:#006c10; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  header { background:var(--brand); color:#fff; padding:36px 32px 30px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  header a { color:#dbe6f6; font-size:14px; }
+  header h1 { margin:10px 0 8px; font-size:30px; font-weight:650; }
+  header p { margin:0; max-width:800px; color:#dbe6f6; }
+  main { padding:28px 32px 40px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px 24px; margin-bottom:22px; }
+  h2 { margin:0 0 4px; font-size:20px; }
+  .lede { color:var(--muted); margin:0 0 16px; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .tabs button { font:inherit; font-size:14px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .tabs button[aria-pressed=true] { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .viewer img { width:100%; border-radius:8px; border:1px solid var(--line); display:block; }
+  .pages { display:flex; gap:8px; margin-top:10px; }
+  .pages button { font:inherit; font-size:13px; border:0; background:var(--bg); border-radius:6px; padding:5px 10px; cursor:pointer; }
+  .pages button[aria-pressed=true] { background:#dbe6f6; color:var(--brand); font-weight:600; }
+  .meta { color:var(--muted); font-size:13px; margin-top:6px; }
+  .cmp { position:relative; border-radius:8px; overflow:hidden; border:1px solid var(--line); user-select:none; }
+  .cmp img { display:block; width:100%; }
+  .cmp .after { position:absolute; inset:0; overflow:hidden; }
+  .cmp .after img { width:auto; height:100%; max-width:none; }
+  .cmp .handle { position:absolute; top:0; bottom:0; width:3px; background:var(--accent); }
+  .cmp .tag { position:absolute; bottom:10px; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; color:#fff; }
+  input[type=range] { width:100%; margin-top:10px; accent-color:var(--accent); }
+  .nums { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px; }
+  .num { background:var(--bg); border-radius:8px; padding:14px 16px; }
+  .num .l { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .num .v { font-size:28px; font-weight:650; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  code { background:var(--bg); padding:1px 5px; border-radius:4px; font-size:13px; }
+  .foot { color:var(--muted); font-size:13px; }
+  .foot a, section a { color:var(--accent); }
+  @media (max-width:800px) { .nums { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="../">← All dashboards and apps</a>
+  <h1>Designed Power BI reports, reviewed and rebuilt</h1>
+  <p>Four generated three-page Power BI reports (manufacturing, finance, healthcare and retail), opened in Power BI Desktop. I reviewed the semantic model behind each one before trusting a number, then rebuilt Plant OEE on my own data and measures.</p>
+</div></header>
+<main class="wrap">
+
+<section aria-labelledby="rb">
+  <h2 id="rb">Plant OEE: the same data, two answers</h2>
+  <p class="lede">Drag the slider. On the left is the generated measure (<code>AVERAGE(OeeRate)</code>, an average of percentages); on the right is OEE built from additive components (good units ÷ ideal units in planned time).</p>
+  <div class="cmp" id="cmp">
+    <img src="img/plant_oee_1.jpg" alt="Generated Plant OEE report on its sample data">
+    <div class="after" id="after"><img src="img/plant_oee_rebuilt_1.jpg" alt="Plant OEE rebuilt on my own model, showing 71.2% OEE" id="afterImg"></div>
+    <div class="handle" id="handle"></div>
+    <span class="tag" style="left:10px;background:#5f6368">Generated</span>
+    <span class="tag" style="right:10px;background:var(--accent)">Rebuilt</span>
+  </div>
+  <input type="range" id="slider" min="0" max="100" value="50" aria-label="Compare generated and rebuilt report">
+  <p class="meta">The screenshots use different data: the generated report ships with its own sample, and the rebuilt one uses mine. The comparison below uses the same data for both formulas.</p>
+  <div class="nums">
+    <div class="num"><div class="l">Generated formula, same data</div><div class="v">73.9%</div>On target (72%)</div>
+    <div class="num"><div class="l">Built from components</div><div class="v" style="color:var(--bad)">71.2%</div>Below target</div>
+    <div class="num"><div class="l">Why</div><div class="v">41%</div>of output is Packaging, the worst line (65.0% OEE). A simple average under-weights it.</div>
+  </div>
+</section>
+
+<section aria-labelledby="gal">
+  <h2 id="gal">The four reports</h2>
+  <p class="lede">Every page was captured in Power BI Desktop.</p>
+  <div class="tabs" role="group" aria-label="Report">
+    <button data-r="plant_oee_rebuilt" aria-pressed="true">Manufacturing · Plant OEE (rebuilt)</button>
+    <button data-r="plant_oee" aria-pressed="false">Manufacturing · Plant OEE (generated)</button>
+    <button data-r="revenue_cash" aria-pressed="false">Finance · Revenue &amp; Cash</button>
+    <button data-r="patient_flow" aria-pressed="false">Healthcare · Patient Flow</button>
+    <button data-r="store_sales" aria-pressed="false">Retail · Store Sales</button>
+  </div>
+  <div class="viewer"><img id="shot" src="img/plant_oee_rebuilt_1.jpg" alt=""></div>
+  <div class="pages" role="group" aria-label="Page">
+    <button data-p="1" aria-pressed="true">Overview</button>
+    <button data-p="2" aria-pressed="false">Comparison</button>
+    <button data-p="3" aria-pressed="false">Detail</button>
+  </div>
+  <p class="meta" id="caption"></p>
+</section>
+
+<section aria-labelledby="rev">
+  <h2 id="rev">What the review found</h2>
+  <p class="lede">The layouts are strong. These measures would have misled a business once real data was bound. <a href="https://github.com/gmani0005-sys/portfolio/blob/main/14-designed-power-bi-reports/dax/review_fixes.dax">Corrected DAX →</a></p>
+  <table>
+    <thead><tr><th>Finding</th><th>Where</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><b>OEE is an average of percentages</b>: 74.3% on the sample, 72.7% weighted by output</td><td>Plant OEE</td><td>Build from additive parts (done in the rebuild)</td></tr>
+      <tr><td><b>Targets are the actual × 1.08</b>, so nothing can ever miss</td><td>All four</td><td>A business-owned <code>Targets</code> table (done in the rebuild)</td></tr>
+      <tr><td><b>"Last refresh" is <code>NOW()</code></b>, so stale data looks fresh</td><td>All four</td><td>A refresh-time table (done in the rebuild)</td></tr>
+      <tr><td><b>Wait time is an average of averages</b>: 20.9 min shown, 19.0 weighted by patients</td><td>Patient Flow</td><td>Weight by patients</td></tr>
+      <tr><td><b>Bed occupancy averaged across rows</b></td><td>Patient Flow</td><td>Occupied ÷ available bed-days</td></tr>
+      <tr><td><b>DSO is an average of collection days</b></td><td>Revenue &amp; Cash</td><td>Receivables ÷ credit sales × days</td></tr>
+      <tr><td><b>Return rate and margin averaged as shares</b></td><td>Store Sales</td><td>Divide summed amounts</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<p class="foot">Report designs generated with <a href="https://chartcraft.io">ChartCraft</a> Forge on sample data; the review, the rebuild script and its data are mine. The <code>.pbip</code> projects are not published because their licence does not allow redistribution. <a href="https://github.com/gmani0005-sys/portfolio/tree/main/14-designed-power-bi-reports">Source on GitHub</a> · Manikandan Gunasekaran</p>
+</main>
+<script>
+  // before/after slider
+  const slider = document.getElementById("slider"), after = document.getElementById("after"),
+        handle = document.getElementById("handle"), afterImg = document.getElementById("afterImg"), cmp = document.getElementById("cmp");
+  function setCmp(v) {
+    after.style.left = v + "%"; after.style.width = (100 - v) + "%";
+    afterImg.style.marginLeft = (-cmp.clientWidth * v / 100) + "px"; afterImg.style.width = cmp.clientWidth + "px"; afterImg.style.height = "auto";
+    handle.style.left = `calc(${v}% - 1px)`;
+  }
+  slider.oninput = () => setCmp(+slider.value);
+  addEventListener("resize", () => setCmp(+slider.value));
+  addEventListener("load", () => setCmp(50));
+  // gallery
+  const NAMES = { plant_oee_rebuilt: "Plant OEE, rebuilt on my model", plant_oee: "Plant OEE, as generated", revenue_cash: "Revenue & Cash",
+                  patient_flow: "Patient Flow", store_sales: "Store Sales" };
+  let r = "plant_oee_rebuilt", p = 1;
+  const show = () => {
+    const img = document.getElementById("shot");
+    img.src = `img/${r}_${p}.jpg`;
+    img.alt = `${NAMES[r]}, page ${p}`;
+    document.getElementById("caption").textContent = `${NAMES[r]} · page ${p} of 3`;
+    document.querySelectorAll("[data-r]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.r === r)));
+    document.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.p === p)));
+  };
+  document.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { r = b.dataset.r; p = 1; show(); });
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { p = +b.dataset.p; show(); });
+  show();
+</script>
+</body>
+</html>
