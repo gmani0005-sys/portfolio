@@ -32,6 +32,7 @@ Order events stream from Event Hubs into a Databricks Lakeflow pipeline (contrac
 | 11 | [Inventory & Supplier Performance](11-supply-chain-inventory/) | [Live dashboard](https://gmani0005-sys.github.io/portfolio/11-supply-chain-inventory/) · Power BI kit | Fill rate, ABC-XYZ, excess stock, supplier OTIF |
 | 12 | [Marketing Performance & Attribution](12-marketing-attribution/) | [Live dashboard](https://gmani0005-sys.github.io/portfolio/12-marketing-attribution/) · Power BI kit | ROAS, funnel, five switchable attribution models |
 | 13 | [Shift Command app](13-shift-command-app/) | [Live app](https://gmani0005-sys.github.io/portfolio/13-shift-command-app/) · **Fabric Apps + Databricks Apps** | Operational app on the semantic model, one measure catalogue for DAX and metric views |
+| 14 | [Designed Power BI reports, reviewed](14-designed-power-bi-reports/) | **Power BI Desktop** | Four sector reports (PBIR/TMDL), plus a review of the generated DAX with fixes |
 
 ---
 
@@ -60,6 +61,14 @@ Meeting-engagement KPIs (camera turn-on rate, engagement ratio, meeting-volume b
 A screen for the person running a production shift, built as an **app on top of the semantic model** instead of another report. It runs as a **Fabric App** (DAX through the Execute Queries API) or a **Databricks App** (SQL on Unity Catalog metric views). Both are generated from one measure catalogue, so the shift screen and the monthly OEE report cannot disagree. It shows whether the shift is on plan, what the bottleneck is doing, and what moving a changeover would do to end-of-shift output. **39 tests** include a metric-view emulator that runs the Databricks queries in DuckDB and checks them against the reference results.
 
 `Fabric Apps` `Power BI semantic model (TMDL)` `DAX queries` `Databricks Apps` `UC metric views` `What-if` `JavaScript`
+
+---
+
+## Designed Power BI reports, reviewed before use
+
+[![Plant OEE](14-designed-power-bi-reports/screenshots/plant_oee_1.jpg)](14-designed-power-bi-reports/)
+
+Four generated three-page Power BI reports for manufacturing, finance, healthcare and retail, opened in Power BI Desktop. I then **reviewed the generated semantic models** the way I would before a business sees them. Plant OEE's headline was an average of percentages (74.3% shown, 72.7% weighted by output). Every report also had targets derived from the actual, and a "last refresh" stamp that was really `NOW()`. [The review and the corrected DAX →](14-designed-power-bi-reports/)
 
 ---
 

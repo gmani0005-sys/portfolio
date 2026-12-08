@@ -1,0 +1,78 @@
+// Design review of the generated semantic models: measures I would change before binding real data.
+// Each block shows the generated measure, what is wrong with it, and the replacement.
+// Numbers quoted are from the sample data that ships inside each project.
+
+// =====================================================================================
+// 1. Plant OEE: an average of percentages
+// =====================================================================================
+// Generated:   OEE = AVERAGE ( 'Data'[OeeRate] )
+// Problem:     every line-month counts the same. Packaging makes 5x the units of Finishing
+//              and has the lowest OEE, so the simple average flatters the plant:
+//              74.3% shown vs 72.7% when weighted by output.
+// Fix (sample data has no availability/performance/quality components, so weight by units):
+OEE =
+DIVIDE (
+    SUMX ( 'Data', 'Data'[OeeRate] * 'Data'[Units] ),
+    SUM ( 'Data'[Units] )
+)
+// With real data, rebuild OEE from additive parts so it rolls up at any grain:
+// OEE = DIVIDE ( SUM ( Fact[GoodUnits] ) * <ideal cycle time>, SUM ( Fact[PlannedMinutes] ) )
+
+// =====================================================================================
+// 2. Targets derived from the actual (all four reports)
+// =====================================================================================
+// Generated:   'OEE Target' = MIN ( [OEE] * 1.08, 1 )
+// Problem:     a target that moves with the actual can never be missed, so every
+//              "vs target" visual is meaningless. Same pattern for every KPI.
+// Fix: targets come from a table the business owns (one row per KPI, period and line).
+OEE Target =
+CALCULATE ( MAX ( Targets[Target] ), Targets[KPI] = "OEE" )
+
+OEE vs Target pp =
+( [OEE] - [OEE Target] ) * 100
+
+// =====================================================================================
+// 3. "Last refresh" that is really "now" (all four reports)
+// =====================================================================================
+// Generated:   'Header Meta' = "Jan to Dec · Last refresh " & FORMAT ( NOW (), "mmm d, yyyy" )
+// Problem:     NOW() is evaluated when the visual renders, so the header always shows today,
+//              even if the data is weeks old. That hides a failed refresh.
+// Fix: stamp the refresh time in Power Query (RefreshLog = #table({"RefreshedAt"}, {{DateTimeZone.UtcNow()}}))
+Header Meta =
+"Jan to Dec · Data refreshed " & FORMAT ( MAX ( RefreshLog[RefreshedAt] ), "d mmm yyyy, hh:mm" ) & " UTC"
+
+// =====================================================================================
+// 4. Patient Flow: unweighted averages of averages
+// =====================================================================================
+// Generated:   'Average Wait Time' = AVERAGE ( 'Data'[WaitMinutes] )
+// Problem:     averages monthly department averages; a quiet ICU month weighs as much as a busy
+//              Emergency month. Sample data: 20.9 min shown vs 19.0 min weighted by patients.
+Average Wait Time =
+DIVIDE ( SUMX ( 'Data', 'Data'[WaitMinutes] * 'Data'[PatientCount] ), SUM ( 'Data'[PatientCount] ) )
+
+// Generated:   'Bed Occupancy Rate' = AVERAGE ( 'Data'[BedRate] )
+// Problem:     occupancy is a ratio of bed-days and has to be rebuilt from them. The sample
+//              data has no bed capacity, so this needs two new columns when binding real data.
+Bed Occupancy Rate =
+DIVIDE ( SUM ( Beds[OccupiedBedDays] ), SUM ( Beds[AvailableBedDays] ) )
+
+// =====================================================================================
+// 5. Revenue & Cash: DSO as an average of collection days
+// =====================================================================================
+// Generated:   'Days Sales Outstanding' = AVERAGE ( 'Data'[CollectionDays] )
+// Problem:     DSO is receivables over credit sales for the period, not an average of rows.
+//              The simple average is 47.8 days; even sales-weighting gives 46.0.
+Days Sales Outstanding =
+VAR Days = DATEDIFF ( MIN ( 'Date'[Date] ), MAX ( 'Date'[Date] ), DAY ) + 1
+RETURN DIVIDE ( [Closing Receivables], SUM ( Sales[CreditSales] ) ) * Days
+
+// =====================================================================================
+// 6. Store Sales: shares averaged instead of re-aggregated
+// =====================================================================================
+// Generated:   'Return Rate' = AVERAGE ( 'Data'[ReturnShare] ),  'Gross Margin' = AVERAGE ( 'Data'[MarginShare] )
+// Fix: store the amounts and divide the sums (Conversion Rate and Average Basket already do this correctly).
+Return Rate =
+DIVIDE ( SUM ( Sales[ReturnedValue] ), SUM ( Sales[SalesValue] ) )
+
+Gross Margin % =
+DIVIDE ( SUM ( Sales[SalesValue] ) - SUM ( Sales[CostOfGoods] ), SUM ( Sales[SalesValue] ) )
