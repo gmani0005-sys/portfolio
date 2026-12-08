@@ -1,0 +1,40 @@
+// Fabric Real-Time Dashboard "Fulfilment Control Tower - Live" (auto-refresh 30s)
+// Each block is one tile. Parameters: _region (multi-select), _warehouse (multi-select)
+
+// Tile 1 · KPI cards: open orders, at-risk value, breached, stalled
+OpenOrderRiskNow()
+| where region in (_region) and warehouse_id in (_warehouse)
+| summarize OpenOrders = count(),
+            ValueAtRisk = sumif(order_value, risk_level in ("AT_RISK", "STALLED", "BREACHED")),
+            Breached = countif(risk_level == "BREACHED"),
+            Stalled = countif(risk_level == "STALLED"),
+            AtRisk = countif(risk_level == "AT_RISK")
+
+// Tile 2 · Action queue: what ops should work on now, worst first
+OpenOrderRiskNow()
+| where risk_level != "ON_TRACK" and region in (_region) and warehouse_id in (_warehouse)
+| extend priority = case(risk_level == "BREACHED", 1, risk_level == "STALLED", 2, 3)
+| order by priority asc, slack_minutes asc, order_value desc
+| project risk_level, order_id, warehouse_id, current_stage, minutes_in_stage, slack_minutes, order_value, carrier, risk_reason
+| take 100
+
+// Tile 3 · Backlog heatmap: open orders by warehouse x stage
+OpenOrderRiskNow()
+| where region in (_region)
+| summarize Orders = count() by warehouse_id, current_stage
+
+// Tile 4 · Throughput, last 24h, 15-minute bins (created vs shipped vs delivered)
+OrderEvents
+| where event_ts > ago(24h) and event_type in ("CREATED", "SHIPPED", "DELIVERED")
+| where region in (_region) and warehouse_id in (_warehouse)
+| summarize Events = dcount(event_id) by bin(event_ts, 15m), event_type
+| render timechart
+
+// Tile 5 · Carrier performance: share of in-transit orders at risk, by carrier and region
+OpenOrderRiskNow()
+| where current_stage in ("SHIPPED", "OUT_FOR_DELIVERY")
+| summarize InTransit = count(), AtRiskPct = round(100.0 * countif(risk_level != "ON_TRACK") / count(), 1) by carrier, region
+| order by AtRiskPct desc
+
+// Tile 6 · Platform health (SLO: p95 broker-to-query < 60 s, invalid rate < 0.5%)
+PipelineHealth(15m)

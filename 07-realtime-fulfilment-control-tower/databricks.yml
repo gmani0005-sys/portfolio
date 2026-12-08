@@ -1,0 +1,46 @@
+# Declarative Automation Bundle for the control-tower processing layer.
+#   databricks bundle validate --strict -t dev
+#   databricks bundle deploy -t dev
+#   databricks bundle run control_tower -t dev
+bundle:
+  name: fulfilment_control_tower
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog
+    default: supplychain
+  schema:
+    description: Target schema for pipeline datasets
+    default: control_tower
+  eventhub_namespace:
+    description: Event Hubs namespace (Kafka endpoint on 9093)
+    default: evhns-oms-prod
+  continuous:
+    description: Run the pipeline continuously (prod) or on demand (dev)
+    default: false
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-<workspace-id>.azuredatabricks.net
+    variables:
+      schema: control_tower_dev
+      eventhub_namespace: evhns-oms-dev
+
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-<workspace-id>.azuredatabricks.net
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      continuous: true
+    permissions:
+      - level: CAN_MANAGE
+        group_name: data-platform-admins
+      - level: CAN_VIEW
+        group_name: supply-chain-analysts

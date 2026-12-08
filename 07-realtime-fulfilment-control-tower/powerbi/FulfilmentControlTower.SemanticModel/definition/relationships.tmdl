@@ -1,0 +1,20 @@
+relationship fact_to_date
+	fromColumn: gold_fulfilment_fact.order_date
+	toColumn: gold_dim_date.date
+
+relationship hourly_to_date
+	fromColumn: gold_fulfilment_hourly.date
+	toColumn: gold_dim_date.date
+
+relationship fact_to_warehouse
+	fromColumn: gold_fulfilment_fact.warehouse_id
+	toColumn: gold_dim_warehouse.warehouse_id
+
+relationship hourly_to_warehouse
+	fromColumn: gold_fulfilment_hourly.warehouse_id
+	toColumn: gold_dim_warehouse.warehouse_id
+
+relationship risk_to_warehouse
+	fromColumn: gold_order_risk.warehouse_id
+	toColumn: gold_dim_warehouse.warehouse_id
+

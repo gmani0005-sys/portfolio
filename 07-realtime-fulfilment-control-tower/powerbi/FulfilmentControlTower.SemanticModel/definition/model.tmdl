@@ -1,0 +1,17 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-IN
+
+ref table gold_dim_date
+ref table gold_dim_warehouse
+ref table gold_fulfilment_fact
+ref table gold_fulfilment_hourly
+ref table gold_order_risk
+
+ref role 'Supply Chain Leadership'
+ref role 'Region North'
+ref role 'Region South'
+ref role 'Region West'
+ref role 'Region East'

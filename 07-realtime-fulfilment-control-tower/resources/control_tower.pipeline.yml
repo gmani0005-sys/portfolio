@@ -1,0 +1,21 @@
+resources:
+  pipelines:
+    control_tower:
+      name: fulfilment_control_tower_${bundle.target}
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      photon: true
+      channel: current
+      continuous: ${var.continuous}
+      root_path: ../src          # added to sys.path -> `import control_tower`
+      libraries:
+        - glob:
+            include: ../src/transformations/**
+      configuration:
+        eventhub_bootstrap: ${var.eventhub_namespace}.servicebus.windows.net:9093
+        eventhub_topic: oms.order-events
+        eventhub_connection_string: "{{secrets/eventhub/oms-order-events-listen}}"
+      notifications:
+        - email_recipients: [data-platform-oncall@example.com]
+          alerts: [on-update-failure, on-update-fatal-failure, on-flow-failure]

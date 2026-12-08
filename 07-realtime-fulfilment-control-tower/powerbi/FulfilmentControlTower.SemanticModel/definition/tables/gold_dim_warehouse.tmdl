@@ -1,0 +1,18 @@
+table gold_dim_warehouse
+
+	column warehouse_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+
+	partition gold_dim_warehouse = entity
+		mode: directLake
+		source
+			entityName: gold_dim_warehouse
+			schemaName: control_tower
+			expressionSource: DatabaseQuery

@@ -1,0 +1,5 @@
+expression DatabaseQuery =
+			let
+			    database = Sql.Database("<mirror_supplychain-sql-endpoint>.datawarehouse.fabric.microsoft.com", "<mirror_supplychain-id>")
+			in
+			    database

@@ -4,11 +4,13 @@ testpaths = [
   "04-databricks-manufacturing-oee/tests",
   "05-adf-finance-fpa-ingestion/tests",
   "06-workforce-analytics-end-to-end/tests",
+  "07-realtime-fulfilment-control-tower/tests",
 ]
 pythonpath = [
   "03-fabric-retail-sales-lakehouse/src",
   "04-databricks-manufacturing-oee/src",
   "06-workforce-analytics-end-to-end/src",
+  "07-realtime-fulfilment-control-tower/src",
 ]
 addopts = "-q"
 filterwarnings = ["ignore::DeprecationWarning"]

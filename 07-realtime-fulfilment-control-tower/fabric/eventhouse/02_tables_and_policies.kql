@@ -1,0 +1,69 @@
+// ============================================================================
+// Fabric Eventhouse (KQL database: ControlTower): hot path for sub-minute alerts
+// Eventstream "es-oms-order-events" reads the same Event Hubs topic as Databricks
+// (separate consumer group: fabric-rti) and lands raw JSON in OrderEventsRaw.
+// Run as a database script (.execute database script <| ...) or paste per command.
+// ============================================================================
+
+// Raw landing: one dynamic column, so producer schema changes never break ingestion
+.create-merge table OrderEventsRaw (payload: dynamic, enqueued_ts: datetime)
+
+.create-or-alter table OrderEventsRaw ingestion json mapping "RawMapping"
+'[{"column":"payload","path":"$","datatype":"dynamic"},{"column":"enqueued_ts","path":"$.EventEnqueuedUtcTime","datatype":"datetime"}]'
+
+// Typed, contract-valid events
+.create-merge table OrderEvents (
+    event_id: string, order_id: string, sequence_no: int, event_type: string, event_ts: datetime,
+    channel: string, service_level: string, region: string, warehouse_id: string, carrier: string,
+    order_value: real, promised_delivery_ts: datetime, delivery_attempts: int, schema_version: int,
+    enqueued_ts: datetime, ingested_ts: datetime)
+
+// Contract violations, kept with the raw payload for the producer team
+.create-merge table RejectedOrderEvents (payload: dynamic, enqueued_ts: datetime, ingested_ts: datetime, failed_rules: dynamic)
+
+// Retention: raw 7 days (replay window), typed 90 days, hot cache 7 days for dashboard speed
+.alter-merge table OrderEventsRaw policy retention softdelete = 7d recoverability = disabled
+.alter-merge table OrderEvents policy retention softdelete = 90d
+.alter table OrderEvents policy caching hot = 7d
+.alter-merge table RejectedOrderEvents policy retention softdelete = 30d
+
+// ---------------------------------------------------------------------------
+// Update policies: parse + validate on ingestion (transactional with the raw load)
+// ---------------------------------------------------------------------------
+.create-or-alter function with (folder = "ControlTower/Ingest", docstring = "Typed events that pass the order_event v2 contract")
+ParseOrderEvents() {
+    OrderEventsRaw
+    | extend p = payload
+    | extend failed = ContractViolations(p)
+    | where array_length(failed) == 0
+    | project event_id = tostring(p.event_id), order_id = tostring(p.order_id), sequence_no = toint(p.sequence_no),
+              event_type = tostring(p.event_type), event_ts = todatetime(p.event_ts), channel = tostring(p.channel),
+              service_level = tostring(p.service_level), region = tostring(p.region), warehouse_id = tostring(p.warehouse_id),
+              carrier = tostring(p.carrier), order_value = toreal(p.order_value),
+              promised_delivery_ts = todatetime(p.promised_delivery_ts), delivery_attempts = toint(p.delivery_attempts),
+              schema_version = toint(p.schema_version), enqueued_ts, ingested_ts = ingestion_time()
+}
+
+.create-or-alter function with (folder = "ControlTower/Ingest", docstring = "Events that break the contract, with rule names")
+ParseRejectedOrderEvents() {
+    OrderEventsRaw
+    | extend failed_rules = ContractViolations(payload)
+    | where array_length(failed_rules) > 0
+    | project payload, enqueued_ts, ingested_ts = ingestion_time(), failed_rules
+}
+
+.alter table OrderEvents policy update
+@'[{"IsEnabled": true, "Source": "OrderEventsRaw", "Query": "ParseOrderEvents()", "IsTransactional": true}]'
+
+.alter table RejectedOrderEvents policy update
+@'[{"IsEnabled": true, "Source": "OrderEventsRaw", "Query": "ParseRejectedOrderEvents()", "IsTransactional": true}]'
+
+// ---------------------------------------------------------------------------
+// Latest state per order. arg_max by sequence_no makes duplicates and late scans harmless.
+// ---------------------------------------------------------------------------
+.create async materialized-view with (backfill = true, docString = "Latest event per order by producer sequence")
+OrdersLatest on table OrderEvents
+{
+    OrderEvents
+    | summarize arg_max(sequence_no, *) by order_id
+}

@@ -1,0 +1,129 @@
+table gold_order_risk
+
+	measure 'Open Orders' = COUNTROWS ( gold_order_risk )
+		formatString: #,0
+		displayFolder: Live Risk
+		description: Orders not yet delivered or cancelled at the last refresh
+
+	measure 'Orders At Risk' = CALCULATE ( [Open Orders], gold_order_risk[risk_level] IN { "AT_RISK", "STALLED", "BREACHED" } )
+		formatString: #,0
+		displayFolder: Live Risk
+		description: Open orders that need attention
+
+	measure 'At-Risk % of Open' = DIVIDE ( [Orders At Risk], [Open Orders] )
+		formatString: 0.0%
+		displayFolder: Live Risk
+		description: Share of open orders that need attention
+
+	measure 'Value At Risk' = CALCULATE ( SUM ( gold_order_risk[order_value] ), gold_order_risk[risk_level] IN { "AT_RISK", "STALLED", "BREACHED" } )
+		formatString: \₹#,0
+		displayFolder: Live Risk
+		description: Order value of open orders that need attention
+
+	measure 'Stalled Orders' = CALCULATE ( [Open Orders], gold_order_risk[risk_level] = "STALLED" )
+		formatString: #,0
+		displayFolder: Live Risk
+		description: Open orders with no progress beyond the stall threshold
+
+	measure 'Breached Orders' = CALCULATE ( [Open Orders], gold_order_risk[risk_level] = "BREACHED" )
+		formatString: #,0
+		displayFolder: Live Risk
+		description: Open orders already past their promise
+
+	measure 'Control Tower Headline' =
+			VAR Worst =
+			    TOPN ( 1, VALUES ( gold_dim_warehouse[warehouse_id] ), [Orders At Risk], DESC )
+			VAR WorstWh = MAXX ( Worst, gold_dim_warehouse[warehouse_id] )
+			VAR WorstN = CALCULATE ( [Orders At Risk], Worst )
+			RETURN
+			    "On-time delivery " & FORMAT ( [On-Time Delivery %], "0.0%" )
+			        & " | " & FORMAT ( [Orders At Risk], "#,0" ) & " open orders need attention ("
+			        & FORMAT ( [Value At Risk], "\₹#,0" ) & "); most in " & WorstWh & " (" & FORMAT ( WorstN, "#,0" ) & ")."
+		formatString: 
+		displayFolder: Storytelling
+		description: Self-writing summary for the top of the report
+
+	column as_of_ts
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: as_of_ts
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column service_level
+		dataType: string
+		summarizeBy: none
+		sourceColumn: service_level
+
+	column warehouse_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column region
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: region
+
+	column carrier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: carrier
+
+	column channel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: channel
+
+	column order_value
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_value
+
+	column current_stage
+		dataType: string
+		summarizeBy: none
+		sourceColumn: current_stage
+
+	column minutes_in_stage
+		dataType: double
+		summarizeBy: none
+		sourceColumn: minutes_in_stage
+
+	column promised_delivery_ts
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: promised_delivery_ts
+
+	column projected_delivery_ts
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: projected_delivery_ts
+
+	column slack_minutes
+		dataType: double
+		summarizeBy: none
+		sourceColumn: slack_minutes
+
+	column risk_level
+		dataType: string
+		summarizeBy: none
+		sourceColumn: risk_level
+
+	column risk_reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: risk_reason
+
+	partition gold_order_risk = entity
+		mode: directLake
+		source
+			entityName: gold_order_risk
+			schemaName: control_tower
+			expressionSource: DatabaseQuery

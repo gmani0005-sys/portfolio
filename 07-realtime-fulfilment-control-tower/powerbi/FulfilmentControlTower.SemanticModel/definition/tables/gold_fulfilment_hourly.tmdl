@@ -1,0 +1,67 @@
+table gold_fulfilment_hourly
+
+	column hour
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: hour
+
+	column date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: date
+
+	column warehouse_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column region
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: region
+
+	column service_level
+		dataType: string
+		summarizeBy: none
+		sourceColumn: service_level
+
+	column orders_created
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: orders_created
+
+	column orders_shipped
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: orders_shipped
+
+	column orders_delivered
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: orders_delivered
+
+	column orders_on_time
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: orders_on_time
+
+	column order_value
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: order_value
+
+	column avg_warehouse_h
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: avg_warehouse_h
+
+	partition gold_fulfilment_hourly = entity
+		mode: directLake
+		source
+			entityName: gold_fulfilment_hourly
+			schemaName: control_tower
+			expressionSource: DatabaseQuery

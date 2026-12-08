@@ -1,0 +1,2 @@
+role 'Supply Chain Leadership'
+	modelPermission: read

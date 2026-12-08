@@ -1,0 +1,57 @@
+# Fulfilment SLA rules: the single source of truth for risk scoring.
+# Used by:
+#   * Databricks (src/control_tower/risk.py)        -> warm path, analytics
+#   * Fabric Eventhouse (generated KQL datatable)   -> hot path, sub-minute alerts
+# Changing a number here changes both paths; scripts/generate_kql.py keeps them in sync
+# and a CI test fails if they drift.
+
+version: 3
+stages:            # lifecycle order
+  - CREATED
+  - PAID
+  - PICKED
+  - PACKED
+  - SHIPPED
+  - OUT_FOR_DELIVERY
+  - DELIVERED
+
+# Planning duration (minutes) to move FROM the stage TO the next stage, by service level.
+expected_minutes:
+  Express:
+    CREATED: 10
+    PAID: 120
+    PICKED: 45
+    PACKED: 120
+    SHIPPED: 480
+    OUT_FOR_DELIVERY: 180
+  Standard:
+    CREATED: 15
+    PAID: 360
+    PICKED: 120
+    PACKED: 480
+    SHIPPED: 1800
+    OUT_FOR_DELIVERY: 300
+
+promise_hours:
+  Express: 24
+  Standard: 72
+
+# An order sitting in a stage longer than stall_factor x the expected time is STALLED,
+# even if no new event has arrived. This catches silent failures event-driven logic misses.
+stall_factor: 2.5
+# ...and never before this many minutes. Scanner uploads can arrive hours late, so
+# short stages (e.g. CREATED, 10 min plan) would otherwise raise false stalls.
+# Tuned with scripts/replay.py: see docs/adr/004-tuning-risk-rules-with-replay.md
+stall_min_minutes: 180
+# Warehouse scans (PICKED, PACKED) are buffered on handhelds and can reach the broker
+# up to ~3h late. While waiting for one of those scans, allow for that delay before
+# declaring a stall. Keys = the stage being waited IN; value = extra minutes.
+scan_lag_allowance_minutes:
+  PAID: 180      # waiting for the PICKED scan
+  PICKED: 180    # waiting for the PACKED scan
+
+risk_levels:       # evaluated in this order; first match wins
+  - BREACHED       # promise time passed, not delivered
+  - STALLED        # stuck in a stage beyond stall_factor x expected
+  - AT_RISK        # projected delivery later than promise
+  - ON_TRACK

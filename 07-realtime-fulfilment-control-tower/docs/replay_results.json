@@ -1,0 +1,30 @@
+{
+  "events_received": 46013,
+  "contract_rejects": 140,
+  "duplicates_removed": 411,
+  "orders_judged": 5262,
+  "late_orders": 147,
+  "late_flagged_before_promise": 145,
+  "early_warning_recall_pct": 98.6,
+  "median_lead_time_h": 4.9,
+  "p25_lead_time_h": 4.8,
+  "flagged_orders": 250,
+  "warning_precision_pct": 58.0,
+  "stalled_late_orders": 49,
+  "stalls_caught": 28,
+  "precision_by_first_level_pct": {
+    "STALLED": 27.3,
+    "AT_RISK": 90.2
+  },
+  "stalled_orders": 265,
+  "stalled_with_real_disruption_pct": 48.7,
+  "stalled_that_ended_late_pct": 20.8,
+  "late_by_incident": {
+    "none": 24,
+    "eastern_carrier": 62,
+    "pune_backlog": 12,
+    "stall": 49
+  },
+  "simulated_days": 10,
+  "scoring_interval_min": 15
+}

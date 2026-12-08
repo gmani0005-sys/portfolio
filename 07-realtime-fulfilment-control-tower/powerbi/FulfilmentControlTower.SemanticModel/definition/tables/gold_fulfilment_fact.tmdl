@@ -1,0 +1,208 @@
+table gold_fulfilment_fact
+
+	measure 'Orders' = COUNTROWS ( gold_fulfilment_fact )
+		formatString: #,0
+		displayFolder: Volume
+		description: Orders created
+
+	measure 'Delivered Orders' = CALCULATE ( [Orders], gold_fulfilment_fact[is_delivered] = TRUE () )
+		formatString: #,0
+		displayFolder: Volume
+		description: Orders delivered
+
+	measure 'Cancelled %' = DIVIDE ( CALCULATE ( [Orders], gold_fulfilment_fact[is_cancelled] = TRUE () ), [Orders] )
+		formatString: 0.0%
+		displayFolder: Volume
+		description: Share of orders cancelled
+
+	measure 'On-Time Orders' = CALCULATE ( [Orders], gold_fulfilment_fact[is_on_time] = TRUE () )
+		formatString: #,0
+		displayFolder: Service
+		description: Delivered on or before the promise
+
+	measure 'Late Orders' = [Delivered Orders] - [On-Time Orders]
+		formatString: #,0
+		displayFolder: Service
+		description: Delivered after the promise
+
+	measure 'On-Time Delivery %' = DIVIDE ( [On-Time Orders], [Delivered Orders] )
+		formatString: 0.0%
+		displayFolder: Service
+		description: On-time deliveries as a share of all deliveries
+
+	measure 'On-Time Delivery % PW' = CALCULATE ( [On-Time Delivery %], DATEADD ( gold_dim_date[date], -7, DAY ) )
+		formatString: 0.0%
+		displayFolder: Service
+		description: Same measure, one week earlier
+
+	measure 'On-Time Delivery % WoW' =
+			VAR Curr = [On-Time Delivery %]
+			VAR Prev = [On-Time Delivery % PW]
+			RETURN
+			    IF ( NOT ISBLANK ( Prev ), Curr - Prev )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Service
+		description: Change in on-time percentage points vs previous week
+
+	measure 'Avg Click-to-Deliver (h)' = AVERAGE ( gold_fulfilment_fact[click_to_deliver_h] )
+		formatString: 0.0
+		displayFolder: Cycle Time
+		description: Average hours from order to delivery
+
+	measure 'P90 Click-to-Deliver (h)' =
+			PERCENTILEX.INC (
+			    FILTER ( gold_fulfilment_fact, NOT ISBLANK ( gold_fulfilment_fact[click_to_deliver_h] ) ),
+			    gold_fulfilment_fact[click_to_deliver_h],
+			    0.9
+			)
+		formatString: 0.0
+		displayFolder: Cycle Time
+		description: 90th percentile hours from order to delivery: the experience of the slowest 10%
+
+	measure 'P90 Warehouse Time (h)' =
+			PERCENTILEX.INC (
+			    FILTER ( gold_fulfilment_fact, NOT ISBLANK ( gold_fulfilment_fact[warehouse_h] ) ),
+			    gold_fulfilment_fact[warehouse_h],
+			    0.9
+			)
+		formatString: 0.0
+		displayFolder: Cycle Time
+		description: 90th percentile hours from payment to shipping
+
+	measure 'Avg Transit (h)' = AVERAGE ( gold_fulfilment_fact[transit_h] )
+		formatString: 0.0
+		displayFolder: Cycle Time
+		description: Average carrier hours from shipped to delivered
+
+	measure 'Avg Delay When Late (h)' = CALCULATE ( AVERAGE ( gold_fulfilment_fact[delivery_delay_h] ), gold_fulfilment_fact[is_on_time] = FALSE () )
+		formatString: 0.0
+		displayFolder: Service
+		description: How late, on average, late orders are
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column warehouse_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column region
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: region
+
+	column channel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: channel
+
+	column service_level
+		dataType: string
+		summarizeBy: none
+		sourceColumn: service_level
+
+	column carrier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: carrier
+
+	column current_stage
+		dataType: string
+		summarizeBy: none
+		sourceColumn: current_stage
+
+	column order_value
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_value
+
+	column created_ts
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: created_ts
+
+	column shipped_ts
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: shipped_ts
+
+	column delivered_ts
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: delivered_ts
+
+	column promised_delivery_ts
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: promised_delivery_ts
+
+	column is_delivered
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+	column is_cancelled
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_cancelled
+
+	column is_on_time
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_on_time
+
+	column click_to_ship_h
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: click_to_ship_h
+
+	column warehouse_h
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: warehouse_h
+
+	column transit_h
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: transit_h
+
+	column click_to_deliver_h
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: click_to_deliver_h
+
+	column delivery_delay_h
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: delivery_delay_h
+
+	partition gold_fulfilment_fact = entity
+		mode: directLake
+		source
+			entityName: gold_fulfilment_fact
+			schemaName: control_tower
+			expressionSource: DatabaseQuery

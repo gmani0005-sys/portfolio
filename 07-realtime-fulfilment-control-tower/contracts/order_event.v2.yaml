@@ -1,0 +1,26 @@
+# Data contract: order lifecycle events published by the Order Management System
+# to Event Hubs topic `oms.order-events`. Owner: OMS platform team. Consumer: data platform.
+name: order_event
+version: 2
+compatibility: BACKWARD     # v2 adds optional fields only; v1 producers remain valid
+key: event_id
+ordering: per order_id by sequence_no (NOT guaranteed across partitions or on retry)
+delivery: at-least-once     # duplicates are expected and must be removed downstream
+fields:
+  event_id:              {type: string, required: true,  description: "UUID, unique per emitted event"}
+  order_id:              {type: string, required: true,  pattern: "^ORD-[0-9]{7}$"}
+  sequence_no:           {type: integer, required: true, min: 1, description: "Monotonic per order"}
+  event_type:            {type: string, required: true,  enum: [CREATED, PAID, PICKED, PACKED, SHIPPED, OUT_FOR_DELIVERY, DELIVERED, CANCELLED]}
+  event_ts:              {type: timestamp, required: true, description: "When it happened at source (UTC, ISO-8601)"}
+  channel:               {type: string, required: true,  enum: [Web, App, Marketplace]}
+  service_level:         {type: string, required: true,  enum: [Express, Standard]}
+  region:                {type: string, required: true,  enum: [North, South, West, East]}
+  warehouse_id:          {type: string, required: true}
+  carrier:               {type: string, required: false, description: "Set from SHIPPED onwards"}
+  order_value:           {type: decimal, required: true, min: 0}
+  promised_delivery_ts:  {type: timestamp, required: true}
+  delivery_attempts:     {type: integer, required: false, since_version: 2}
+  schema_version:        {type: integer, required: true, enum: [1, 2]}
+quality_slo:
+  max_invalid_rate_pct: 0.5   # above this, the pipeline alerts the producer team
+  max_end_to_end_latency_seconds: 60

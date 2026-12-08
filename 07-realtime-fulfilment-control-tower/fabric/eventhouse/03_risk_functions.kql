@@ -1,0 +1,54 @@
+// ============================================================================
+// Hot-path risk scoring: same rules and formula as src/control_tower/risk.py,
+// evaluated every minute against now() by the Activator and the live dashboard.
+// ============================================================================
+
+.create-or-alter function with (folder = "ControlTower/Risk", docstring = "Score every open order as of a point in time")
+OpenOrderRisk(asOf: datetime) {
+    let p = RiskParams();
+    let stall_factor = toscalar(p | project stall_factor);
+    let stall_min = toscalar(p | project stall_min_minutes);
+    OrdersLatest
+    | where event_type !in ("DELIVERED", "CANCELLED")
+    | project order_id, service_level, region, warehouse_id, carrier, channel, order_value,
+              current_stage = event_type, stage_entered_ts = event_ts, promised_delivery_ts
+    | lookup kind = leftouter SlaPlan() on service_level, current_stage
+    | extend minutes_in_stage = round(datetime_diff("second", asOf, stage_entered_ts) / 60.0, 1)
+    | extend remaining_minutes = max_of(expected_minutes - minutes_in_stage, 0.0) + remaining_after_minutes
+    | extend projected_delivery_ts = asOf + remaining_minutes * 1m
+    | extend slack_minutes = round(datetime_diff("second", promised_delivery_ts, projected_delivery_ts) / 60.0, 1)
+    | extend stall_threshold = max_of(stall_factor * expected_minutes, stall_min) + scan_lag_allowance_minutes
+    | extend risk_level = case(
+        asOf > promised_delivery_ts, "BREACHED",
+        minutes_in_stage > stall_threshold, "STALLED",
+        projected_delivery_ts > promised_delivery_ts, "AT_RISK",
+        "ON_TRACK")
+    | extend risk_reason = case(
+        risk_level == "BREACHED", "Promise time has passed",
+        risk_level == "STALLED", strcat("No progress for ", tostring(round(minutes_in_stage, 0)), " min in ", current_stage,
+                                        " (plan ", tostring(expected_minutes), ")"),
+        risk_level == "AT_RISK", strcat("Projected ", tostring(round(-slack_minutes, 0)), " min after promise"),
+        "")
+    | extend as_of_ts = asOf
+    | project as_of_ts, order_id, service_level, region, warehouse_id, carrier, channel, order_value, current_stage,
+              stage_entered_ts, minutes_in_stage, promised_delivery_ts, projected_delivery_ts, slack_minutes,
+              risk_level, risk_reason
+}
+
+.create-or-alter function with (folder = "ControlTower/Risk", docstring = "Open-order risk right now (used by Activator and dashboard)")
+OpenOrderRiskNow() {
+    OpenOrderRisk(now())
+}
+
+.create-or-alter function with (folder = "ControlTower/Monitoring", docstring = "End-to-end latency and data quality, last N minutes")
+PipelineHealth(window: timespan) {
+    let typed = OrderEvents | where ingested_ts > ago(window);
+    let rejected = RejectedOrderEvents | where ingested_ts > ago(window) | count;
+    typed
+    | summarize events = count(),
+                p50_source_to_query_s = percentile(datetime_diff("second", ingested_ts, event_ts), 50),
+                p95_source_to_query_s = percentile(datetime_diff("second", ingested_ts, event_ts), 95),
+                p95_broker_to_query_s = percentile(datetime_diff("second", ingested_ts, enqueued_ts), 95)
+    | extend rejected = toscalar(rejected)
+    | extend invalid_rate_pct = round(100.0 * rejected / (events + rejected), 2)
+}

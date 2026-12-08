@@ -1,0 +1,4 @@
+role 'Region North'
+	modelPermission: read
+
+	tablePermission gold_dim_warehouse = gold_dim_warehouse[region] = "North"
