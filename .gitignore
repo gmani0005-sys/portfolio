@@ -1,0 +1,13 @@
+# Office / Power BI temp and lock files
+~$*
+*.tmp
+.pbi/cache.abf
+*/.pbi/localSettings.json
+# Python
+__pycache__/
+*.pyc
+.venv/
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

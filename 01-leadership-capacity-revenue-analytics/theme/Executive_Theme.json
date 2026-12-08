@@ -1,0 +1,26 @@
+{
+  "name": "Medical Affairs Executive",
+  "dataColors": ["#1F3864", "#A6AEB8", "#4F81BD", "#2E7D32", "#F2A900", "#C62828", "#7F8C99", "#B8C7DC"],
+  "background": "#FFFFFF",
+  "foreground": "#1B1F24",
+  "tableAccent": "#1F3864",
+  "good": "#2E7D32",
+  "neutral": "#F2A900",
+  "bad": "#C62828",
+  "textClasses": {
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#1F3864" },
+    "title":   { "fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#1B1F24" },
+    "header":  { "fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#1B1F24" },
+    "label":   { "fontFace": "Segoe UI", "fontSize": 10, "color": "#4A5560" }
+  },
+  "visualStyles": {
+    "*": { "*": {
+      "border": [{ "show": false }],
+      "dropShadow": [{ "show": false }],
+      "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }]
+    }},
+    "page": { "*": {
+      "background": [{ "color": { "solid": { "color": "#F4F6F8" } }, "transparency": 0 }]
+    }}
+  }
+}
