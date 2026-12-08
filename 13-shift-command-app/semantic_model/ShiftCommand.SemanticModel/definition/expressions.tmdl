@@ -1,0 +1,5 @@
+expression DatabaseQuery =
+			let
+			    database = Sql.Database("<shift-command-lakehouse>.datawarehouse.fabric.microsoft.com", "<shift-command-lakehouse-id>")
+			in
+			    database

@@ -1,0 +1,27 @@
+relationship station_minute_to_minute
+	fromColumn: fact_station_minute.ts
+	toColumn: dim_minute.ts
+
+relationship buffer_minute_to_minute
+	fromColumn: fact_buffer_minute.ts
+	toColumn: dim_minute.ts
+
+relationship plan_minute_to_minute
+	fromColumn: fact_plan_minute.ts
+	toColumn: dim_minute.ts
+
+relationship station_minute_to_station
+	fromColumn: fact_station_minute.station
+	toColumn: dim_station.station
+
+relationship buffer_minute_to_buffer
+	fromColumn: fact_buffer_minute.buffer_id
+	toColumn: dim_buffer.buffer_id
+
+relationship minute_to_shift
+	fromColumn: dim_minute.shift_id
+	toColumn: dim_shift.shift_id
+
+relationship planned_stop_to_shift
+	fromColumn: fact_planned_stop.shift_id
+	toColumn: dim_shift.shift_id

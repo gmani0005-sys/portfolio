@@ -1,0 +1,15 @@
+// Previous late shifts: good units by the same point in the shift, and at the end.
+DEFINE
+    VAR __shift = "{{shiftId}}"
+    VAR __asOf = {{asOf}}
+    VAR __start = LOOKUPVALUE ( dim_shift[start_ts], dim_shift[shift_id], __shift )
+    VAR __minute = DATEDIFF ( __start, __asOf, MINUTE )
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_shift[shift_id],
+    dim_shift[date],
+    FILTER ( ALL ( dim_shift[shift_id] ), dim_shift[shift_id] <> __shift && dim_shift[shift_id] < __shift ),
+    "good_units_by_now", CALCULATE ( [Good Units], dim_minute[minute] < __minute ),
+    "good_units_shift", [Good Units]
+)
+ORDER BY dim_shift[shift_id]

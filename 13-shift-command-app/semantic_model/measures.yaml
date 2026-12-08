@@ -1,0 +1,145 @@
+# One measure catalogue for both platforms.
+# scripts/generate_models.py writes the Power BI semantic model (TMDL, DAX) and the
+# Databricks Unity Catalog metric view (SQL) from this file, so the two cannot drift.
+# Grain of the station fact: one row per station per minute of the shift.
+
+station_measures:
+  - name: Good Units
+    key: good_units
+    format: "#,0"
+    description: Units packed (finished, passed test)
+    dax: CALCULATE ( SUM ( fact_station_minute[units_out] ), dim_station[station] = "Pack" )
+    sql: SUM(units_out) FILTER (WHERE station = 'Pack')
+
+  - name: Rework Units
+    key: rework_units_total
+    format: "#,0"
+    description: Units that failed end-of-line test and went to rework
+    dax: SUM ( fact_station_minute[rework_units] )
+    sql: SUM(rework_units)
+
+  - name: Tested Units
+    key: tested_units
+    format: "#,0"
+    description: Units through the test station, passed or failed
+    dax: CALCULATE ( SUM ( fact_station_minute[units_out] ) + SUM ( fact_station_minute[rework_units] ), dim_station[station] = "Test" )
+    sql: SUM(units_out + rework_units) FILTER (WHERE station = 'Test')
+
+  - name: First Pass Yield
+    key: first_pass_yield
+    format: "0.0%"
+    description: Share of tested units that pass first time (the Quality factor of OEE)
+    dax: DIVIDE ( CALCULATE ( SUM ( fact_station_minute[units_out] ), dim_station[station] = "Test" ), [Tested Units] )
+    sql: SUM(units_out) FILTER (WHERE station = 'Test') / NULLIF(SUM(units_out + rework_units) FILTER (WHERE station = 'Test'), 0)
+
+  - name: Planned Minutes
+    key: planned_minutes
+    format: "#,0"
+    description: Station minutes scheduled to produce (breaks excluded; changeovers included)
+    dax: SUM ( fact_station_minute[is_planned_time] )
+    sql: SUM(is_planned_time)
+
+  - name: Run Minutes
+    key: run_minutes
+    format: "#,0"
+    description: Minutes the station was available (running, or starved / blocked by its neighbours)
+    dax: CALCULATE ( COUNTROWS ( fact_station_minute ), fact_station_minute[state] IN { "Running", "Starved", "Blocked" } )
+    sql: COUNT(1) FILTER (WHERE state IN ('Running', 'Starved', 'Blocked'))
+
+  - name: Down Minutes
+    key: down_minutes
+    format: "#,0"
+    description: Unplanned stop minutes
+    dax: CALCULATE ( COUNTROWS ( fact_station_minute ), fact_station_minute[state] = "Down" )
+    sql: COUNT(1) FILTER (WHERE state = 'Down')
+
+  - name: Changeover Minutes
+    key: changeover_minutes
+    format: "#,0"
+    description: Planned changeover minutes (an availability loss in OEE)
+    dax: CALCULATE ( COUNTROWS ( fact_station_minute ), fact_station_minute[state] = "Changeover" )
+    sql: COUNT(1) FILTER (WHERE state = 'Changeover')
+
+  - name: Units Processed
+    key: units_processed
+    format: "#,0"
+    description: Units a station finished, good or rework
+    dax: SUM ( fact_station_minute[units_out] ) + SUM ( fact_station_minute[rework_units] )
+    sql: SUM(units_out + rework_units)
+
+  - name: Ideal Units
+    key: ideal_units
+    format: "#,0"
+    description: Units the station would make at its ideal rate in its run minutes
+    dax: SUMX ( FILTER ( fact_station_minute, fact_station_minute[state] IN { "Running", "Starved", "Blocked" } ), RELATED ( dim_station[ideal_per_hour] ) / 60 )
+    sql: SUM(CASE WHEN state IN ('Running', 'Starved', 'Blocked') THEN ideal_per_hour / 60.0 END)
+
+  - name: Availability
+    key: availability
+    format: "0.0%"
+    description: Run minutes / planned minutes
+    dax: DIVIDE ( [Run Minutes], [Planned Minutes] )
+    sql: COUNT(1) FILTER (WHERE state IN ('Running', 'Starved', 'Blocked')) / NULLIF(SUM(is_planned_time), 0)
+
+  - name: Performance
+    key: performance
+    format: "0.0%"
+    description: Units processed / ideal units
+    dax: DIVIDE ( [Units Processed], [Ideal Units] )
+    sql: SUM(units_out + rework_units) / NULLIF(SUM(CASE WHEN state IN ('Running', 'Starved', 'Blocked') THEN ideal_per_hour / 60.0 END), 0)
+
+  - name: Bottleneck Availability
+    key: bottleneck_availability
+    format: "0.0%"
+    description: Availability of the constraint station (Weld)
+    dax: CALCULATE ( [Availability], dim_station[is_bottleneck] = 1 )
+    sql: COUNT(1) FILTER (WHERE is_bottleneck = 1 AND state IN ('Running', 'Starved', 'Blocked')) / NULLIF(SUM(is_planned_time) FILTER (WHERE is_bottleneck = 1), 0)
+
+  - name: Bottleneck Performance
+    key: bottleneck_performance
+    format: "0.0%"
+    description: Performance of the constraint station (Weld)
+    dax: CALCULATE ( [Performance], dim_station[is_bottleneck] = 1 )
+    sql: SUM(units_out + rework_units) FILTER (WHERE is_bottleneck = 1) / NULLIF(SUM(CASE WHEN is_bottleneck = 1 AND state IN ('Running', 'Starved', 'Blocked') THEN ideal_per_hour / 60.0 END), 0)
+
+  - name: Bottleneck Units Per Run Hour
+    key: bottleneck_units_per_run_hour
+    format: "#,0.0"
+    description: What the constraint makes per hour while it is available; sets the line's pace
+    dax: CALCULATE ( DIVIDE ( SUM ( fact_station_minute[units_out] ), [Run Minutes] / 60 ), dim_station[is_bottleneck] = 1 )
+    sql: SUM(units_out) FILTER (WHERE is_bottleneck = 1) / NULLIF(COUNT(1) FILTER (WHERE is_bottleneck = 1 AND state IN ('Running', 'Starved', 'Blocked')) / 60.0, 0)
+
+  - name: Line OEE
+    key: line_oee
+    format: "0.0%"
+    description: Bottleneck availability x bottleneck performance x first pass yield
+    dax: "[Bottleneck Availability] * [Bottleneck Performance] * CALCULATE ( [First Pass Yield], REMOVEFILTERS ( dim_station ) )"
+    sql: >-
+      (COUNT(1) FILTER (WHERE is_bottleneck = 1 AND state IN ('Running', 'Starved', 'Blocked')) / NULLIF(SUM(is_planned_time) FILTER (WHERE is_bottleneck = 1), 0))
+      * (SUM(units_out + rework_units) FILTER (WHERE is_bottleneck = 1) / NULLIF(SUM(CASE WHEN is_bottleneck = 1 AND state IN ('Running', 'Starved', 'Blocked') THEN ideal_per_hour / 60.0 END), 0))
+      * (SUM(units_out) FILTER (WHERE station = 'Test') / NULLIF(SUM(units_out + rework_units) FILTER (WHERE station = 'Test'), 0))
+
+plan_measures:
+  - name: Plan Units
+    key: plan_units_total
+    format: "#,0"
+    description: Units the shift plan expects by the end of the filtered minutes
+    dax: SUM ( fact_plan_minute[plan_units] )
+    sql: SUM(plan_units)
+
+  - name: Plan Units Shift
+    key: plan_units_shift
+    format: "#,0"
+    description: Units planned for the whole shift, whatever the time filter
+    dax: CALCULATE ( [Plan Units], REMOVEFILTERS ( dim_minute ), VALUES ( dim_minute[shift_id] ) )
+    sql: null      # computed in the query: the metric view sums plan_units over the shift without a time filter
+
+buffer_measures:
+  - name: Buffer Units
+    key: buffer_units
+    format: "#,0"
+    description: Units waiting in a buffer at the last minute in the filter (semi-additive)
+    dax: |-
+      VAR LastTs = MAX ( fact_buffer_minute[ts] )
+      RETURN CALCULATE ( SUM ( fact_buffer_minute[units] ), fact_buffer_minute[ts] = LastTs )
+    sql: null      # read directly from fact_buffer_minute at the as-of minute

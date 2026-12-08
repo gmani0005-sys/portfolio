@@ -1,0 +1,5 @@
+buffer_id,from_station,to_station,capacity
+B1,Cut,Weld,40
+B2,Weld,Assembly,30
+B3,Assembly,Test,25
+B4,Test,Pack,20

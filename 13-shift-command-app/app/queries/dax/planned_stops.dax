@@ -1,0 +1,18 @@
+// Planned stops for the whole shift, past and upcoming. The meal break is one line-wide stop.
+DEFINE
+    VAR __shift = "{{shiftId}}"
+EVALUATE
+VAR __s =
+    SUMMARIZECOLUMNS (
+        fact_planned_stop[type], fact_planned_stop[reason], fact_planned_stop[start], fact_planned_stop[end],
+        TREATAS ( { __shift }, dim_shift[shift_id] ),
+        "one_station", MAX ( fact_planned_stop[station] )
+    )
+RETURN
+    SELECTCOLUMNS (
+        __s,
+        "station", IF ( fact_planned_stop[type] = "Break", "Whole line", [one_station] ),
+        "type", fact_planned_stop[type], "reason", fact_planned_stop[reason],
+        "start_minute", fact_planned_stop[start], "end_minute", fact_planned_stop[end]
+    )
+ORDER BY [start_minute]

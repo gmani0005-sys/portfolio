@@ -1,0 +1,28 @@
+table dim_station
+
+	column station
+		dataType: string
+		summarizeBy: none
+		sourceColumn: station
+
+	column seq
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: seq
+
+	column ideal_per_hour
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: ideal_per_hour
+
+	column is_bottleneck
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_bottleneck
+
+	partition dim_station = entity
+		mode: directLake
+		source
+			entityName: dim_station
+			schemaName: dbo
+			expressionSource: DatabaseQuery

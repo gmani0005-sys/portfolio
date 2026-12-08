@@ -1,0 +1,6 @@
+station,seq,ideal_per_hour,is_bottleneck
+Cut,1,62,0
+Weld,2,54,1
+Assembly,3,60,0
+Test,4,60,0
+Pack,5,66,0

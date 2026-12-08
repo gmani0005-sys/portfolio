@@ -1,0 +1,28 @@
+table dim_buffer
+
+	column buffer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: buffer_id
+
+	column from_station
+		dataType: string
+		summarizeBy: none
+		sourceColumn: from_station
+
+	column to_station
+		dataType: string
+		summarizeBy: none
+		sourceColumn: to_station
+
+	column capacity
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: capacity
+
+	partition dim_buffer = entity
+		mode: directLake
+		source
+			entityName: dim_buffer
+			schemaName: dbo
+			expressionSource: DatabaseQuery

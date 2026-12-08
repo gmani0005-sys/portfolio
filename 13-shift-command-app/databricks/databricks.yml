@@ -1,0 +1,47 @@
+# Declarative Automation Bundle: the metric views and the Shift Command Databricks App.
+bundle:
+  name: shift_command
+
+variables:
+  catalog:
+    default: manufacturing
+  warehouse_id:
+    description: SQL warehouse that runs the app's queries and the setup job
+
+resources:
+  apps:
+    shift_command:
+      name: shift-command-${bundle.target}
+      description: Line 2 shift screen on the Unity Catalog metric views
+      source_code_path: ./app
+      resources:
+        - name: sql-warehouse
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+      user_api_scopes: [sql]
+
+  jobs:
+    shift_command_setup:
+      name: shift_command_setup
+      tasks:
+        - task_key: schema_and_tables
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file: { path: ./sql/00_setup.sql }
+            parameters: { catalog: "${var.catalog}" }
+        - task_key: metric_views
+          depends_on: [{ task_key: schema_and_tables }]
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file: { path: ./sql/20_metric_views.sql }
+            parameters: { catalog: "${var.catalog}" }
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
+    variables:
+      catalog: manufacturing

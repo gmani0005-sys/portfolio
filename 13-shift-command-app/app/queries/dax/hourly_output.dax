@@ -1,0 +1,14 @@
+// Good units and plan by hour of the shift. Hours that have not started return blank output.
+DEFINE
+    VAR __shift = "{{shiftId}}"
+    VAR __asOf = {{asOf}}
+    VAR __toNow = FILTER ( ALL ( dim_minute[ts] ), dim_minute[ts] < __asOf )
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_minute[hour],
+    TREATAS ( { __shift }, dim_shift[shift_id] ),
+    "plan_units", [Plan Units],
+    "good_units", CALCULATE ( [Good Units], __toNow ),
+    "rework_units", CALCULATE ( [Rework Units], __toNow )
+)
+ORDER BY dim_minute[hour]

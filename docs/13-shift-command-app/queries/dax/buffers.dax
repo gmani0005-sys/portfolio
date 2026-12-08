@@ -1,0 +1,25 @@
+// Work in progress between stations at the last minute, and how many minutes it would keep the next station busy.
+DEFINE
+    VAR __shift = "{{shiftId}}"
+    VAR __asOf = {{asOf}}
+    VAR __shiftF = TREATAS ( { __shift }, dim_shift[shift_id] )
+    VAR __last60 = FILTER ( ALL ( dim_minute[ts] ), dim_minute[ts] >= __asOf - TIME ( 1, 0, 0 ) && dim_minute[ts] < __asOf )
+EVALUATE
+VAR __b =
+    ADDCOLUMNS (
+        SUMMARIZE ( dim_buffer, dim_buffer[buffer_id], dim_buffer[from_station], dim_buffer[to_station], dim_buffer[capacity] ),
+        "units", CALCULATE ( [Buffer Units], __shiftF, dim_minute[ts] = __asOf - TIME ( 0, 1, 0 ) )
+    )
+RETURN
+    ADDCOLUMNS (
+        __b,
+        "minutes_of_cover",
+            VAR __perMin =
+                CALCULATE (
+                    DIVIDE ( [Units Processed], [Run Minutes] ),
+                    __shiftF, __last60,
+                    TREATAS ( { dim_buffer[to_station] }, dim_station[station] )
+                )
+            RETURN DIVIDE ( [units], __perMin )
+    )
+ORDER BY dim_buffer[buffer_id]

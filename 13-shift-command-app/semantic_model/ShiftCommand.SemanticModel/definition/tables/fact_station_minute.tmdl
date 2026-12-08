@@ -1,0 +1,117 @@
+table fact_station_minute
+
+	measure 'Good Units' = CALCULATE ( SUM ( fact_station_minute[units_out] ), dim_station[station] = "Pack" )
+		formatString: #,0
+		description: Units packed (finished, passed test)
+
+	measure 'Rework Units' = SUM ( fact_station_minute[rework_units] )
+		formatString: #,0
+		description: Units that failed end-of-line test and went to rework
+
+	measure 'Tested Units' = CALCULATE ( SUM ( fact_station_minute[units_out] ) + SUM ( fact_station_minute[rework_units] ), dim_station[station] = "Test" )
+		formatString: #,0
+		description: Units through the test station, passed or failed
+
+	measure 'First Pass Yield' = DIVIDE ( CALCULATE ( SUM ( fact_station_minute[units_out] ), dim_station[station] = "Test" ), [Tested Units] )
+		formatString: 0.0%
+		description: Share of tested units that pass first time (the Quality factor of OEE)
+
+	measure 'Planned Minutes' = SUM ( fact_station_minute[is_planned_time] )
+		formatString: #,0
+		description: Station minutes scheduled to produce (breaks excluded; changeovers included)
+
+	measure 'Run Minutes' = CALCULATE ( COUNTROWS ( fact_station_minute ), fact_station_minute[state] IN { "Running", "Starved", "Blocked" } )
+		formatString: #,0
+		description: Minutes the station was available (running, or starved / blocked by its neighbours)
+
+	measure 'Down Minutes' = CALCULATE ( COUNTROWS ( fact_station_minute ), fact_station_minute[state] = "Down" )
+		formatString: #,0
+		description: Unplanned stop minutes
+
+	measure 'Changeover Minutes' = CALCULATE ( COUNTROWS ( fact_station_minute ), fact_station_minute[state] = "Changeover" )
+		formatString: #,0
+		description: Planned changeover minutes (an availability loss in OEE)
+
+	measure 'Units Processed' = SUM ( fact_station_minute[units_out] ) + SUM ( fact_station_minute[rework_units] )
+		formatString: #,0
+		description: Units a station finished, good or rework
+
+	measure 'Ideal Units' = SUMX ( FILTER ( fact_station_minute, fact_station_minute[state] IN { "Running", "Starved", "Blocked" } ), RELATED ( dim_station[ideal_per_hour] ) / 60 )
+		formatString: #,0
+		description: Units the station would make at its ideal rate in its run minutes
+
+	measure 'Availability' = DIVIDE ( [Run Minutes], [Planned Minutes] )
+		formatString: 0.0%
+		description: Run minutes / planned minutes
+
+	measure 'Performance' = DIVIDE ( [Units Processed], [Ideal Units] )
+		formatString: 0.0%
+		description: Units processed / ideal units
+
+	measure 'Bottleneck Availability' = CALCULATE ( [Availability], dim_station[is_bottleneck] = 1 )
+		formatString: 0.0%
+		description: Availability of the constraint station (Weld)
+
+	measure 'Bottleneck Performance' = CALCULATE ( [Performance], dim_station[is_bottleneck] = 1 )
+		formatString: 0.0%
+		description: Performance of the constraint station (Weld)
+
+	measure 'Bottleneck Units Per Run Hour' = CALCULATE ( DIVIDE ( SUM ( fact_station_minute[units_out] ), [Run Minutes] / 60 ), dim_station[is_bottleneck] = 1 )
+		formatString: #,0.0
+		description: What the constraint makes per hour while it is available; sets the line's pace
+
+	measure 'Line OEE' = [Bottleneck Availability] * [Bottleneck Performance] * CALCULATE ( [First Pass Yield], REMOVEFILTERS ( dim_station ) )
+		formatString: 0.0%
+		description: Bottleneck availability x bottleneck performance x first pass yield
+
+	column shift_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: shift_id
+
+	column station
+		dataType: string
+		summarizeBy: none
+		sourceColumn: station
+
+	column ts
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: ts
+
+	column minute
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: minute
+
+	column state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: reason
+
+	column units_out
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: units_out
+
+	column rework_units
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: rework_units
+
+	column is_planned_time
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: is_planned_time
+
+	partition fact_station_minute = entity
+		mode: directLake
+		source
+			entityName: fact_station_minute
+			schemaName: dbo
+			expressionSource: DatabaseQuery

@@ -1,0 +1,41 @@
+// One row per station: state in the last minute, how long it has been in that state, and shift-to-date OEE parts.
+DEFINE
+    VAR __shift = "{{shiftId}}"
+    VAR __asOf = {{asOf}}
+    VAR __lastMinute = __asOf - TIME ( 0, 1, 0 )
+    VAR __start = LOOKUPVALUE ( dim_shift[start_ts], dim_shift[shift_id], __shift )
+    VAR __shiftF = TREATAS ( { __shift }, dim_shift[shift_id] )
+    VAR __toNow = FILTER ( ALL ( dim_minute[ts] ), dim_minute[ts] < __asOf )
+    VAR __last60 = FILTER ( ALL ( dim_minute[ts] ), dim_minute[ts] >= __asOf - TIME ( 1, 0, 0 ) && dim_minute[ts] < __asOf )
+EVALUATE
+VAR __rows =
+    ADDCOLUMNS (
+        VALUES ( dim_station[station] ),
+        "seq", CALCULATE ( MAX ( dim_station[seq] ) ),
+        "state", CALCULATE ( MAX ( fact_station_minute[state] ), __shiftF, dim_minute[ts] = __lastMinute ),
+        "reason", CALCULATE ( MAX ( fact_station_minute[reason] ), __shiftF, dim_minute[ts] = __lastMinute ),
+        "units_out", CALCULATE ( SUM ( fact_station_minute[units_out] ), __shiftF, __toNow ),
+        "units_last_60", CALCULATE ( SUM ( fact_station_minute[units_out] ), __shiftF, __last60 ),
+        "down_minutes", CALCULATE ( [Down Minutes], __shiftF, __toNow ) + 0,
+        "availability", CALCULATE ( [Availability], __shiftF, __toNow ),
+        "performance", CALCULATE ( [Performance], __shiftF, __toNow ),
+        "is_bottleneck", CALCULATE ( MAX ( dim_station[is_bottleneck] ) )
+    )
+RETURN
+    SELECTCOLUMNS (
+        __rows,
+        "station", dim_station[station], "seq", [seq], "state", [state], "reason", [reason],
+        "minutes_in_state",
+            VAR __s = [state]
+            VAR __lastOther =
+                CALCULATE (
+                    MAX ( fact_station_minute[ts] ),
+                    __shiftF, __toNow,
+                    TREATAS ( { dim_station[station] }, fact_station_minute[station] ),
+                    fact_station_minute[state] <> __s
+                )
+            RETURN IF ( ISBLANK ( __lastOther ), DATEDIFF ( __start, __asOf, MINUTE ), DATEDIFF ( __lastOther, __asOf, MINUTE ) - 1 ),
+        "units_out", [units_out], "units_last_60", [units_last_60], "down_minutes", [down_minutes],
+        "availability", [availability], "performance", [performance], "is_bottleneck", [is_bottleneck]
+    )
+ORDER BY [seq]

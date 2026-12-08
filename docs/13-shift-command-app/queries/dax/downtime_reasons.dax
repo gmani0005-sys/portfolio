@@ -1,0 +1,24 @@
+// Stop minutes so far this shift by station and reason. Changeovers are planned; breakdowns are not.
+DEFINE
+    VAR __shift = "{{shiftId}}"
+    VAR __asOf = {{asOf}}
+EVALUATE
+VAR __t =
+    SUMMARIZECOLUMNS (
+        fact_station_minute[station],
+        fact_station_minute[reason],
+        fact_station_minute[state],
+        TREATAS ( { __shift }, dim_shift[shift_id] ),
+        FILTER ( ALL ( dim_minute[ts] ), dim_minute[ts] < __asOf ),
+        TREATAS ( { "Down", "Changeover" }, fact_station_minute[state] ),
+        "minutes", COUNTROWS ( fact_station_minute )
+    )
+RETURN
+    SELECTCOLUMNS (
+        __t,
+        "station", fact_station_minute[station],
+        "reason", fact_station_minute[reason],
+        "kind", IF ( fact_station_minute[state] = "Changeover", "Planned", "Unplanned" ),
+        "minutes", [minutes]
+    )
+ORDER BY [minutes] DESC

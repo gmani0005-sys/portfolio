@@ -1,0 +1,39 @@
+table fact_buffer_minute
+
+	measure 'Buffer Units' =
+			VAR LastTs = MAX ( fact_buffer_minute[ts] )
+			RETURN CALCULATE ( SUM ( fact_buffer_minute[units] ), fact_buffer_minute[ts] = LastTs )
+		formatString: #,0
+		description: Units waiting in a buffer at the last minute in the filter (semi-additive)
+
+	column shift_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: shift_id
+
+	column buffer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: buffer_id
+
+	column ts
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: ts
+
+	column minute
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: minute
+
+	column units
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: units
+
+	partition fact_buffer_minute = entity
+		mode: directLake
+		source
+			entityName: fact_buffer_minute
+			schemaName: dbo
+			expressionSource: DatabaseQuery

@@ -1,0 +1,31 @@
+table fact_plan_minute
+
+	measure 'Plan Units' = SUM ( fact_plan_minute[plan_units] )
+		formatString: #,0
+		description: Units the shift plan expects by the end of the filtered minutes
+
+	measure 'Plan Units Shift' = CALCULATE ( [Plan Units], REMOVEFILTERS ( dim_minute ), VALUES ( dim_minute[shift_id] ) )
+		formatString: #,0
+		description: Units planned for the whole shift, whatever the time filter
+
+	column shift_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: shift_id
+
+	column ts
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: ts
+
+	column plan_units
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: plan_units
+
+	partition fact_plan_minute = entity
+		mode: directLake
+		source
+			entityName: fact_plan_minute
+			schemaName: dbo
+			expressionSource: DatabaseQuery

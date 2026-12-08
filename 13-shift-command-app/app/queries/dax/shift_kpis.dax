@@ -1,0 +1,24 @@
+// Headline numbers for the shift, as of a point in time.
+// The app replaces {{shiftId}} and {{asOf}} (a DAX DATETIME) before calling the Execute Queries API.
+DEFINE
+    VAR __shift = "{{shiftId}}"
+    VAR __asOf = {{asOf}}
+    VAR __start = LOOKUPVALUE ( dim_shift[start_ts], dim_shift[shift_id], __shift )
+    VAR __elapsed = DATEDIFF ( __start, __asOf, MINUTE )
+    VAR __shiftF = TREATAS ( { __shift }, dim_shift[shift_id] )
+    VAR __toNow = FILTER ( ALL ( dim_minute[ts] ), dim_minute[ts] < __asOf )
+    VAR __last60 = FILTER ( ALL ( dim_minute[ts] ), dim_minute[ts] >= __asOf - TIME ( 1, 0, 0 ) && dim_minute[ts] < __asOf )
+EVALUATE
+ROW (
+    "good_units", CALCULATE ( [Good Units], __shiftF, __toNow ),
+    "plan_units_to_now", CALCULATE ( [Plan Units], __shiftF, __toNow ),
+    "plan_units_shift", CALCULATE ( [Plan Units Shift], __shiftF ),
+    "rework_units", CALCULATE ( [Rework Units], __shiftF, __toNow ),
+    "availability", CALCULATE ( [Bottleneck Availability], __shiftF, __toNow ),
+    "performance", CALCULATE ( [Bottleneck Performance], __shiftF, __toNow ),
+    "quality", CALCULATE ( [First Pass Yield], __shiftF, __toNow ),
+    "oee", CALCULATE ( [Line OEE], __shiftF, __toNow ),
+    "good_units_per_hour_last_60", CALCULATE ( [Good Units], __shiftF, __last60 ) * 60 / MAX ( MIN ( 60, __elapsed ), 1 ),
+    "bottleneck_units_per_run_hour_last_60", CALCULATE ( [Bottleneck Units Per Run Hour], __shiftF, __last60 ),
+    "first_pass_yield_last_60", CALCULATE ( [First Pass Yield], __shiftF, __last60 )
+)

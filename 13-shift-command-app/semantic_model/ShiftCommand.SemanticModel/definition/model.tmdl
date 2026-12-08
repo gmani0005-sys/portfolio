@@ -1,0 +1,14 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-IN
+
+ref table dim_shift
+ref table dim_minute
+ref table dim_station
+ref table dim_buffer
+ref table fact_station_minute
+ref table fact_buffer_minute
+ref table fact_plan_minute
+ref table fact_planned_stop

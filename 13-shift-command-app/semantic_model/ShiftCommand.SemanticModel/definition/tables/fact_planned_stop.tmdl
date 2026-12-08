@@ -1,0 +1,48 @@
+table fact_planned_stop
+
+	column shift_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: shift_id
+
+	column station
+		dataType: string
+		summarizeBy: none
+		sourceColumn: station
+
+	column type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: type
+
+	column reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: reason
+
+	column start
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: start
+
+	column end
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: end
+
+	column start_ts
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: start_ts
+
+	column end_ts
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: end_ts
+
+	partition fact_planned_stop = entity
+		mode: directLake
+		source
+			entityName: fact_planned_stop
+			schemaName: dbo
+			expressionSource: DatabaseQuery

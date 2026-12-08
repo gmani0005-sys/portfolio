@@ -1,0 +1,43 @@
+table dim_shift
+
+	column shift_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: shift_id
+
+	column date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: date
+
+	column shift
+		dataType: string
+		summarizeBy: none
+		sourceColumn: shift
+
+	column start_ts
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: start_ts
+
+	column end_ts
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: end_ts
+
+	column plan_units
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: plan_units
+
+	column is_current
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_current
+
+	partition dim_shift = entity
+		mode: directLake
+		source
+			entityName: dim_shift
+			schemaName: dbo
+			expressionSource: DatabaseQuery
