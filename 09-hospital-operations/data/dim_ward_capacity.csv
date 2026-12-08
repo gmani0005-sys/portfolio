@@ -1,0 +1,19 @@
+site,specialty,staffed_beds
+City Central,General Medicine,145
+City Central,Cardiology,53
+City Central,Orthopaedics,41
+City Central,Oncology,38
+City Central,Paediatrics,21
+City Central,Critical Care,20
+North Campus,General Medicine,102
+North Campus,Cardiology,37
+North Campus,Orthopaedics,39
+North Campus,Oncology,26
+North Campus,Paediatrics,15
+North Campus,Critical Care,14
+Riverside,General Medicine,80
+Riverside,Cardiology,29
+Riverside,Orthopaedics,23
+Riverside,Oncology,21
+Riverside,Paediatrics,12
+Riverside,Critical Care,11

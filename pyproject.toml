@@ -5,6 +5,11 @@ testpaths = [
   "05-adf-finance-fpa-ingestion/tests",
   "06-workforce-analytics-end-to-end/tests",
   "07-realtime-fulfilment-control-tower/tests",
+  "08-saas-revenue-retention/tests",
+  "09-hospital-operations/tests",
+  "10-banking-credit-risk/tests",
+  "11-supply-chain-inventory/tests",
+  "12-marketing-attribution/tests",
 ]
 pythonpath = [
   "03-fabric-retail-sales-lakehouse/src",

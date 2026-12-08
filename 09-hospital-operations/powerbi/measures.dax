@@ -1,0 +1,72 @@
+// ============================================================================
+// Hospital Operations: DAX measures
+// Model: fact_inpatient_encounter (one row per stay), fact_ed_visits_hourly,
+//        fact_bed_census (date x site x specialty midnight census, built in Power Query
+//        by expanding each stay across admit_date..discharge_date-1), dim_ward_capacity,
+//        dim_date (marked as date table), dim_site, dim_specialty, dim_benchmark
+// ============================================================================
+
+// ---------- Capacity ----------
+Occupied Bed Days = SUM ( fact_bed_census[occupied] )
+
+Available Bed Days =
+SUMX (
+    CROSSJOIN ( VALUES ( dim_date[date] ), dim_ward_capacity ),
+    dim_ward_capacity[staffed_beds]
+)
+
+Bed Occupancy % = DIVIDE ( [Occupied Bed Days], [Available Bed Days] )
+
+Bed Occupancy Status =
+// 1 = on track (<= 85%), 2 = watch, 3 = act (> 92%): drives icon conditional formatting
+SWITCH ( TRUE (), [Bed Occupancy %] <= 0.85, 1, [Bed Occupancy %] <= 0.92, 2, 3 )
+
+// ---------- Flow ----------
+Admissions =
+CALCULATE ( COUNTROWS ( fact_inpatient_encounter ),
+            USERELATIONSHIP ( fact_inpatient_encounter[admit_date], dim_date[date] ) )
+
+Discharges = COUNTROWS ( fact_inpatient_encounter )   // active relationship on discharge_date
+
+Admissions per Day = DIVIDE ( [Admissions], DISTINCTCOUNT ( dim_date[date] ) )
+
+Discharged Before Noon % =
+DIVIDE ( CALCULATE ( [Discharges], fact_inpatient_encounter[discharge_hour] < 12 ), [Discharges] )
+
+// ---------- Length of stay ----------
+ALOS (days) = DIVIDE ( SUM ( fact_inpatient_encounter[los_days] ), [Discharges] )
+
+Benchmark ALOS =
+// weighted by each specialty's discharges so the total row is a fair comparison
+DIVIDE (
+    SUMX ( VALUES ( dim_specialty[specialty] ), [Discharges] * RELATED ( dim_benchmark[benchmark_los] ) ),
+    [Discharges]
+)
+
+ALOS vs Benchmark (days) = [ALOS (days)] - [Benchmark ALOS]
+
+Excess Bed Days = [ALOS vs Benchmark (days)] * [Discharges]
+
+Beds Lost to Excess LOS = DIVIDE ( [Excess Bed Days], DISTINCTCOUNT ( dim_date[date] ) )
+
+// ---------- Quality ----------
+Readmission Rate 30d =
+DIVIDE ( CALCULATE ( [Discharges], fact_inpatient_encounter[readmitted_30d] = TRUE () ), [Discharges] )
+
+// ---------- Emergency department ----------
+ED Attendances = SUM ( fact_ed_visits_hourly[visits] )
+
+ED Attendances per Day = DIVIDE ( [ED Attendances], DISTINCTCOUNT ( dim_date[date] ) )
+
+ED 4-Hour % = DIVIDE ( SUM ( fact_ed_visits_hourly[within_4h] ), [ED Attendances] )
+
+ED 4-Hour Gap to Standard = [ED 4-Hour %] - 0.95
+
+Patients Over 4 Hours = [ED Attendances] - SUM ( fact_ed_visits_hourly[within_4h] )
+
+LWBS % = DIVIDE ( SUM ( fact_ed_visits_hourly[left_without_being_seen] ), [ED Attendances] )
+
+// ---------- Storytelling ----------
+Headline =
+"Occupancy " & FORMAT ( [Bed Occupancy %], "0.0%" ) & " · ED 4-hour " & FORMAT ( [ED 4-Hour %], "0.0%" )
+    & " vs 95% · " & FORMAT ( [Beds Lost to Excess LOS], "#,0" ) & " beds/day lost to stays above benchmark"

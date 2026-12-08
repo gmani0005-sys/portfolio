@@ -1,0 +1,75 @@
+// ============================================================================
+// Inventory & Supplier Performance: DAX measures
+// Model: fact_inventory_weekly (week, warehouse, sku, demand_units, served_units, on_hand_units,
+//        inventory_value, cogs_value, lost_sales_value), fact_supplier_receipts (received_week,
+//        warehouse, sku, supplier, on_time, in_full, lead_time_weeks, promised_weeks),
+//        dim_sku (sku, category, supplier, unit_cost, abc, xyz), dim_week (date table), dim_warehouse
+// Stock is a balance: take the last week in context. Flows (COGS, demand) sum over time.
+// ============================================================================
+
+Inventory Value =
+CALCULATE ( SUM ( fact_inventory_weekly[inventory_value] ), LASTDATE ( dim_week[week] ) )
+
+Average Inventory Value =
+AVERAGEX ( VALUES ( dim_week[week] ), CALCULATE ( SUM ( fact_inventory_weekly[inventory_value] ) ) )
+
+COGS = SUM ( fact_inventory_weekly[cogs_value] )
+
+Days of Supply = DIVIDE ( [Inventory Value], DIVIDE ( [COGS], COUNTROWS ( VALUES ( dim_week[week] ) ) * 7 ) )
+
+Inventory Turns (annualised) =
+DIVIDE ( [COGS] * DIVIDE ( 52, COUNTROWS ( VALUES ( dim_week[week] ) ) ), [Average Inventory Value] )
+
+Fill Rate % = DIVIDE ( SUM ( fact_inventory_weekly[served_units] ), SUM ( fact_inventory_weekly[demand_units] ) )
+
+Fill Rate Gap to Target = [Fill Rate %] - 0.98
+
+Lost Sales Value = SUM ( fact_inventory_weekly[lost_sales_value] )
+
+Stockout Rate % =
+DIVIDE (
+    COUNTROWS ( FILTER ( fact_inventory_weekly, fact_inventory_weekly[served_units] < fact_inventory_weekly[demand_units] ) ),
+    COUNTROWS ( fact_inventory_weekly )
+)
+
+// ---------- Cover and status (SKU x warehouse, latest week) ----------
+Avg Weekly Demand (8w) =
+CALCULATE (
+    AVERAGEX ( VALUES ( dim_week[week] ), CALCULATE ( SUM ( fact_inventory_weekly[demand_units] ) ) ),
+    DATESINPERIOD ( dim_week[week], MAX ( dim_week[week] ), -56, DAY )
+)
+
+On Hand Units = CALCULATE ( SUM ( fact_inventory_weekly[on_hand_units] ), LASTDATE ( dim_week[week] ) )
+
+Weeks of Cover = DIVIDE ( [On Hand Units], MAX ( [Avg Weekly Demand (8w)], 0.1 ) )
+
+Stock Status =
+SWITCH ( TRUE (), [Weeks of Cover] < 1, "Stockout risk", [Weeks of Cover] > 12, "Excess", "Healthy" )
+
+Excess Value =
+SUMX (
+    SUMMARIZE ( fact_inventory_weekly, fact_inventory_weekly[sku], fact_inventory_weekly[warehouse] ),
+    VAR Cover = [Weeks of Cover]
+    VAR Excess = MAX ( [On Hand Units] - 12 * [Avg Weekly Demand (8w)], 0 )
+    RETURN IF ( Cover > 12, Excess * RELATED ( dim_sku[unit_cost] ) )
+)
+
+// ---------- Supplier ----------
+Receipts = COUNTROWS ( fact_supplier_receipts )
+
+OTIF % =
+DIVIDE (
+    CALCULATE ( [Receipts], fact_supplier_receipts[on_time] = TRUE (), fact_supplier_receipts[in_full] = TRUE () ),
+    [Receipts]
+)
+
+On Time % = DIVIDE ( CALCULATE ( [Receipts], fact_supplier_receipts[on_time] = TRUE () ), [Receipts] )
+
+In Full % = DIVIDE ( CALCULATE ( [Receipts], fact_supplier_receipts[in_full] = TRUE () ), [Receipts] )
+
+Avg Weeks Late =
+AVERAGEX ( fact_supplier_receipts, fact_supplier_receipts[lead_time_weeks] - fact_supplier_receipts[promised_weeks] )
+
+Headline =
+"Fill rate " & FORMAT ( [Fill Rate %], "0.0%" ) & " · Lost sales " & FORMAT ( [Lost Sales Value], "₹#,0,.0L" )
+    & " · Excess stock " & FORMAT ( [Excess Value], "₹#,0,.0L" ) & " · Turns " & FORMAT ( [Inventory Turns (annualised)], "0.0x" )

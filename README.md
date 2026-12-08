@@ -26,6 +26,11 @@ Order events stream from Event Hubs into a Databricks Lakeflow pipeline (contrac
 | 5 | [Finance Ingestion & FP&A](05-adf-finance-fpa-ingestion/) | **Azure Data Factory** | Metadata-driven ingestion, watermarks, budget vs actual |
 | 6 | [Workforce Analytics End-to-End](06-workforce-analytics-end-to-end/) | **ADF → Databricks → Power BI** | SCD Type 2, point-in-time headcount, 12-month attrition |
 | 7 ⭐ | [Real-Time Fulfilment Control Tower](07-realtime-fulfilment-control-tower/) | **Databricks + Fabric RTI + Power BI** | Streaming, hot/warm paths, live risk alerts, ADRs, SLOs |
+| 8 | [SaaS Revenue & Retention](08-saas-revenue-retention/) | [Live dashboard](https://gmani0005-sys.github.io/portfolio/08-saas-revenue-retention/) · Power BI kit | ARR bridge, NRR/GRR, cohorts, churn-risk ranking |
+| 9 | [Hospital Operations](09-hospital-operations/) | [Live dashboard](https://gmani0005-sys.github.io/portfolio/09-hospital-operations/) · Power BI kit | Bed occupancy, ED 4-hour, length of stay, readmissions |
+| 10 | [Credit Risk Portfolio](10-banking-credit-risk/) | [Live dashboard](https://gmani0005-sys.github.io/portfolio/10-banking-credit-risk/) · Power BI kit | GNPA, Ind AS 109 stages, roll rates, vintages |
+| 11 | [Inventory & Supplier Performance](11-supply-chain-inventory/) | [Live dashboard](https://gmani0005-sys.github.io/portfolio/11-supply-chain-inventory/) · Power BI kit | Fill rate, ABC-XYZ, excess stock, supplier OTIF |
+| 12 | [Marketing Performance & Attribution](12-marketing-attribution/) | [Live dashboard](https://gmani0005-sys.github.io/portfolio/12-marketing-attribution/) · Power BI kit | ROAS, funnel, five switchable attribution models |
 
 ---
 
@@ -47,9 +52,23 @@ Meeting-engagement KPIs (camera turn-on rate, engagement ratio, meeting-volume b
 
 ---
 
+## Analytics Dashboards: [open the live gallery ▶](https://gmani0005-sys.github.io/portfolio/)
+
+Five interactive executive dashboards that run in the browser, no Power BI licence needed. Each has a KPI framework with stated definitions, a headline that rewrites itself as you filter, a table view behind every chart, and a **Power BI kit** (CSV data, `measures.dax`, a page-by-page build spec and a [shared report theme](shared/powerbi/)). The data comes from Python simulations, and tests check that the numbers reconcile.
+
+| | |
+|---|---|
+| [![SaaS](08-saas-revenue-retention/screenshots/01_overview.png)](https://gmani0005-sys.github.io/portfolio/08-saas-revenue-retention/) **[SaaS Revenue & Retention](08-saas-revenue-retention/)**: $77.4M ARR, 106% NRR. A price rise lifted SMB churn from 2.2% to 3.4% a month. | [![Hospital](09-hospital-operations/screenshots/01_capacity.png)](https://gmani0005-sys.github.io/portfolio/09-hospital-operations/) **[Hospital Operations](09-hospital-operations/)**: ED 4-hour at 85.7% vs 95%; orthopaedic over-stays use about 17 beds a day. |
+| [![Credit risk](10-banking-credit-risk/screenshots/01_portfolio.png)](https://gmani0005-sys.github.io/portfolio/10-banking-credit-risk/) **[Credit Risk Portfolio](10-banking-credit-risk/)**: ₹6,856 Cr book; unsecured GNPA up from 1.99% to 3.00% in six months. | [![Inventory](11-supply-chain-inventory/screenshots/01_health.png)](https://gmani0005-sys.github.io/portfolio/11-supply-chain-inventory/) **[Inventory & Supplier Performance](11-supply-chain-inventory/)**: 97.7% fill rate, ₹90 L of excess stock, one supplier at 43% OTIF. |
+| [![Marketing](12-marketing-attribution/screenshots/01_performance.png)](https://gmani0005-sys.github.io/portfolio/12-marketing-attribution/) **[Marketing Performance & Attribution](12-marketing-attribution/)**: ₹23.2 Cr spend at 4.0× ROAS; last click over-credits Paid Search (5.5× vs 3.5×). | |
+
+`KPI frameworks` `DAX measure libraries` `Executive storytelling` `Accessible colour palette` `Synthetic data with tests`
+
+---
+
 ## Data Engineering
 
-Every engineering project (3–7) includes synthetic data, a script that runs it end to end on a laptop, and unit tests. **83 tests** run on every push through [GitHub Actions](.github/workflows/ci.yml).
+Every engineering project (3–7) includes synthetic data, a script that runs it end to end on a laptop, and unit tests. Together with the dashboard projects (8–12), **125 tests** run on every push through [GitHub Actions](.github/workflows/ci.yml).
 
 ### 3. [Retail Sales Lakehouse on Microsoft Fabric](03-fabric-retail-sales-lakehouse/)
 Daily POS extracts move bronze → silver → gold in OneLake and are served through a **Direct Lake** semantic model. Order re-sends are deduplicated and late returns are upserted with **Delta MERGE**. Invalid lines are quarantined with a reason, and every row is accounted for. Items are in Fabric Git-integration format.
@@ -83,7 +102,7 @@ Monthly HRIS snapshots become a **Type 2 employee dimension** through a Delta ME
 | Governance & security | Unity Catalog grants, row filters, column masks, Key Vault, managed identity |
 | Data quality | Quarantine with reasons, expectations, reconciliation checks built into pipelines |
 | DAX & Power BI | Time intelligence, rolling windows, dynamic headlines, Direct Lake, TMDL |
-| Engineering practice | Pure, testable transformation code, 83 tests in CI, infrastructure as code (DABs) |
+| Engineering practice | Pure, testable transformation code, 125 tests in CI, infrastructure as code (DABs) |
 | Architecture | Hot/warm streaming paths, ADRs, SLOs and runbooks, data contracts, replay-based evaluation |
 | Storytelling | One-line headline per page, decisions on the summary page, limitations stated openly |
 
@@ -98,4 +117,4 @@ pytest -v
 
 [LinkedIn](https://www.linkedin.com/in/) · Chennai, India · Open to Senior Data Analyst / Analytics Engineer roles (remote)
 
-> Projects 3–7 use synthetic data generated by the scripts in each project. No client data is used.
+> Projects 3–12 use synthetic data generated by the scripts in each project. No client data is used.

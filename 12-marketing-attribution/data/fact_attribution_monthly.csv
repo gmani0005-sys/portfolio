@@ -1,0 +1,1081 @@
+month,market,channel,model,conversions,revenue
+2025-12,India,Affiliate,First click,1173.0,2804878.88
+2025-12,India,Affiliate,Last click,1098.0,2647931.02
+2025-12,India,Affiliate,Linear,1161.82,2785941.63
+2025-12,India,Affiliate,Position-based,1145.62,2749131.94
+2025-12,India,Affiliate,Time decay,1138.56,2735611.74
+2025-12,India,Display,First click,2227.0,5313833.81
+2025-12,India,Display,Last click,464.0,1113133.3
+2025-12,India,Display,Linear,1592.03,3800659.39
+2025-12,India,Display,Position-based,1451.3,3465521.81
+2025-12,India,Display,Time decay,1180.23,2819393.11
+2025-12,India,Email,First click,494.0,1177989.51
+2025-12,India,Email,Last click,502.0,1196384.21
+2025-12,India,Email,Linear,503.63,1200966.77
+2025-12,India,Email,Position-based,500.85,1194140.0
+2025-12,India,Email,Time decay,501.12,1194753.98
+2025-12,India,Organic Search,First click,2167.0,5176721.73
+2025-12,India,Organic Search,Last click,963.0,2330385.61
+2025-12,India,Organic Search,Linear,1736.12,4157331.4
+2025-12,India,Organic Search,Position-based,1639.58,3929569.18
+2025-12,India,Organic Search,Time decay,1450.15,3481458.13
+2025-12,India,Paid Search,First click,2831.0,6720604.95
+2025-12,India,Paid Search,Last click,7703.0,18238553.83
+2025-12,India,Paid Search,Linear,4491.8,10646926.75
+2025-12,India,Paid Search,Position-based,4937.92,11701617.93
+2025-12,India,Paid Search,Time decay,5666.42,13423894.86
+2025-12,India,Paid Social,First click,3686.0,8810884.65
+2025-12,India,Paid Social,Last click,1848.0,4478525.55
+2025-12,India,Paid Social,Linear,3092.6,7413087.59
+2025-12,India,Paid Social,Position-based,2902.73,6964932.65
+2025-12,India,Paid Social,Time decay,2641.52,6349801.7
+2025-12,Singapore,Affiliate,First click,467.0,2226401.06
+2025-12,Singapore,Affiliate,Last click,383.0,1833107.54
+2025-12,Singapore,Affiliate,Linear,439.88,2099413.95
+2025-12,Singapore,Affiliate,Position-based,432.88,2066756.04
+2025-12,Singapore,Affiliate,Time decay,417.95,1996640.22
+2025-12,Singapore,Display,First click,778.0,3704374.48
+2025-12,Singapore,Display,Last click,154.0,742507.55
+2025-12,Singapore,Display,Linear,558.92,2664361.93
+2025-12,Singapore,Display,Position-based,505.47,2410663.72
+2025-12,Singapore,Display,Time decay,410.89,1961742.03
+2025-12,Singapore,Email,First click,177.0,843139.5
+2025-12,Singapore,Email,Last click,172.0,820279.42
+2025-12,Singapore,Email,Linear,182.6,869885.78
+2025-12,Singapore,Email,Position-based,177.95,847984.61
+2025-12,Singapore,Email,Time decay,181.76,866184.09
+2025-12,Singapore,Organic Search,First click,710.0,3380039.09
+2025-12,Singapore,Organic Search,Last click,317.0,1514272.66
+2025-12,Singapore,Organic Search,Linear,579.07,2758579.6
+2025-12,Singapore,Organic Search,Position-based,542.7,2585837.35
+2025-12,Singapore,Organic Search,Time decay,482.63,2300595.97
+2025-12,Singapore,Paid Search,First click,988.0,4685413.02
+2025-12,Singapore,Paid Search,Last click,2728.0,12913285.25
+2025-12,Singapore,Paid Search,Linear,1585.1,7508676.92
+2025-12,Singapore,Paid Search,Position-based,1740.07,8241582.8
+2025-12,Singapore,Paid Search,Time decay,2006.48,9501430.89
+2025-12,Singapore,Paid Social,First click,1299.0,6190972.77
+2025-12,Singapore,Paid Social,Last click,665.0,3206887.5
+2025-12,Singapore,Paid Social,Linear,1073.43,5129421.74
+2025-12,Singapore,Paid Social,Position-based,1019.93,4877515.4
+2025-12,Singapore,Paid Social,Time decay,919.29,4403746.72
+2025-12,UAE,Affiliate,First click,535.0,2797274.9
+2025-12,UAE,Affiliate,Last click,527.0,2772385.4
+2025-12,UAE,Affiliate,Linear,534.3,2799986.12
+2025-12,UAE,Affiliate,Position-based,532.52,2791876.53
+2025-12,UAE,Affiliate,Time decay,528.43,2773147.6
+2025-12,UAE,Display,First click,1034.0,5397097.63
+2025-12,UAE,Display,Last click,204.0,1058413.21
+2025-12,UAE,Display,Linear,737.9,3849135.03
+2025-12,UAE,Display,Position-based,670.07,3494659.44
+2025-12,UAE,Display,Time decay,542.17,2826078.89
+2025-12,UAE,Email,First click,229.0,1191235.63
+2025-12,UAE,Email,Last click,211.0,1083448.05
+2025-12,UAE,Email,Linear,215.2,1114533.73
+2025-12,UAE,Email,Position-based,218.27,1129220.58
+2025-12,UAE,Email,Time decay,214.33,1106564.94
+2025-12,UAE,Organic Search,First click,981.0,5125960.95
+2025-12,UAE,Organic Search,Last click,450.0,2368182.06
+2025-12,UAE,Organic Search,Linear,801.52,4193819.62
+2025-12,UAE,Organic Search,Position-based,751.37,3933324.84
+2025-12,UAE,Organic Search,Time decay,672.0,3521281.98
+2025-12,UAE,Paid Search,First click,1250.0,6533002.67
+2025-12,UAE,Paid Search,Last click,3509.0,18344134.72
+2025-12,UAE,Paid Search,Linear,2031.27,10617106.94
+2025-12,UAE,Paid Search,Position-based,2231.17,11662660.81
+2025-12,UAE,Paid Search,Time decay,2569.47,13431243.24
+2025-12,UAE,Paid Social,First click,1679.0,8755091.58
+2025-12,UAE,Paid Social,Last click,807.0,4173099.93
+2025-12,UAE,Paid Social,Linear,1387.82,7225081.92
+2025-12,UAE,Paid Social,Position-based,1304.62,6787921.15
+2025-12,UAE,Paid Social,Time decay,1181.6,6141346.72
+2026-01,India,Affiliate,First click,959.0,2304850.23
+2026-01,India,Affiliate,Last click,875.0,2120297.89
+2026-01,India,Affiliate,Linear,932.53,2247421.82
+2026-01,India,Affiliate,Position-based,923.15,2226301.53
+2026-01,India,Affiliate,Time decay,910.18,2197809.36
+2026-01,India,Display,First click,1758.0,4214647.71
+2026-01,India,Display,Last click,371.0,887537.59
+2026-01,India,Display,Linear,1259.97,3020223.88
+2026-01,India,Display,Position-based,1147.68,2750712.08
+2026-01,India,Display,Time decay,932.38,2234339.72
+2026-01,India,Email,First click,394.0,943574.77
+2026-01,India,Email,Last click,395.0,940930.75
+2026-01,India,Email,Linear,384.97,919961.11
+2026-01,India,Email,Position-based,390.68,933339.86
+2026-01,India,Email,Time decay,386.65,922849.71
+2026-01,India,Organic Search,First click,1654.0,3969050.34
+2026-01,India,Organic Search,Last click,784.0,1893459.06
+2026-01,India,Organic Search,Linear,1359.6,3266622.99
+2026-01,India,Organic Search,Position-based,1280.37,3077656.26
+2026-01,India,Organic Search,Time decay,1153.24,2774391.59
+2026-01,India,Paid Search,First click,2258.0,5413177.94
+2026-01,India,Paid Search,Last click,6086.0,14588930.39
+2026-01,India,Paid Search,Linear,3589.77,8605486.28
+2026-01,India,Paid Search,Position-based,3924.85,9408643.89
+2026-01,India,Paid Search,Time decay,4503.54,10795813.69
+2026-01,India,Paid Social,First click,2977.0,7133679.72
+2026-01,India,Paid Social,Last click,1489.0,3547825.04
+2026-01,India,Paid Social,Linear,2473.17,5919264.62
+2026-01,India,Paid Social,Position-based,2333.27,5582327.08
+2026-01,India,Paid Social,Time decay,2114.0,5053776.64
+2026-01,Singapore,Affiliate,First click,353.0,1688636.14
+2026-01,Singapore,Affiliate,Last click,332.0,1600033.35
+2026-01,Singapore,Affiliate,Linear,349.57,1676265.12
+2026-01,Singapore,Affiliate,Position-based,346.93,1664753.6
+2026-01,Singapore,Affiliate,Time decay,343.46,1649883.27
+2026-01,Singapore,Display,First click,617.0,2945556.79
+2026-01,Singapore,Display,Last click,127.0,611529.48
+2026-01,Singapore,Display,Linear,450.65,2153239.44
+2026-01,Singapore,Display,Position-based,404.9,1935246.21
+2026-01,Singapore,Display,Time decay,334.03,1597780.27
+2026-01,Singapore,Email,First click,133.0,636198.15
+2026-01,Singapore,Email,Last click,140.0,673100.24
+2026-01,Singapore,Email,Linear,143.03,685277.9
+2026-01,Singapore,Email,Position-based,139.57,669044.75
+2026-01,Singapore,Email,Time decay,141.08,676751.21
+2026-01,Singapore,Organic Search,First click,612.0,2920504.41
+2026-01,Singapore,Organic Search,Last click,260.0,1238741.46
+2026-01,Singapore,Organic Search,Linear,488.42,2329913.15
+2026-01,Singapore,Organic Search,Position-based,458.45,2186832.16
+2026-01,Singapore,Organic Search,Time decay,406.86,1940291.61
+2026-01,Singapore,Paid Search,First click,844.0,4019535.47
+2026-01,Singapore,Paid Search,Last click,2188.0,10412315.58
+2026-01,Singapore,Paid Search,Linear,1304.18,6208651.8
+2026-01,Singapore,Paid Search,Position-based,1424.77,6782069.76
+2026-01,Singapore,Paid Search,Time decay,1626.65,7742454.84
+2026-01,Singapore,Paid Social,First click,1015.0,4845100.85
+2026-01,Singapore,Paid Social,Last click,527.0,2519811.68
+2026-01,Singapore,Paid Social,Linear,838.15,4002184.4
+2026-01,Singapore,Paid Social,Position-based,799.38,3817585.32
+2026-01,Singapore,Paid Social,Time decay,721.9,3448370.61
+2026-01,UAE,Affiliate,First click,428.0,2227889.91
+2026-01,UAE,Affiliate,Last click,391.0,2008556.61
+2026-01,UAE,Affiliate,Linear,418.57,2169486.31
+2026-01,UAE,Affiliate,Position-based,413.45,2140475.82
+2026-01,UAE,Affiliate,Time decay,410.07,2118803.53
+2026-01,UAE,Display,First click,848.0,4427016.82
+2026-01,UAE,Display,Last click,163.0,840724.65
+2026-01,UAE,Display,Linear,603.38,3146527.75
+2026-01,UAE,Display,Position-based,545.63,2844054.36
+2026-01,UAE,Display,Time decay,439.68,2289477.17
+2026-01,UAE,Email,First click,174.0,909727.4
+2026-01,UAE,Email,Last click,183.0,960039.6
+2026-01,UAE,Email,Linear,177.48,928878.21
+2026-01,UAE,Email,Position-based,178.1,932476.16
+2026-01,UAE,Email,Time decay,179.28,939046.97
+2026-01,UAE,Organic Search,First click,768.0,4005277.14
+2026-01,UAE,Organic Search,Last click,349.0,1799803.58
+2026-01,UAE,Organic Search,Linear,624.95,3252191.93
+2026-01,UAE,Organic Search,Position-based,588.25,3059071.37
+2026-01,UAE,Organic Search,Time decay,526.96,2736386.3
+2026-01,UAE,Paid Search,First click,973.0,5093612.15
+2026-01,UAE,Paid Search,Last click,2804.0,14698576.82
+2026-01,UAE,Paid Search,Linear,1598.8,8376604.23
+2026-01,UAE,Paid Search,Position-based,1766.72,9257365.92
+2026-01,UAE,Paid Search,Time decay,2039.99,10691040.73
+2026-01,UAE,Paid Social,First click,1364.0,7124483.96
+2026-01,UAE,Paid Social,Last click,665.0,3480306.12
+2026-01,UAE,Paid Social,Linear,1131.82,5914318.96
+2026-01,UAE,Paid Social,Position-based,1062.85,5554563.76
+2026-01,UAE,Paid Social,Time decay,959.02,5013252.69
+2026-02,India,Affiliate,First click,995.0,2385922.97
+2026-02,India,Affiliate,Last click,859.0,2058825.15
+2026-02,India,Affiliate,Linear,946.57,2269353.29
+2026-02,India,Affiliate,Position-based,934.37,2240060.19
+2026-02,India,Affiliate,Time decay,916.68,2197462.47
+2026-02,India,Display,First click,1781.0,4267777.66
+2026-02,India,Display,Last click,353.0,833561.92
+2026-02,India,Display,Linear,1283.63,3071728.61
+2026-02,India,Display,Position-based,1159.55,2773263.94
+2026-02,India,Display,Time decay,942.6,2251451.25
+2026-02,India,Email,First click,389.0,927009.85
+2026-02,India,Email,Last click,398.0,931338.32
+2026-02,India,Email,Linear,399.4,945674.59
+2026-02,India,Email,Position-based,395.3,934497.68
+2026-02,India,Email,Time decay,399.62,942175.71
+2026-02,India,Organic Search,First click,1651.0,3964634.93
+2026-02,India,Organic Search,Last click,791.0,1922650.28
+2026-02,India,Organic Search,Linear,1385.57,3335228.73
+2026-02,India,Organic Search,Position-based,1294.55,3118722.16
+2026-02,India,Organic Search,Time decay,1175.84,2837132.25
+2026-02,India,Paid Search,First click,2284.0,5477423.64
+2026-02,India,Paid Search,Last click,6169.0,14796959.74
+2026-02,India,Paid Search,Linear,3614.1,8668121.06
+2026-02,India,Paid Search,Position-based,3962.78,9504580.97
+2026-02,India,Paid Search,Time decay,4545.1,10901514.62
+2026-02,India,Paid Social,First click,2947.0,7067302.26
+2026-02,India,Paid Social,Last click,1477.0,3546735.89
+2026-02,India,Paid Social,Linear,2417.73,5799965.03
+2026-02,India,Paid Social,Position-based,2300.45,5518946.36
+2026-02,India,Paid Social,Time decay,2067.16,4960335.01
+2026-02,Singapore,Affiliate,First click,340.0,1633660.48
+2026-02,Singapore,Affiliate,Last click,328.0,1574288.25
+2026-02,Singapore,Affiliate,Linear,341.45,1640637.73
+2026-02,Singapore,Affiliate,Position-based,336.47,1616128.53
+2026-02,Singapore,Affiliate,Time decay,334.97,1608928.5
+2026-02,Singapore,Display,First click,588.0,2830743.6
+2026-02,Singapore,Display,Last click,123.0,591997.92
+2026-02,Singapore,Display,Linear,441.55,2125578.85
+2026-02,Singapore,Display,Position-based,393.1,1892332.89
+2026-02,Singapore,Display,Time decay,327.62,1576890.66
+2026-02,Singapore,Email,First click,136.0,651701.41
+2026-02,Singapore,Email,Last click,148.0,700075.29
+2026-02,Singapore,Email,Linear,141.08,672633.11
+2026-02,Singapore,Email,Position-based,142.78,680129.2
+2026-02,Singapore,Email,Time decay,143.88,683816.9
+2026-02,Singapore,Organic Search,First click,605.0,2900349.23
+2026-02,Singapore,Organic Search,Last click,269.0,1249423.0
+2026-02,Singapore,Organic Search,Linear,479.82,2285415.61
+2026-02,Singapore,Organic Search,Position-based,455.88,2167676.43
+2026-02,Singapore,Organic Search,Time decay,401.54,1900911.9
+2026-02,Singapore,Paid Search,First click,813.0,3940010.89
+2026-02,Singapore,Paid Search,Last click,2142.0,10412597.83
+2026-02,Singapore,Paid Search,Linear,1263.92,6136427.51
+2026-02,Singapore,Paid Search,Position-based,1385.58,6728819.23
+2026-02,Singapore,Paid Search,Time decay,1585.63,7703165.62
+2026-02,Singapore,Paid Social,First click,1026.0,4928659.05
+2026-02,Singapore,Paid Social,Last click,498.0,2356742.37
+2026-02,Singapore,Paid Social,Linear,840.18,4024431.85
+2026-02,Singapore,Paid Social,Position-based,794.18,3800038.37
+2026-02,Singapore,Paid Social,Time decay,714.36,3411411.09
+2026-02,UAE,Affiliate,First click,454.0,2370554.77
+2026-02,UAE,Affiliate,Last click,400.0,2060353.36
+2026-02,UAE,Affiliate,Linear,432.93,2250881.27
+2026-02,UAE,Affiliate,Position-based,429.95,2232817.74
+2026-02,UAE,Affiliate,Time decay,422.5,2189638.84
+2026-02,UAE,Display,First click,833.0,4369703.92
+2026-02,UAE,Display,Last click,172.0,894472.28
+2026-02,UAE,Display,Linear,605.23,3171566.57
+2026-02,UAE,Display,Position-based,545.0,2855296.92
+2026-02,UAE,Display,Time decay,444.67,2327489.02
+2026-02,UAE,Email,First click,172.0,904180.17
+2026-02,UAE,Email,Last click,177.0,935794.91
+2026-02,UAE,Email,Linear,176.52,929831.88
+2026-02,UAE,Email,Position-based,175.15,923064.49
+2026-02,UAE,Email,Time decay,176.32,930003.94
+2026-02,UAE,Organic Search,First click,776.0,4069630.59
+2026-02,UAE,Organic Search,Last click,308.0,1616382.12
+2026-02,UAE,Organic Search,Linear,619.37,3248844.97
+2026-02,UAE,Organic Search,Position-based,575.17,3016992.25
+2026-02,UAE,Organic Search,Time decay,506.77,2658698.42
+2026-02,UAE,Paid Search,First click,1067.0,5612867.98
+2026-02,UAE,Paid Search,Last click,2952.0,15547656.51
+2026-02,UAE,Paid Search,Linear,1720.05,9054613.42
+2026-02,UAE,Paid Search,Position-based,1886.62,9932579.31
+2026-02,UAE,Paid Search,Time decay,2172.78,11440635.89
+2026-02,UAE,Paid Social,First click,1354.0,7098819.91
+2026-02,UAE,Paid Social,Last click,647.0,3371098.15
+2026-02,UAE,Paid Social,Linear,1101.9,5770019.23
+2026-02,UAE,Paid Social,Position-based,1044.12,5465006.63
+2026-02,UAE,Paid Social,Time decay,932.96,4879291.22
+2026-03,India,Affiliate,First click,1251.0,2994189.43
+2026-03,India,Affiliate,Last click,1049.0,2503626.71
+2026-03,India,Affiliate,Linear,1164.43,2784456.69
+2026-03,India,Affiliate,Position-based,1156.23,2764249.62
+2026-03,India,Affiliate,Time decay,1115.31,2665213.2
+2026-03,India,Display,First click,2132.0,5108225.71
+2026-03,India,Display,Last click,458.0,1102179.9
+2026-03,India,Display,Linear,1576.38,3778636.33
+2026-03,India,Display,Position-based,1415.03,3392482.37
+2026-03,India,Display,Time decay,1166.52,2797844.69
+2026-03,India,Email,First click,503.0,1202481.27
+2026-03,India,Email,Last click,521.0,1239393.43
+2026-03,India,Email,Linear,510.03,1217134.43
+2026-03,India,Email,Position-based,512.33,1222112.87
+2026-03,India,Email,Time decay,516.27,1230597.08
+2026-03,India,Organic Search,First click,2083.0,4985633.2
+2026-03,India,Organic Search,Last click,992.0,2366004.93
+2026-03,India,Organic Search,Linear,1711.23,4092916.19
+2026-03,India,Organic Search,Position-based,1608.47,3846209.47
+2026-03,India,Organic Search,Time decay,1445.96,3456016.8
+2026-03,India,Paid Search,First click,2806.0,6735769.16
+2026-03,India,Paid Search,Last click,7651.0,18388810.08
+2026-03,India,Paid Search,Linear,4483.05,10769412.39
+2026-03,India,Paid Search,Position-based,4912.27,11801707.29
+2026-03,India,Paid Search,Time decay,5652.99,13583205.35
+2026-03,India,Paid Social,First click,3707.0,8868777.96
+2026-03,India,Paid Social,Last click,1811.0,4295061.69
+2026-03,India,Paid Social,Linear,3036.87,7252520.71
+2026-03,India,Paid Social,Position-based,2877.67,6868315.12
+2026-03,India,Paid Social,Time decay,2584.95,6162199.61
+2026-03,Singapore,Affiliate,First click,401.0,1941427.03
+2026-03,Singapore,Affiliate,Last click,395.0,1930898.75
+2026-03,Singapore,Affiliate,Linear,406.55,1974118.76
+2026-03,Singapore,Affiliate,Position-based,403.3,1960352.65
+2026-03,Singapore,Affiliate,Time decay,402.81,1960655.92
+2026-03,Singapore,Display,First click,792.0,3823107.67
+2026-03,Singapore,Display,Last click,153.0,741563.65
+2026-03,Singapore,Display,Linear,573.15,2767637.63
+2026-03,Singapore,Display,Position-based,511.47,2470209.66
+2026-03,Singapore,Display,Time decay,414.03,2000422.0
+2026-03,Singapore,Email,First click,194.0,937556.63
+2026-03,Singapore,Email,Last click,167.0,809436.9
+2026-03,Singapore,Email,Linear,179.85,870087.19
+2026-03,Singapore,Email,Position-based,180.5,873390.49
+2026-03,Singapore,Email,Time decay,175.09,847665.51
+2026-03,Singapore,Organic Search,First click,779.0,3752584.15
+2026-03,Singapore,Organic Search,Last click,311.0,1467284.55
+2026-03,Singapore,Organic Search,Linear,615.02,2952083.8
+2026-03,Singapore,Organic Search,Position-based,576.28,2762685.01
+2026-03,Singapore,Organic Search,Time decay,505.61,2417521.25
+2026-03,Singapore,Paid Search,First click,1043.0,5043560.33
+2026-03,Singapore,Paid Search,Last click,2876.0,13922619.35
+2026-03,Singapore,Paid Search,Linear,1662.65,8045500.9
+2026-03,Singapore,Paid Search,Position-based,1833.48,8872803.78
+2026-03,Singapore,Paid Search,Time decay,2106.51,10195431.67
+2026-03,Singapore,Paid Social,First click,1321.0,6367746.91
+2026-03,Singapore,Paid Social,Last click,628.0,2994179.52
+2026-03,Singapore,Paid Social,Linear,1092.78,5256554.46
+2026-03,Singapore,Paid Social,Position-based,1024.97,4926541.12
+2026-03,Singapore,Paid Social,Time decay,925.95,4444286.38
+2026-03,UAE,Affiliate,First click,579.0,3014799.12
+2026-03,UAE,Affiliate,Last click,497.0,2611387.39
+2026-03,UAE,Affiliate,Linear,544.48,2843224.8
+2026-03,UAE,Affiliate,Position-based,540.42,2824122.34
+2026-03,UAE,Affiliate,Time decay,525.95,2752166.98
+2026-03,UAE,Display,First click,1025.0,5321640.7
+2026-03,UAE,Display,Last click,205.0,1068489.63
+2026-03,UAE,Display,Linear,727.38,3778150.37
+2026-03,UAE,Display,Position-based,663.15,3444940.19
+2026-03,UAE,Display,Time decay,533.84,2774259.55
+2026-03,UAE,Email,First click,211.0,1098046.35
+2026-03,UAE,Email,Last click,216.0,1129508.07
+2026-03,UAE,Email,Linear,219.82,1145502.76
+2026-03,UAE,Email,Position-based,215.97,1126104.61
+2026-03,UAE,Email,Time decay,219.96,1147583.62
+2026-03,UAE,Organic Search,First click,978.0,5079707.16
+2026-03,UAE,Organic Search,Last click,442.0,2304990.04
+2026-03,UAE,Organic Search,Linear,772.6,4016182.77
+2026-03,UAE,Organic Search,Position-based,737.25,3833345.85
+2026-03,UAE,Organic Search,Time decay,648.34,3372986.76
+2026-03,UAE,Paid Search,First click,1294.0,6696185.14
+2026-03,UAE,Paid Search,Last click,3576.0,18474462.77
+2026-03,UAE,Paid Search,Linear,2093.93,10824773.25
+2026-03,UAE,Paid Search,Position-based,2288.95,11831465.71
+2026-03,UAE,Paid Search,Time decay,2636.45,13625044.55
+2026-03,UAE,Paid Social,First click,1687.0,8766621.76
+2026-03,UAE,Paid Social,Last click,838.0,4388162.32
+2026-03,UAE,Paid Social,Linear,1415.78,7369166.26
+2026-03,UAE,Paid Social,Position-based,1328.27,6917021.52
+2026-03,UAE,Paid Social,Time decay,1209.45,6304958.75
+2026-04,India,Affiliate,First click,992.0,2365951.33
+2026-04,India,Affiliate,Last click,877.0,2075906.02
+2026-04,India,Affiliate,Linear,951.0,2263044.89
+2026-04,India,Affiliate,Position-based,940.58,2236579.35
+2026-04,India,Affiliate,Time decay,921.21,2188101.34
+2026-04,India,Display,First click,1771.0,4231538.25
+2026-04,India,Display,Last click,362.0,857064.88
+2026-04,India,Display,Linear,1284.18,3065736.64
+2026-04,India,Display,Position-based,1159.03,2765964.84
+2026-04,India,Display,Time decay,946.94,2257989.16
+2026-04,India,Email,First click,413.0,983584.15
+2026-04,India,Email,Last click,416.0,976481.16
+2026-04,India,Email,Linear,407.25,964923.26
+2026-04,India,Email,Position-based,411.42,973636.14
+2026-04,India,Email,Time decay,411.44,971528.64
+2026-04,India,Organic Search,First click,1735.0,4152413.24
+2026-04,India,Organic Search,Last click,753.0,1816609.8
+2026-04,India,Organic Search,Linear,1401.67,3359098.46
+2026-04,India,Organic Search,Position-based,1312.47,3147249.17
+2026-04,India,Organic Search,Time decay,1162.84,2791088.81
+2026-04,India,Paid Search,First click,2263.0,5401598.21
+2026-04,India,Paid Search,Last click,6289.0,14996112.8
+2026-04,India,Paid Search,Linear,3646.95,8699277.89
+2026-04,India,Paid Search,Position-based,4006.67,9556790.59
+2026-04,India,Paid Search,Time decay,4614.55,11005318.67
+2026-04,India,Paid Social,First click,2952.0,7075215.17
+2026-04,India,Paid Social,Last click,1429.0,3488125.69
+2026-04,India,Paid Social,Linear,2434.95,5858219.2
+2026-04,India,Paid Social,Position-based,2295.83,5530080.26
+2026-04,India,Paid Social,Time decay,2069.03,4996273.74
+2026-04,Singapore,Affiliate,First click,334.0,1596330.83
+2026-04,Singapore,Affiliate,Last click,298.0,1417946.6
+2026-04,Singapore,Affiliate,Linear,335.97,1603454.4
+2026-04,Singapore,Affiliate,Position-based,325.17,1551322.89
+2026-04,Singapore,Affiliate,Time decay,324.26,1546001.28
+2026-04,Singapore,Display,First click,672.0,3216931.58
+2026-04,Singapore,Display,Last click,123.0,594855.77
+2026-04,Singapore,Display,Linear,463.52,2220951.25
+2026-04,Singapore,Display,Position-based,425.83,2041162.96
+2026-04,Singapore,Display,Time decay,338.05,1621808.34
+2026-04,Singapore,Email,First click,133.0,637784.73
+2026-04,Singapore,Email,Last click,132.0,636568.94
+2026-04,Singapore,Email,Linear,127.88,614352.91
+2026-04,Singapore,Email,Position-based,130.92,629307.57
+2026-04,Singapore,Email,Time decay,128.98,620551.62
+2026-04,Singapore,Organic Search,First click,597.0,2855532.1
+2026-04,Singapore,Organic Search,Last click,286.0,1361581.94
+2026-04,Singapore,Organic Search,Linear,493.27,2356815.96
+2026-04,Singapore,Organic Search,Position-based,462.62,2209830.01
+2026-04,Singapore,Organic Search,Time decay,418.69,1998738.9
+2026-04,Singapore,Paid Search,First click,753.0,3596928.87
+2026-04,Singapore,Paid Search,Last click,2219.0,10594920.53
+2026-04,Singapore,Paid Search,Linear,1275.8,6092845.74
+2026-04,Singapore,Paid Search,Position-based,1394.53,6659431.31
+2026-04,Singapore,Paid Search,Time decay,1620.16,7736544.24
+2026-04,Singapore,Paid Social,First click,1093.0,5233884.88
+2026-04,Singapore,Paid Social,Last click,524.0,2531519.21
+2026-04,Singapore,Paid Social,Linear,885.57,4248972.73
+2026-04,Singapore,Paid Social,Position-based,842.93,4046338.28
+2026-04,Singapore,Paid Social,Time decay,751.85,3613748.63
+2026-04,UAE,Affiliate,First click,411.0,2150614.39
+2026-04,UAE,Affiliate,Last click,392.0,2058690.7
+2026-04,UAE,Affiliate,Linear,398.05,2085674.92
+2026-04,UAE,Affiliate,Position-based,400.47,2098877.64
+2026-04,UAE,Affiliate,Time decay,395.03,2071657.91
+2026-04,UAE,Display,First click,834.0,4360758.87
+2026-04,UAE,Display,Last click,154.0,800022.34
+2026-04,UAE,Display,Linear,590.23,3084151.88
+2026-04,UAE,Display,Position-based,534.95,2794784.04
+2026-04,UAE,Display,Time decay,426.49,2226625.59
+2026-04,UAE,Email,First click,163.0,852848.75
+2026-04,UAE,Email,Last click,171.0,896163.72
+2026-04,UAE,Email,Linear,165.18,864848.93
+2026-04,UAE,Email,Position-based,166.08,869647.85
+2026-04,UAE,Email,Time decay,167.23,875914.92
+2026-04,UAE,Organic Search,First click,842.0,4408213.42
+2026-04,UAE,Organic Search,Last click,352.0,1858001.98
+2026-04,UAE,Organic Search,Linear,667.93,3502371.21
+2026-04,UAE,Organic Search,Position-based,630.37,3306838.26
+2026-04,UAE,Organic Search,Time decay,554.52,2912224.4
+2026-04,UAE,Paid Search,First click,1015.0,5310836.44
+2026-04,UAE,Paid Search,Last click,2861.0,14973978.56
+2026-04,UAE,Paid Search,Linear,1649.3,8631276.37
+2026-04,UAE,Paid Search,Position-based,1810.47,9474888.48
+2026-04,UAE,Paid Search,Time decay,2094.12,10959737.13
+2026-04,UAE,Paid Social,First click,1324.0,6914979.12
+2026-04,UAE,Paid Social,Last click,659.0,3411393.69
+2026-04,UAE,Paid Social,Linear,1118.3,5829927.66
+2026-04,UAE,Paid Social,Position-based,1046.67,5453214.72
+2026-04,UAE,Paid Social,Time decay,951.61,4952091.04
+2026-05,India,Affiliate,First click,1032.0,2455683.2
+2026-05,India,Affiliate,Last click,907.0,2169199.8
+2026-05,India,Affiliate,Linear,977.4,2329692.73
+2026-05,India,Affiliate,Position-based,974.55,2323788.74
+2026-05,India,Affiliate,Time decay,951.7,2271224.97
+2026-05,India,Display,First click,1714.0,4076604.71
+2026-05,India,Display,Last click,363.0,871067.08
+2026-05,India,Display,Linear,1274.02,3032852.84
+2026-05,India,Display,Position-based,1135.65,2704493.53
+2026-05,India,Display,Time decay,944.55,2251117.87
+2026-05,India,Email,First click,403.0,957817.28
+2026-05,India,Email,Last click,386.0,915446.36
+2026-05,India,Email,Linear,395.7,939848.2
+2026-05,India,Email,Position-based,394.43,936600.5
+2026-05,India,Email,Time decay,391.5,929333.66
+2026-05,India,Organic Search,First click,1667.0,3973270.88
+2026-05,India,Organic Search,Last click,749.0,1815719.96
+2026-05,India,Organic Search,Linear,1366.52,3266899.69
+2026-05,India,Organic Search,Position-based,1280.9,3065864.86
+2026-05,India,Organic Search,Time decay,1146.92,2750785.8
+2026-05,India,Paid Search,First click,2323.0,5503063.04
+2026-05,India,Paid Search,Last click,6280.0,14853499.9
+2026-05,India,Paid Search,Linear,3689.83,8732931.82
+2026-05,India,Paid Search,Position-based,4039.72,9559669.73
+2026-05,India,Paid Search,Time decay,4636.12,10968963.82
+2026-05,India,Paid Social,First click,3044.0,7241917.03
+2026-05,India,Paid Social,Last click,1498.0,3583423.04
+2026-05,India,Paid Social,Linear,2479.53,5906130.86
+2026-05,India,Paid Social,Position-based,2357.75,5617938.79
+2026-05,India,Paid Social,Time decay,2112.2,5036930.04
+2026-05,Singapore,Affiliate,First click,368.0,1776648.19
+2026-05,Singapore,Affiliate,Last click,317.0,1543617.53
+2026-05,Singapore,Affiliate,Linear,351.52,1701514.69
+2026-05,Singapore,Affiliate,Position-based,345.97,1675903.69
+2026-05,Singapore,Affiliate,Time decay,340.98,1653796.81
+2026-05,Singapore,Display,First click,628.0,3023793.22
+2026-05,Singapore,Display,Last click,129.0,623413.3
+2026-05,Singapore,Display,Linear,451.25,2174068.63
+2026-05,Singapore,Display,Position-based,407.92,1965348.44
+2026-05,Singapore,Display,Time decay,330.09,1591098.58
+2026-05,Singapore,Email,First click,151.0,730771.43
+2026-05,Singapore,Email,Last click,130.0,635894.91
+2026-05,Singapore,Email,Linear,138.23,671000.56
+2026-05,Singapore,Email,Position-based,140.5,682776.22
+2026-05,Singapore,Email,Time decay,134.1,652747.79
+2026-05,Singapore,Organic Search,First click,619.0,2984454.78
+2026-05,Singapore,Organic Search,Last click,276.0,1345065.43
+2026-05,Singapore,Organic Search,Linear,492.75,2380713.83
+2026-05,Singapore,Organic Search,Position-based,467.55,2260494.46
+2026-05,Singapore,Organic Search,Time decay,411.78,1993793.08
+2026-05,Singapore,Paid Search,First click,795.0,3814309.52
+2026-05,Singapore,Paid Search,Last click,2210.0,10581996.93
+2026-05,Singapore,Paid Search,Linear,1292.75,6195194.72
+2026-05,Singapore,Paid Search,Position-based,1414.42,6776977.28
+2026-05,Singapore,Paid Search,Time decay,1628.74,7802097.18
+2026-05,Singapore,Paid Social,First click,1017.0,4900621.09
+2026-05,Singapore,Paid Social,Last click,516.0,2500610.14
+2026-05,Singapore,Paid Social,Linear,851.5,4108105.79
+2026-05,Singapore,Paid Social,Position-based,801.65,3869098.14
+2026-05,Singapore,Paid Social,Time decay,732.3,3537064.79
+2026-05,UAE,Affiliate,First click,431.0,2240746.96
+2026-05,UAE,Affiliate,Last click,389.0,2015411.04
+2026-05,UAE,Affiliate,Linear,415.98,2160499.02
+2026-05,UAE,Affiliate,Position-based,412.3,2140598.71
+2026-05,UAE,Affiliate,Time decay,406.29,2108368.68
+2026-05,UAE,Display,First click,818.0,4258296.55
+2026-05,UAE,Display,Last click,170.0,881934.83
+2026-05,UAE,Display,Linear,586.22,3050426.82
+2026-05,UAE,Display,Position-based,531.7,2766427.16
+2026-05,UAE,Display,Time decay,430.72,2240214.73
+2026-05,UAE,Email,First click,178.0,927682.74
+2026-05,UAE,Email,Last click,170.0,891876.55
+2026-05,UAE,Email,Linear,176.88,924282.33
+2026-05,UAE,Email,Position-based,175.68,918355.69
+2026-05,UAE,Email,Time decay,175.96,920829.99
+2026-05,UAE,Organic Search,First click,749.0,3902499.18
+2026-05,UAE,Organic Search,Last click,368.0,1927078.99
+2026-05,UAE,Organic Search,Linear,632.2,3297354.46
+2026-05,UAE,Organic Search,Position-based,588.73,3071675.49
+2026-05,UAE,Organic Search,Time decay,537.38,2805517.46
+2026-05,UAE,Paid Search,First click,964.0,5006372.55
+2026-05,UAE,Paid Search,Last click,2722.0,14111680.54
+2026-05,UAE,Paid Search,Linear,1585.12,8222534.97
+2026-05,UAE,Paid Search,Position-based,1732.9,8988463.43
+2026-05,UAE,Paid Search,Time decay,2001.29,10378221.45
+2026-05,UAE,Paid Social,First click,1373.0,7159920.1
+2026-05,UAE,Paid Social,Last click,694.0,3667536.12
+2026-05,UAE,Paid Social,Linear,1116.6,5840420.46
+2026-05,UAE,Paid Social,Position-based,1071.68,5609997.6
+2026-05,UAE,Paid Social,Time decay,961.37,5042365.78
+2026-06,India,Affiliate,First click,1357.0,3236368.71
+2026-06,India,Affiliate,Last click,1143.0,2730650.06
+2026-06,India,Affiliate,Linear,1279.48,3053456.03
+2026-06,India,Affiliate,Position-based,1263.92,3016516.15
+2026-06,India,Affiliate,Time decay,1227.69,2931011.08
+2026-06,India,Display,First click,2470.0,5887099.79
+2026-06,India,Display,Last click,467.0,1099348.65
+2026-06,India,Display,Linear,1795.27,4274104.12
+2026-06,India,Display,Position-based,1611.4,3834663.28
+2026-06,India,Display,Time decay,1311.26,3117222.68
+2026-06,India,Email,First click,542.0,1296029.61
+2026-06,India,Email,Last click,493.0,1190528.26
+2026-06,India,Email,Linear,526.1,1261992.5
+2026-06,India,Email,Position-based,520.53,1249784.5
+2026-06,India,Email,Time decay,514.63,1237472.71
+2026-06,India,Organic Search,First click,2364.0,5648934.63
+2026-06,India,Organic Search,Last click,948.0,2308419.22
+2026-06,India,Organic Search,Linear,1870.35,4483993.43
+2026-06,India,Organic Search,Position-based,1747.42,4194200.88
+2026-06,India,Organic Search,Time decay,1536.53,3696623.52
+2026-06,India,Paid Search,First click,3314.0,7877954.16
+2026-06,India,Paid Search,Last click,9246.0,21941823.5
+2026-06,India,Paid Search,Linear,5356.9,12720570.77
+2026-06,India,Paid Search,Position-based,5882.5,13967155.95
+2026-06,India,Paid Search,Time decay,6775.4,16083729.69
+2026-06,India,Paid Social,First click,4113.0,9821221.76
+2026-06,India,Paid Social,Last click,1863.0,4496838.97
+2026-06,India,Paid Social,Linear,3331.9,7973491.8
+2026-06,India,Paid Social,Position-based,3134.23,7505287.9
+2026-06,India,Paid Social,Time decay,2794.48,6701548.97
+2026-06,Singapore,Affiliate,First click,480.0,2295264.24
+2026-06,Singapore,Affiliate,Last click,399.0,1887821.56
+2026-06,Singapore,Affiliate,Linear,455.45,2171225.5
+2026-06,Singapore,Affiliate,Position-based,447.83,2132844.42
+2026-06,Singapore,Affiliate,Time decay,438.19,2083718.89
+2026-06,Singapore,Display,First click,902.0,4326839.64
+2026-06,Singapore,Display,Last click,158.0,753518.21
+2026-06,Singapore,Display,Linear,637.92,3058535.29
+2026-06,Singapore,Display,Position-based,575.7,2759605.19
+2026-06,Singapore,Display,Time decay,463.01,2218389.38
+2026-06,Singapore,Email,First click,226.0,1081920.65
+2026-06,Singapore,Email,Last click,174.0,830323.42
+2026-06,Singapore,Email,Linear,199.62,954964.38
+2026-06,Singapore,Email,Position-based,199.78,955352.32
+2026-06,Singapore,Email,Time decay,189.28,904875.49
+2026-06,Singapore,Organic Search,First click,835.0,4022908.7
+2026-06,Singapore,Organic Search,Last click,327.0,1632120.04
+2026-06,Singapore,Organic Search,Linear,666.18,3228893.15
+2026-06,Singapore,Organic Search,Position-based,617.2,2998141.68
+2026-06,Singapore,Organic Search,Time decay,538.9,2629310.38
+2026-06,Singapore,Paid Search,First click,1197.0,5727304.49
+2026-06,Singapore,Paid Search,Last click,3385.0,16174440.43
+2026-06,Singapore,Paid Search,Linear,1964.8,9393717.34
+2026-06,Singapore,Paid Search,Position-based,2150.4,10279693.49
+2026-06,Singapore,Paid Search,Time decay,2484.6,11875578.56
+2026-06,Singapore,Paid Social,First click,1466.0,7043429.25
+2026-06,Singapore,Paid Social,Last click,663.0,3219443.31
+2026-06,Singapore,Paid Social,Linear,1182.03,5690331.32
+2026-06,Singapore,Paid Social,Position-based,1115.08,5372029.88
+2026-06,Singapore,Paid Social,Time decay,992.02,4785794.28
+2026-06,UAE,Affiliate,First click,581.0,3034686.43
+2026-06,UAE,Affiliate,Last click,500.0,2631862.72
+2026-06,UAE,Affiliate,Linear,565.8,2962335.24
+2026-06,UAE,Affiliate,Position-based,551.0,2886793.48
+2026-06,UAE,Affiliate,Time decay,541.39,2839669.56
+2026-06,UAE,Display,First click,1087.0,5664401.22
+2026-06,UAE,Display,Last click,194.0,1009504.48
+2026-06,UAE,Display,Linear,777.82,4052359.49
+2026-06,UAE,Display,Position-based,700.37,3648830.05
+2026-06,UAE,Display,Time decay,566.44,2950635.17
+2026-06,UAE,Email,First click,238.0,1233612.98
+2026-06,UAE,Email,Last click,223.0,1135410.83
+2026-06,UAE,Email,Linear,235.12,1211605.86
+2026-06,UAE,Email,Position-based,231.85,1192828.18
+2026-06,UAE,Email,Time decay,230.08,1180555.33
+2026-06,UAE,Organic Search,First click,1037.0,5400824.1
+2026-06,UAE,Organic Search,Last click,414.0,2145727.76
+2026-06,UAE,Organic Search,Linear,814.67,4239481.43
+2026-06,UAE,Organic Search,Position-based,765.12,3980383.06
+2026-06,UAE,Organic Search,Time decay,665.55,3460126.48
+2026-06,UAE,Paid Search,First click,1467.0,7648869.7
+2026-06,UAE,Paid Search,Last click,4100.0,21382649.51
+2026-06,UAE,Paid Search,Linear,2358.2,12297592.53
+2026-06,UAE,Paid Search,Position-based,2603.38,13576353.4
+2026-06,UAE,Paid Search,Time decay,2999.95,15644912.53
+2026-06,UAE,Paid Social,First click,1854.0,9660711.03
+2026-06,UAE,Paid Social,Last click,833.0,4337950.16
+2026-06,UAE,Paid Social,Linear,1512.4,7879730.9
+2026-06,UAE,Paid Social,Position-based,1412.28,7357917.29
+2026-06,UAE,Paid Social,Time decay,1260.59,6567206.39
+2026-07,India,Affiliate,First click,1161.0,2784720.24
+2026-07,India,Affiliate,Last click,899.0,2166491.48
+2026-07,India,Affiliate,Linear,1051.62,2525883.95
+2026-07,India,Affiliate,Position-based,1040.4,2499887.79
+2026-07,India,Affiliate,Time decay,997.94,2399586.68
+2026-07,India,Display,First click,2009.0,4814108.44
+2026-07,India,Display,Last click,366.0,883562.39
+2026-07,India,Display,Linear,1431.38,3432358.22
+2026-07,India,Display,Position-based,1292.3,3099587.04
+2026-07,India,Display,Time decay,1035.79,2485955.06
+2026-07,India,Email,First click,423.0,1013341.32
+2026-07,India,Email,Last click,364.0,872667.21
+2026-07,India,Email,Linear,400.35,959236.21
+2026-07,India,Email,Position-based,397.28,951988.62
+2026-07,India,Email,Time decay,388.69,931456.36
+2026-07,India,Organic Search,First click,1864.0,4461374.11
+2026-07,India,Organic Search,Last click,787.0,1867576.94
+2026-07,India,Organic Search,Linear,1504.82,3596071.77
+2026-07,India,Organic Search,Position-based,1404.47,3354527.67
+2026-07,India,Organic Search,Time decay,1245.87,2972496.49
+2026-07,India,Paid Search,First click,2635.0,6310521.69
+2026-07,India,Paid Search,Last click,7397.0,17712079.41
+2026-07,India,Paid Search,Linear,4284.93,10260809.74
+2026-07,India,Paid Search,Position-based,4703.35,11262667.49
+2026-07,India,Paid Search,Time decay,5426.88,12995002.76
+2026-07,India,Paid Social,First click,3243.0,7770066.06
+2026-07,India,Paid Social,Last click,1522.0,3651754.43
+2026-07,India,Paid Social,Linear,2661.9,6379771.97
+2026-07,India,Paid Social,Position-based,2497.2,5985473.25
+2026-07,India,Paid Social,Time decay,2239.83,5369634.51
+2026-07,Singapore,Affiliate,First click,375.0,1792108.2
+2026-07,Singapore,Affiliate,Last click,314.0,1479079.6
+2026-07,Singapore,Affiliate,Linear,352.53,1677003.86
+2026-07,Singapore,Affiliate,Position-based,348.03,1653795.27
+2026-07,Singapore,Affiliate,Time decay,340.65,1615206.98
+2026-07,Singapore,Display,First click,640.0,3071245.75
+2026-07,Singapore,Display,Last click,124.0,594520.04
+2026-07,Singapore,Display,Linear,478.83,2297375.06
+2026-07,Singapore,Display,Position-based,424.22,2035377.47
+2026-07,Singapore,Display,Time decay,349.32,1675825.97
+2026-07,Singapore,Email,First click,159.0,766581.94
+2026-07,Singapore,Email,Last click,135.0,662068.44
+2026-07,Singapore,Email,Linear,150.87,731426.52
+2026-07,Singapore,Email,Position-based,148.7,721866.55
+2026-07,Singapore,Email,Time decay,145.04,705863.04
+2026-07,Singapore,Organic Search,First click,674.0,3234065.67
+2026-07,Singapore,Organic Search,Last click,254.0,1227838.54
+2026-07,Singapore,Organic Search,Linear,511.25,2456984.11
+2026-07,Singapore,Organic Search,Position-based,483.12,2322403.24
+2026-07,Singapore,Organic Search,Time decay,414.57,1995140.77
+2026-07,Singapore,Paid Search,First click,933.0,4475602.26
+2026-07,Singapore,Paid Search,Last click,2598.0,12458070.56
+2026-07,Singapore,Paid Search,Linear,1514.13,7261551.04
+2026-07,Singapore,Paid Search,Position-based,1658.85,7955434.38
+2026-07,Singapore,Paid Search,Time decay,1913.38,9175734.78
+2026-07,Singapore,Paid Social,First click,1131.0,5428858.58
+2026-07,Singapore,Paid Social,Last click,487.0,2346885.23
+2026-07,Singapore,Paid Social,Linear,904.38,4344121.82
+2026-07,Singapore,Paid Social,Position-based,849.08,4079585.49
+2026-07,Singapore,Paid Social,Time decay,749.05,3600690.86
+2026-07,UAE,Affiliate,First click,491.0,2565423.67
+2026-07,UAE,Affiliate,Last click,404.0,2113666.47
+2026-07,UAE,Affiliate,Linear,465.68,2433786.65
+2026-07,UAE,Affiliate,Position-based,456.17,2384496.15
+2026-07,UAE,Affiliate,Time decay,447.7,2340473.04
+2026-07,UAE,Display,First click,842.0,4398480.0
+2026-07,UAE,Display,Last click,169.0,887791.19
+2026-07,UAE,Display,Linear,623.57,3259226.1
+2026-07,UAE,Display,Position-based,555.33,2903173.7
+2026-07,UAE,Display,Time decay,458.59,2398655.13
+2026-07,UAE,Email,First click,191.0,997553.73
+2026-07,UAE,Email,Last click,179.0,935340.49
+2026-07,UAE,Email,Linear,181.22,946673.17
+2026-07,UAE,Email,Position-based,182.8,954953.06
+2026-07,UAE,Email,Time decay,179.64,938509.99
+2026-07,UAE,Organic Search,First click,926.0,4827570.85
+2026-07,UAE,Organic Search,Last click,336.0,1728793.54
+2026-07,UAE,Organic Search,Linear,722.75,3760535.72
+2026-07,UAE,Organic Search,Position-based,669.12,3478622.16
+2026-07,UAE,Organic Search,Time decay,580.31,3012309.88
+2026-07,UAE,Paid Search,First click,1211.0,6321446.66
+2026-07,UAE,Paid Search,Last click,3443.0,17966684.21
+2026-07,UAE,Paid Search,Linear,1999.42,10434787.64
+2026-07,UAE,Paid Search,Position-based,2188.5,11421359.53
+2026-07,UAE,Paid Search,Time decay,2528.57,13195616.1
+2026-07,UAE,Paid Social,First click,1508.0,7882743.74
+2026-07,UAE,Paid Social,Last click,638.0,3360942.74
+2026-07,UAE,Paid Social,Linear,1176.37,6158209.36
+2026-07,UAE,Paid Social,Position-based,1117.08,5850614.05
+2026-07,UAE,Paid Social,Time decay,974.19,5107654.51
+2026-08,India,Affiliate,First click,1343.0,3224003.35
+2026-08,India,Affiliate,Last click,1105.0,2654695.24
+2026-08,India,Affiliate,Linear,1248.27,2997251.57
+2026-08,India,Affiliate,Position-based,1234.32,2963977.91
+2026-08,India,Affiliate,Time decay,1193.32,2865845.63
+2026-08,India,Display,First click,2393.0,5741602.21
+2026-08,India,Display,Last click,444.0,1060243.26
+2026-08,India,Display,Linear,1763.27,4229106.27
+2026-08,India,Display,Position-based,1566.18,3755667.67
+2026-08,India,Display,Time decay,1285.3,3081025.08
+2026-08,India,Email,First click,529.0,1274633.86
+2026-08,India,Email,Last click,506.0,1234198.05
+2026-08,India,Email,Linear,522.25,1263587.74
+2026-08,India,Email,Position-based,518.73,1256406.7
+2026-08,India,Email,Time decay,518.15,1257271.1
+2026-08,India,Organic Search,First click,2396.0,5752399.37
+2026-08,India,Organic Search,Last click,970.0,2332751.98
+2026-08,India,Organic Search,Linear,1899.03,4560646.59
+2026-08,India,Organic Search,Position-based,1772.07,4256182.33
+2026-08,India,Organic Search,Time decay,1554.16,3733650.4
+2026-08,India,Paid Search,First click,3249.0,7795940.68
+2026-08,India,Paid Search,Last click,9130.0,21903673.15
+2026-08,India,Paid Search,Linear,5281.45,12671504.27
+2026-08,India,Paid Search,Position-based,5805.52,13928692.21
+2026-08,India,Paid Search,Time decay,6696.54,16066134.71
+2026-08,India,Paid Social,First click,4080.0,9790274.94
+2026-08,India,Paid Social,Last click,1835.0,4393292.75
+2026-08,India,Paid Social,Linear,3275.73,7856757.98
+2026-08,India,Paid Social,Position-based,3093.18,7417927.61
+2026-08,India,Paid Social,Time decay,2742.52,6574927.51
+2026-08,Singapore,Affiliate,First click,429.0,2068749.97
+2026-08,Singapore,Affiliate,Last click,388.0,1868083.52
+2026-08,Singapore,Affiliate,Linear,425.82,2052641.89
+2026-08,Singapore,Affiliate,Position-based,415.42,2002057.63
+2026-08,Singapore,Affiliate,Time decay,414.94,1999421.43
+2026-08,Singapore,Display,First click,907.0,4373872.92
+2026-08,Singapore,Display,Last click,155.0,740560.92
+2026-08,Singapore,Display,Linear,629.83,3034824.01
+2026-08,Singapore,Display,Position-based,572.05,2755614.29
+2026-08,Singapore,Display,Time decay,454.87,2189356.24
+2026-08,Singapore,Email,First click,187.0,897780.06
+2026-08,Singapore,Email,Last click,159.0,750988.13
+2026-08,Singapore,Email,Linear,184.82,883195.08
+2026-08,Singapore,Email,Position-based,178.47,851546.38
+2026-08,Singapore,Email,Time decay,177.26,843991.7
+2026-08,Singapore,Organic Search,First click,759.0,3658758.9
+2026-08,Singapore,Organic Search,Last click,322.0,1540309.48
+2026-08,Singapore,Organic Search,Linear,626.25,3014504.74
+2026-08,Singapore,Organic Search,Position-based,578.08,2781422.07
+2026-08,Singapore,Organic Search,Time decay,517.29,2486614.66
+2026-08,Singapore,Paid Search,First click,1199.0,5802639.36
+2026-08,Singapore,Paid Search,Last click,3259.0,15793230.03
+2026-08,Singapore,Paid Search,Linear,1910.87,9255283.76
+2026-08,Singapore,Paid Search,Position-based,2092.73,10137201.83
+2026-08,Singapore,Paid Search,Time decay,2405.96,11656282.24
+2026-08,Singapore,Paid Social,First click,1448.0,6981169.53
+2026-08,Singapore,Paid Social,Last click,646.0,3089798.65
+2026-08,Singapore,Paid Social,Linear,1151.42,5542521.26
+2026-08,Singapore,Paid Social,Position-based,1092.25,5255128.54
+2026-08,Singapore,Paid Social,Time decay,958.67,4607304.47
+2026-08,UAE,Affiliate,First click,589.0,3051084.38
+2026-08,UAE,Affiliate,Last click,489.0,2532353.61
+2026-08,UAE,Affiliate,Linear,555.2,2875458.89
+2026-08,UAE,Affiliate,Position-based,546.68,2831448.48
+2026-08,UAE,Affiliate,Time decay,530.64,2748164.5
+2026-08,UAE,Display,First click,1114.0,5771891.18
+2026-08,UAE,Display,Last click,210.0,1093235.5
+2026-08,UAE,Display,Linear,799.9,4146179.34
+2026-08,UAE,Display,Position-based,720.22,3733804.68
+2026-08,UAE,Display,Time decay,580.96,3013045.31
+2026-08,UAE,Email,First click,254.0,1312215.66
+2026-08,UAE,Email,Last click,217.0,1109881.93
+2026-08,UAE,Email,Linear,238.08,1226223.52
+2026-08,UAE,Email,Position-based,237.45,1221897.17
+2026-08,UAE,Email,Time decay,230.59,1184696.81
+2026-08,UAE,Organic Search,First click,1040.0,5388527.35
+2026-08,UAE,Organic Search,Last click,440.0,2288233.25
+2026-08,UAE,Organic Search,Linear,853.53,4425651.31
+2026-08,UAE,Organic Search,Position-based,788.75,4090562.3
+2026-08,UAE,Organic Search,Time decay,708.06,3673882.91
+2026-08,UAE,Paid Search,First click,1483.0,7671922.95
+2026-08,UAE,Paid Search,Last click,4102.0,21202322.71
+2026-08,UAE,Paid Search,Linear,2374.82,12278883.42
+2026-08,UAE,Paid Search,Position-based,2614.03,13514908.46
+2026-08,UAE,Paid Search,Time decay,3003.74,15528067.92
+2026-08,UAE,Paid Social,First click,1801.0,9341463.75
+2026-08,UAE,Paid Social,Last click,823.0,4311078.26
+2026-08,UAE,Paid Social,Linear,1459.47,7584708.79
+2026-08,UAE,Paid Social,Position-based,1373.87,7144484.19
+2026-08,UAE,Paid Social,Time decay,1227.01,6389247.82
+2026-09,India,Affiliate,First click,1143.0,2757573.27
+2026-09,India,Affiliate,Last click,905.0,2198579.86
+2026-09,India,Affiliate,Linear,1049.5,2537242.52
+2026-09,India,Affiliate,Position-based,1034.95,2503490.43
+2026-09,India,Affiliate,Time decay,993.96,2406880.53
+2026-09,India,Display,First click,2095.0,5042836.78
+2026-09,India,Display,Last click,374.0,883898.38
+2026-09,India,Display,Linear,1497.38,3598261.34
+2026-09,India,Display,Position-based,1344.9,3230003.22
+2026-09,India,Display,Time decay,1087.09,2606859.67
+2026-09,India,Email,First click,481.0,1159747.32
+2026-09,India,Email,Last click,386.0,932415.29
+2026-09,India,Email,Linear,446.75,1077557.35
+2026-09,India,Email,Position-based,439.57,1060498.92
+2026-09,India,Email,Time decay,428.69,1034444.82
+2026-09,India,Organic Search,First click,1953.0,4708522.28
+2026-09,India,Organic Search,Last click,855.0,2076620.97
+2026-09,India,Organic Search,Linear,1580.58,3816187.88
+2026-09,India,Organic Search,Position-based,1479.7,3574200.17
+2026-09,India,Organic Search,Time decay,1316.56,3183304.7
+2026-09,India,Paid Search,First click,2686.0,6457148.97
+2026-09,India,Paid Search,Last click,7683.0,18452610.76
+2026-09,India,Paid Search,Linear,4420.9,10621829.95
+2026-09,India,Paid Search,Position-based,4859.23,11674062.44
+2026-09,India,Paid Search,Time decay,5615.18,13488697.34
+2026-09,India,Paid Social,First click,3333.0,8037027.26
+2026-09,India,Paid Social,Last click,1488.0,3618730.61
+2026-09,India,Paid Social,Linear,2695.88,6511776.84
+2026-09,India,Paid Social,Position-based,2532.65,6120600.69
+2026-09,India,Paid Social,Time decay,2249.52,5442668.82
+2026-09,Singapore,Affiliate,First click,387.0,1848096.99
+2026-09,Singapore,Affiliate,Last click,316.0,1516854.87
+2026-09,Singapore,Affiliate,Linear,361.33,1728776.65
+2026-09,Singapore,Affiliate,Position-based,355.27,1700180.81
+2026-09,Singapore,Affiliate,Time decay,345.46,1654730.49
+2026-09,Singapore,Display,First click,745.0,3551588.18
+2026-09,Singapore,Display,Last click,126.0,599609.42
+2026-09,Singapore,Display,Linear,511.47,2437873.25
+2026-09,Singapore,Display,Position-based,466.12,2221589.52
+2026-09,Singapore,Display,Time decay,365.04,1739472.38
+2026-09,Singapore,Email,First click,157.0,746388.41
+2026-09,Singapore,Email,Last click,132.0,622529.65
+2026-09,Singapore,Email,Linear,146.05,692594.41
+2026-09,Singapore,Email,Position-based,145.58,689910.38
+2026-09,Singapore,Email,Time decay,140.72,666090.46
+2026-09,Singapore,Organic Search,First click,669.0,3198754.35
+2026-09,Singapore,Organic Search,Last click,265.0,1296321.9
+2026-09,Singapore,Organic Search,Linear,539.23,2588213.45
+2026-09,Singapore,Organic Search,Position-based,498.63,2396745.4
+2026-09,Singapore,Organic Search,Time decay,439.1,2116463.34
+2026-09,Singapore,Paid Search,First click,923.0,4396496.6
+2026-09,Singapore,Paid Search,Last click,2631.0,12521468.14
+2026-09,Singapore,Paid Search,Linear,1500.47,7142795.78
+2026-09,Singapore,Paid Search,Position-based,1658.52,7895061.5
+2026-09,Singapore,Paid Search,Time decay,1912.3,9102082.88
+2026-09,Singapore,Paid Social,First click,1118.0,5325754.7
+2026-09,Singapore,Paid Social,Last click,529.0,2510295.25
+2026-09,Singapore,Paid Social,Linear,940.45,4476825.7
+2026-09,Singapore,Paid Social,Position-based,874.88,4163591.64
+2026-09,Singapore,Paid Social,Time decay,796.38,3788239.7
+2026-09,UAE,Affiliate,First click,476.0,2507911.71
+2026-09,UAE,Affiliate,Last click,396.0,2079858.86
+2026-09,UAE,Affiliate,Linear,467.97,2464037.41
+2026-09,UAE,Affiliate,Position-based,450.73,2372242.24
+2026-09,UAE,Affiliate,Time decay,446.49,2349128.76
+2026-09,UAE,Display,First click,966.0,5092666.79
+2026-09,UAE,Display,Last click,176.0,910722.63
+2026-09,UAE,Display,Linear,658.73,3467418.8
+2026-09,UAE,Display,Position-based,608.05,3198433.36
+2026-09,UAE,Display,Time decay,474.36,2491262.08
+2026-09,UAE,Email,First click,218.0,1145355.78
+2026-09,UAE,Email,Last click,181.0,934790.34
+2026-09,UAE,Email,Linear,195.17,1019821.16
+2026-09,UAE,Email,Position-based,197.88,1032642.77
+2026-09,UAE,Email,Time decay,188.66,981749.61
+2026-09,UAE,Organic Search,First click,864.0,4554000.25
+2026-09,UAE,Organic Search,Last click,333.0,1728686.27
+2026-09,UAE,Organic Search,Linear,686.5,3608811.66
+2026-09,UAE,Organic Search,Position-based,634.23,3331230.8
+2026-09,UAE,Organic Search,Time decay,555.09,2909750.43
+2026-09,UAE,Paid Search,First click,1244.0,6592141.21
+2026-09,UAE,Paid Search,Last click,3497.0,18566268.36
+2026-09,UAE,Paid Search,Linear,2018.63,10709016.94
+2026-09,UAE,Paid Search,Position-based,2220.48,11781934.58
+2026-09,UAE,Paid Search,Time decay,2561.33,13593389.76
+2026-09,UAE,Paid Social,First click,1453.0,7663487.7
+2026-09,UAE,Paid Social,Last click,638.0,3335236.97
+2026-09,UAE,Paid Social,Linear,1194.0,6286457.46
+2026-09,UAE,Paid Social,Position-based,1109.62,5839079.68
+2026-09,UAE,Paid Social,Time decay,995.06,5230282.79
+2026-10,India,Affiliate,First click,1343.0,3225388.88
+2026-10,India,Affiliate,Last click,1169.0,2805213.26
+2026-10,India,Affiliate,Linear,1280.43,3074352.96
+2026-10,India,Affiliate,Position-based,1265.2,3037530.09
+2026-10,India,Affiliate,Time decay,1237.65,2971063.44
+2026-10,India,Display,First click,2450.0,5881769.29
+2026-10,India,Display,Last click,469.0,1108950.55
+2026-10,India,Display,Linear,1774.22,4253511.46
+2026-10,India,Display,Position-based,1593.25,3817581.16
+2026-10,India,Display,Time decay,1296.42,3102436.34
+2026-10,India,Email,First click,551.0,1321919.1
+2026-10,India,Email,Last click,557.0,1328773.71
+2026-10,India,Email,Linear,550.08,1316979.34
+2026-10,India,Email,Position-based,550.7,1317865.26
+2026-10,India,Email,Time decay,553.04,1322282.08
+2026-10,India,Organic Search,First click,2403.0,5768007.96
+2026-10,India,Organic Search,Last click,1008.0,2406741.75
+2026-10,India,Organic Search,Linear,1901.28,4559803.7
+2026-10,India,Organic Search,Position-based,1788.03,4286536.13
+2026-10,India,Organic Search,Time decay,1566.09,3752025.12
+2026-10,India,Paid Search,First click,3128.0,7512796.79
+2026-10,India,Paid Search,Last click,8875.0,21314028.79
+2026-10,India,Paid Search,Linear,5124.52,12307532.47
+2026-10,India,Paid Search,Position-based,5629.42,13519942.85
+2026-10,India,Paid Search,Time decay,6502.63,15617022.18
+2026-10,India,Paid Social,First click,4138.0,9955360.35
+2026-10,India,Paid Social,Last click,1935.0,4701534.3
+2026-10,India,Paid Social,Linear,3382.47,8153062.42
+2026-10,India,Paid Social,Position-based,3186.4,7685786.88
+2026-10,India,Paid Social,Time decay,2857.17,6900413.19
+2026-10,Singapore,Affiliate,First click,447.0,2151443.83
+2026-10,Singapore,Affiliate,Last click,401.0,1931866.33
+2026-10,Singapore,Affiliate,Linear,434.02,2089757.95
+2026-10,Singapore,Affiliate,Position-based,427.67,2059267.28
+2026-10,Singapore,Affiliate,Time decay,422.46,2034559.88
+2026-10,Singapore,Display,First click,779.0,3748735.88
+2026-10,Singapore,Display,Last click,165.0,793213.23
+2026-10,Singapore,Display,Linear,592.6,2851655.47
+2026-10,Singapore,Display,Position-based,523.52,2519017.71
+2026-10,Singapore,Display,Time decay,442.67,2129914.71
+2026-10,Singapore,Email,First click,201.0,969220.52
+2026-10,Singapore,Email,Last click,184.0,893555.79
+2026-10,Singapore,Email,Linear,192.5,930391.65
+2026-10,Singapore,Email,Position-based,192.98,933267.43
+2026-10,Singapore,Email,Time decay,186.56,903300.71
+2026-10,Singapore,Organic Search,First click,835.0,4018654.4
+2026-10,Singapore,Organic Search,Last click,357.0,1718070.88
+2026-10,Singapore,Organic Search,Linear,662.35,3187549.43
+2026-10,Singapore,Organic Search,Position-based,624.03,3003225.66
+2026-10,Singapore,Organic Search,Time decay,547.01,2632439.87
+2026-10,Singapore,Paid Search,First click,1217.0,5850875.84
+2026-10,Singapore,Paid Search,Last click,3115.0,14966919.41
+2026-10,Singapore,Paid Search,Linear,1854.97,8914637.98
+2026-10,Singapore,Paid Search,Position-based,2034.43,9776845.67
+2026-10,Singapore,Paid Search,Time decay,2314.42,11121464.62
+2026-10,Singapore,Paid Social,First click,1390.0,6692620.84
+2026-10,Singapore,Paid Social,Last click,647.0,3127925.68
+2026-10,Singapore,Paid Social,Linear,1132.57,5457558.82
+2026-10,Singapore,Paid Social,Position-based,1066.37,5139927.56
+2026-10,Singapore,Paid Social,Time decay,955.88,4609871.52
+2026-10,UAE,Affiliate,First click,604.0,3129441.45
+2026-10,UAE,Affiliate,Last click,538.0,2777669.79
+2026-10,UAE,Affiliate,Linear,578.8,2995148.85
+2026-10,UAE,Affiliate,Position-based,573.77,2968413.25
+2026-10,UAE,Affiliate,Time decay,561.13,2901352.58
+2026-10,UAE,Display,First click,1083.0,5617542.06
+2026-10,UAE,Display,Last click,203.0,1054607.86
+2026-10,UAE,Display,Linear,781.92,4056234.5
+2026-10,UAE,Display,Position-based,701.33,3638493.18
+2026-10,UAE,Display,Time decay,570.39,2959549.63
+2026-10,UAE,Email,First click,239.0,1239767.64
+2026-10,UAE,Email,Last click,240.0,1245128.27
+2026-10,UAE,Email,Linear,248.07,1286737.66
+2026-10,UAE,Email,Position-based,242.73,1259164.59
+2026-10,UAE,Email,Time decay,248.37,1288331.59
+2026-10,UAE,Organic Search,First click,1017.0,5280776.8
+2026-10,UAE,Organic Search,Last click,439.0,2312494.37
+2026-10,UAE,Organic Search,Linear,820.57,4272493.52
+2026-10,UAE,Organic Search,Position-based,767.52,3999726.29
+2026-10,UAE,Organic Search,Time decay,683.01,3565940.7
+2026-10,UAE,Paid Search,First click,1401.0,7253213.78
+2026-10,UAE,Paid Search,Last click,3951.0,20437099.16
+2026-10,UAE,Paid Search,Linear,2279.67,11795986.33
+2026-10,UAE,Paid Search,Position-based,2509.87,12986202.52
+2026-10,UAE,Paid Search,Time decay,2894.01,14972250.58
+2026-10,UAE,Paid Social,First click,1836.0,9526432.77
+2026-10,UAE,Paid Social,Last click,809.0,4220175.04
+2026-10,UAE,Paid Social,Linear,1470.98,7640573.64
+2026-10,UAE,Paid Social,Position-based,1384.78,7195174.65
+2026-10,UAE,Paid Social,Time decay,1223.09,6359749.41
+2026-11,India,Affiliate,First click,1417.0,3385760.31
+2026-11,India,Affiliate,Last click,1199.0,2867539.73
+2026-11,India,Affiliate,Linear,1317.03,3148297.95
+2026-11,India,Affiliate,Position-based,1311.42,3134883.16
+2026-11,India,Affiliate,Time decay,1272.01,3041211.84
+2026-11,India,Display,First click,2384.0,5696451.19
+2026-11,India,Display,Last click,494.0,1179107.15
+2026-11,India,Display,Linear,1744.0,4166487.15
+2026-11,India,Display,Position-based,1567.9,3745716.14
+2026-11,India,Display,Time decay,1287.2,3074710.82
+2026-11,India,Email,First click,556.0,1323374.31
+2026-11,India,Email,Last click,479.0,1124262.44
+2026-11,India,Email,Linear,520.12,1232380.51
+2026-11,India,Email,Position-based,520.18,1231227.67
+2026-11,India,Email,Time decay,502.39,1186398.61
+2026-11,India,Organic Search,First click,2337.0,5576150.18
+2026-11,India,Organic Search,Last click,1014.0,2392153.67
+2026-11,India,Organic Search,Linear,1880.37,4476954.56
+2026-11,India,Organic Search,Position-based,1760.27,4188171.41
+2026-11,India,Organic Search,Time decay,1564.59,3717016.71
+2026-11,India,Paid Search,First click,3144.0,7501162.03
+2026-11,India,Paid Search,Last click,8865.0,21137761.74
+2026-11,India,Paid Search,Linear,5154.25,12293347.76
+2026-11,India,Paid Search,Position-based,5642.43,13456698.23
+2026-11,India,Paid Search,Time decay,6515.32,15537504.0
+2026-11,India,Paid Social,First click,4057.0,9715957.27
+2026-11,India,Paid Social,Last click,1844.0,4498030.58
+2026-11,India,Paid Social,Linear,3279.23,7881387.37
+2026-11,India,Paid Social,Position-based,3092.8,7442158.7
+2026-11,India,Paid Social,Time decay,2753.48,6642013.32
+2026-11,Singapore,Affiliate,First click,462.0,2229804.5
+2026-11,Singapore,Affiliate,Last click,441.0,2128825.01
+2026-11,Singapore,Affiliate,Linear,459.75,2219292.97
+2026-11,Singapore,Affiliate,Position-based,453.73,2190215.89
+2026-11,Singapore,Affiliate,Time decay,456.28,2202506.61
+2026-11,Singapore,Display,First click,802.0,3867445.66
+2026-11,Singapore,Display,Last click,169.0,803380.63
+2026-11,Singapore,Display,Linear,596.18,2870656.7
+2026-11,Singapore,Display,Position-based,533.9,2569446.29
+2026-11,Singapore,Display,Time decay,444.24,2135181.32
+2026-11,Singapore,Email,First click,219.0,1054284.16
+2026-11,Singapore,Email,Last click,186.0,889124.42
+2026-11,Singapore,Email,Linear,208.72,1002693.83
+2026-11,Singapore,Email,Position-based,205.22,985230.72
+2026-11,Singapore,Email,Time decay,201.27,965358.98
+2026-11,Singapore,Organic Search,First click,830.0,4009173.21
+2026-11,Singapore,Organic Search,Last click,347.0,1692420.53
+2026-11,Singapore,Organic Search,Linear,654.42,3167145.12
+2026-11,Singapore,Organic Search,Position-based,616.15,2983431.97
+2026-11,Singapore,Organic Search,Time decay,536.04,2599047.64
+2026-11,Singapore,Paid Search,First click,1069.0,5167587.27
+2026-11,Singapore,Paid Search,Last click,3006.0,14540728.66
+2026-11,Singapore,Paid Search,Linear,1739.78,8413200.15
+2026-11,Singapore,Paid Search,Position-based,1912.23,9247842.49
+2026-11,Singapore,Paid Search,Time decay,2205.79,10668304.1
+2026-11,Singapore,Paid Social,First click,1418.0,6835634.32
+2026-11,Singapore,Paid Social,Last click,651.0,3109449.86
+2026-11,Singapore,Paid Social,Linear,1141.15,5490940.33
+2026-11,Singapore,Paid Social,Position-based,1078.77,5187761.74
+2026-11,Singapore,Paid Social,Time decay,956.39,4593530.46
+2026-11,UAE,Affiliate,First click,614.0,3219670.16
+2026-11,UAE,Affiliate,Last click,512.0,2673025.48
+2026-11,UAE,Affiliate,Linear,573.58,3003577.12
+2026-11,UAE,Affiliate,Position-based,567.22,2969175.52
+2026-11,UAE,Affiliate,Time decay,553.17,2893701.5
+2026-11,UAE,Display,First click,1091.0,5719764.08
+2026-11,UAE,Display,Last click,211.0,1081720.51
+2026-11,UAE,Display,Linear,805.87,4216931.21
+2026-11,UAE,Display,Position-based,718.63,3757088.44
+2026-11,UAE,Display,Time decay,593.6,3098192.11
+2026-11,UAE,Email,First click,249.0,1314552.39
+2026-11,UAE,Email,Last click,277.0,1482992.29
+2026-11,UAE,Email,Linear,256.07,1358919.37
+2026-11,UAE,Email,Position-based,259.23,1377477.98
+2026-11,UAE,Email,Time decay,262.75,1399202.53
+2026-11,UAE,Organic Search,First click,1084.0,5681339.42
+2026-11,UAE,Organic Search,Last click,449.0,2312045.39
+2026-11,UAE,Organic Search,Linear,856.4,4473984.78
+2026-11,UAE,Organic Search,Position-based,803.92,4195487.97
+2026-11,UAE,Organic Search,Time decay,703.35,3662004.74
+2026-11,UAE,Paid Search,First click,1454.0,7654745.69
+2026-11,UAE,Paid Search,Last click,4060.0,21399900.72
+2026-11,UAE,Paid Search,Linear,2355.62,12409739.65
+2026-11,UAE,Paid Search,Position-based,2587.18,13631485.16
+2026-11,UAE,Paid Search,Time decay,2978.34,15694368.14
+2026-11,UAE,Paid Social,First click,1837.0,9639783.77
+2026-11,UAE,Paid Social,Last click,820.0,4280171.12
+2026-11,UAE,Paid Social,Linear,1481.47,7766703.38
+2026-11,UAE,Paid Social,Position-based,1392.82,7299140.43
+2026-11,UAE,Paid Social,Time decay,1237.8,6482386.48

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Revenue & Retention</title>
+<link rel="stylesheet" href="../assets/dash.css">
+<script src="../assets/echarts.min.js"></script>
+<script src="../assets/dash.js"></script>
+<script src="data.js"></script>
+</head>
+<body>
+<script>
+const PAGES = /*PAGES*/[{"id":"overview","name":"Revenue Overview"},{"id":"retention","name":"Retention & Churn"},{"id":"accounts","name":"Accounts & Mix"}]/*END*/;
+const { fmt, sum, unique, groupBy, div, delta, PALETTE, SEQ, DIV, MUTED } = D;
+const M = DATA.movements;
+const months = unique(M, "month");
+const SEGS = ["SMB", "Mid-Market", "Enterprise"];
+const segColor = s => PALETTE[SEGS.indexOf(s)];          // colour follows the entity, never its rank
+const shortM = m => new Date(m + "-01").toLocaleString("en-US", { month: "short", year: "2-digit" });
+
+D.init({
+  title: "SaaS Revenue & Retention",
+  subtitle: "Recurring revenue, net retention and churn drivers for a B2B subscription business",
+  asOf: shortM(DATA.asOf),
+  repoUrl: "https://github.com/gmani0005-sys/portfolio/tree/main/08-saas-revenue-retention",
+  pages: PAGES,
+  filters: [
+    { key: "segment", label: "Segment", plural: "segments", values: SEGS },
+    { key: "region", label: "Region", plural: "regions", values: unique(M, "region") },
+  ],
+  render: ({ filter, pages, state }) => {
+    const mv = filter(M);
+    const byMonth = m => mv.filter(r => r.month === m);
+    const arr = m => sum(byMonth(m), "end_mrr") * 12;
+    const last = months[months.length - 1], prev = months[months.length - 2], yearAgo = months[months.length - 13];
+    const net = m => (sum(byMonth(m), r => r.new + r.expansion - r.contraction - r.churn)) * 12;
+    const ttm = filter(DATA.ttm);
+    const nrr = m => { const r = ttm.filter(x => x.month === m); return div(sum(r, "current_mrr"), sum(r, "base_mrr")); };
+    const grr = m => { const r = ttm.filter(x => x.month === m); return div(sum(r, "capped_mrr"), sum(r, "base_mrr")); };
+    const churnRate = ms => div(sum(mv.filter(r => ms.includes(r.month)), "logos_churned"), sum(mv.filter(r => ms.includes(r.month)), "logos_start"));
+    const last3 = months.slice(-3), prior3 = months.slice(-6, -3);
+    const ttmMonths = unique(ttm, "month");
+
+    // ---------------- Page 1: Revenue Overview ----------------
+    const p1 = pages.overview;
+    D.kpis(p1, [
+      { label: "ARR", value: fmt.usd(arr(last)), delta: delta(arr(last), arr(yearAgo), { text: "vs 12 months ago" }),
+        spark: months.map(arr) },
+      { label: "Net new ARR (month)", value: fmt.usd(net(last)), delta: delta(net(last), net(prev), { text: "vs prior month" }),
+        spark: months.slice(1).map(net) },
+      { label: "Net revenue retention", value: fmt.pct(nrr(last)), delta: delta(nrr(last), nrr(prev), { kind: "pts", text: "TTM, vs prior month" }),
+        spark: ttmMonths.map(nrr) },
+      { label: "Gross revenue retention", value: fmt.pct(grr(last)), delta: delta(grr(last), grr(prev), { kind: "pts", text: "TTM, vs prior month" }),
+        spark: ttmMonths.map(grr) },
+      { label: "Logo churn (monthly)", value: fmt.pct(churnRate(last3), 2),
+        delta: delta(churnRate(last3), churnRate(prior3), { kind: "pts", higherIsBetter: false, text: "last 3 vs prior 3 months" }) },
+      { label: "Paying customers", value: fmt.num(sum(byMonth(last), "logos_end")),
+        delta: delta(sum(byMonth(last), "logos_end"), sum(byMonth(yearAgo), "logos_end"), { text: "vs 12 months ago" }) },
+    ]);
+    const g1 = D.grid(p1);
+    const segsShown = SEGS.filter(s => mv.some(r => r.segment === s));
+    D.card(g1, {
+      title: "ARR by segment", span: 8, height: 320,
+      note: "Monthly recurring revenue × 12. Stacked: the top edge is total ARR.",
+      option: {
+        tooltip: { trigger: "axis", valueFormatter: fmt.usd },
+        xAxis: { type: "category", data: months.map(shortM), boundaryGap: false },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.usd(v) } },
+        series: segsShown.map(s => ({ name: s, type: "line", stack: "arr", areaStyle: { opacity: 0.85 }, color: segColor(s),
+          lineStyle: { width: 1, color: "#fff" }, data: months.map(m => sum(mv.filter(r => r.month === m && r.segment === s), "end_mrr") * 12) })),
+      },
+    });
+    // ARR bridge (waterfall) over the last 12 months
+    const win = months.slice(-12);
+    const comp = k => sum(mv.filter(r => win.includes(r.month)), k) * 12;
+    const startArr = sum(mv.filter(r => r.month === win[0]), "start_mrr") * 12;
+    const steps = [["New", comp("new")], ["Expansion", comp("expansion")],
+                   ["Contraction", -comp("contraction")], ["Churn", -comp("churn")]];
+    let run = startArr; const base = [0], up = [startArr], down = [null];
+    for (const [, v] of steps) { if (v >= 0) { base.push(run); up.push(v); down.push(null); run += v; } else { run += v; base.push(run); up.push(null); down.push(-v); } }
+    base.push(0); up.push(run); down.push(null);
+    const cats = ["Start", ...steps.map(s => s[0]), "End"];
+    D.card(g1, {
+      title: "ARR bridge, last 12 months", span: 4, height: 320,
+      note: `Start → end: ${fmt.usd(startArr)} → ${fmt.usd(run)}. Gains in blue, losses in red.`,
+      table: { cols: [{ name: "Step" }, { name: "ARR", num: true, fmt: fmt.usd }],
+               rows: [["Start", startArr], ...steps, ["End", run]] },
+      option: {
+        legend: false,
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" },
+          formatter: ps => { const p = ps.find(x => x.seriesName !== "base" && x.value != null); return p ? `${p.name}: <b>${fmt.usd(p.value)}</b>` : ""; } },
+        xAxis: { type: "category", data: cats, axisLabel: { interval: 0, rotate: 30 } },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.usd(v) } },
+        series: [
+          { name: "base", type: "bar", stack: "w", data: base, itemStyle: { color: "transparent", borderWidth: 0 }, emphasis: { disabled: true }, tooltip: { show: false } },
+          { name: "Increase", type: "bar", stack: "w", data: up.map((v, i) => v == null ? null : { value: v, itemStyle: { color: i === 0 || i === cats.length - 1 ? "#5f6670" : DIV.pos } }),
+            label: { show: true, position: "top", color: "#5f6670", fontSize: 10, formatter: p => fmt.usd(p.value) } },
+          { name: "Decrease", type: "bar", stack: "w", data: down, itemStyle: { color: DIV.neg },
+            label: { show: true, position: "bottom", color: "#5f6670", fontSize: 10, formatter: p => "−" + fmt.usd(p.value) } },
+        ],
+      },
+    });
+    const comps = [["new", "New"], ["expansion", "Expansion"], ["contraction", "Contraction"], ["churn", "Churn"]];
+    D.card(g1, {
+      title: "Monthly MRR movements", span: 12, height: 300,
+      note: "Gains above the axis, losses below. Net new MRR = gains − losses.",
+      valueFmt: v => typeof v === "number" ? fmt.usd(v) : v,
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt.usd(Math.abs(v)) },
+        xAxis: { type: "category", data: months.slice(1).map(shortM) },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.usd(v) } },
+        series: comps.map(([k, n], i) => ({ name: n, type: "bar", stack: "movements",
+          color: PALETTE[i], barMaxWidth: 26,
+          data: months.slice(1).map(m => sum(byMonth(m), k) * (k === "contraction" || k === "churn" ? -1 : 1)) })),
+      },
+    });
+
+    // ---------------- Page 2: Retention & Churn ----------------
+    const p2 = pages.retention;
+    const g2 = D.grid(p2);
+    const co = filter(DATA.cohorts);
+    const cohortMonths = unique(co, "start_month");
+    const ages = [...Array(13).keys()];
+    const cell = [];
+    cohortMonths.forEach((c, yi) => {
+      const rs = co.filter(r => r.start_month === c);
+      const base0 = sum(rs.filter(r => r.age === 0), "cohort_mrr");
+      ages.forEach(a => {
+        const v = sum(rs.filter(r => r.age === a), "mrr");
+        if (base0 && rs.some(r => r.age === a)) {
+          const pct = +(v / base0 * 100).toFixed(1);
+          cell.push({ value: [a, yi, pct], label: { color: pct >= 107 ? "#ffffff" : "#191919" } });
+        }
+      });
+    });
+    D.card(g2, {
+      title: "Net MRR retention by monthly cohort", span: 8, height: 420,
+      note: "Share of each cohort's first-month MRR still billed N months later. Above 100% = expansion outweighs churn.",
+      table: { cols: [{ name: "Cohort" }, ...ages.map(a => ({ name: "M" + a, num: true }))],
+               rows: cohortMonths.map((c, yi) => [shortM(c), ...ages.map(a => { const x = cell.find(v => v.value[0] === a && v.value[1] === yi); return x ? x.value[2] + "%" : ""; })]) },
+      option: {
+        legend: false,
+        grid: { left: 6, right: 70, top: 10, bottom: 6, containLabel: true },
+        tooltip: { trigger: "item", formatter: p => `Cohort ${shortM(cohortMonths[p.value[1]])}, month ${p.value[0]}: <b>${p.value[2]}%</b>` },
+        xAxis: { type: "category", data: ages.map(a => "M" + a), name: "Months since start", nameLocation: "middle", nameGap: 26, splitArea: { show: false } },
+        yAxis: { type: "category", data: cohortMonths.map(shortM), inverse: true },
+        visualMap: { min: 85, max: 120, calculable: false, orient: "vertical", right: 0, top: "middle", itemHeight: 160,
+                     inRange: { color: SEQ }, text: ["120%", "85%"], textStyle: { color: "#5f6670", fontSize: 11 } },
+        series: [{ type: "heatmap", data: cell, label: { show: true, fontSize: 9, formatter: p => Math.round(p.value[2]),
+                   color: "#191919" }, itemStyle: { borderColor: "#fff", borderWidth: 2 } }],
+      },
+    });
+    const segRet = segsShown.map(s => {
+      const r = ttm.filter(x => x.month === last && x.segment === s);
+      return { s, nrr: div(sum(r, "current_mrr"), sum(r, "base_mrr")), grr: div(sum(r, "capped_mrr"), sum(r, "base_mrr")) };
+    });
+    D.card(g2, {
+      title: "NRR and GRR by segment (TTM)", span: 4, height: 420,
+      note: "NRR includes expansion; GRR caps each customer at last year's MRR. Dashed line = 100%.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v) : v,
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt.pct(v) },
+        xAxis: { type: "category", data: segRet.map(x => x.s) },
+        yAxis: { type: "value", min: 0.6, axisLabel: { formatter: v => fmt.pct(v, 0) } },
+        series: [
+          { name: "NRR", type: "bar", color: PALETTE[0], data: segRet.map(x => x.nrr), barGap: "8%",
+            label: { show: true, position: "top", fontSize: 11, color: "#191919", formatter: p => fmt.pct(p.value, 0) },
+            markLine: { silent: true, symbol: "none", data: [{ yAxis: 1 }], lineStyle: { color: "#5f6670", type: "dashed" }, label: { show: false } } },
+          { name: "GRR", type: "bar", color: PALETTE[1], data: segRet.map(x => x.grr),
+            label: { show: true, position: "top", fontSize: 11, color: "#191919", formatter: p => fmt.pct(p.value, 0) } },
+        ],
+      },
+    });
+    const crMonths = months.slice(1);
+    const priceIdx = crMonths.indexOf("2026-07");
+    D.card(g2, {
+      title: "Logo churn rate by segment (3-month rolling)", span: 8, height: 300,
+      note: "Customers lost ÷ customers at month start, averaged over 3 months. Dashed marker: July 2026 SMB price increase.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v, 2) : v,
+      option: {
+        tooltip: { trigger: "axis", valueFormatter: v => fmt.pct(v, 2) },
+        xAxis: { type: "category", data: crMonths.map(shortM), boundaryGap: false },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.pct(v, 1) } },
+        series: segsShown.map((s, i) => ({ name: s, type: "line", color: segColor(s), endLabel: { show: true, formatter: s, color: "#5f6670", fontSize: 11 },
+          data: crMonths.map((m, i) => { const w = crMonths.slice(Math.max(0, i - 2), i + 1);
+            const r = mv.filter(x => w.includes(x.month) && x.segment === s); return div(sum(r, "logos_churned"), sum(r, "logos_start")); }),
+          markLine: i === 0 && priceIdx >= 0 ? { silent: true, symbol: "none", data: [{ xAxis: priceIdx }],
+            lineStyle: { color: "#5f6670", type: "dashed" }, label: { formatter: "SMB price +12%", color: "#5f6670", fontSize: 11 } } : undefined })),
+        grid: { left: 6, right: 90, top: 40, bottom: 6, containLabel: true },
+      },
+    });
+    const cr = filter(DATA.churnReasons).filter(r => months.slice(-6).includes(r.month));
+    const reasons = groupBy(cr, "churn_reason", { lost: r => sum(r, "lost_mrr") * 12, n: r => sum(r, "customers") }).sort((a, b) => a.lost - b.lost);
+    D.card(g2, {
+      title: "Churned ARR by reason, last 6 months", span: 4, height: 300,
+      note: `${fmt.num(sum(reasons, "n"))} customers lost; ${reasons.length ? reasons[reasons.length - 1].key : "–"} is the top driver.`,
+      valueFmt: v => typeof v === "number" ? fmt.usd(v) : v,
+      option: {
+        legend: false, tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: fmt.usd },
+        grid: { left: 6, right: 64, top: 10, bottom: 6, containLabel: true },
+        xAxis: { type: "value", axisLabel: { formatter: v => fmt.usd(v) } },
+        yAxis: { type: "category", data: reasons.map(r => r.key) },
+        series: [{ name: "Churned ARR", type: "bar", color: PALETTE[0], barMaxWidth: 22, data: reasons.map(r => r.lost),
+                   label: { show: true, position: "right", fontSize: 11, color: "#191919", formatter: p => fmt.usd(p.value) } }],
+      },
+    });
+
+    // ---------------- Page 3: Accounts & Mix ----------------
+    const p3 = pages.accounts;
+    const g3 = D.grid(p3);
+    const risk = filter(DATA.atRisk).slice(0, 15);
+    const level = s => s >= 60 ? ["critical", "High"] : s >= 45 ? ["serious", "Elevated"] : ["warning", "Watch"];
+    D.card(g3, {
+      title: "Churn-risk accounts, ranked by expected ARR loss", span: 8, height: 460,
+      note: `Expected loss = ARR × risk score (low health, open tickets, low active users). Top ${risk.length}: ${fmt.usd(sum(risk, "arr_at_risk"))} ARR, ${fmt.usd(sum(risk, "expected_arr_loss"))} expected loss.`,
+      html: D.tableHTML({
+        cols: [{ name: "Risk" }, { name: "Account" }, { name: "Segment" }, { name: "Region" }, { name: "ARR", num: true },
+               { name: "Expected loss", num: true }, { name: "Health", num: true }, { name: "Active users", num: true }, { name: "Tickets", num: true }],
+        rows: risk.map(r => { const [lv, t] = level(r.risk_score); return [D.statusBadge(lv, t), r.customer_name, r.segment, r.region,
+          fmt.usd(r.arr_at_risk), fmt.usd(r.expected_arr_loss), r.health_score, fmt.pct(r.active_users_pct, 0), r.open_tickets]; }),
+      }, v => v),
+    });
+    const plans = ["Starter", "Growth", "Scale", "Enterprise"].filter(p => mv.some(r => r.plan === p));
+    D.card(g3, {
+      title: "ARR by plan", span: 4, height: 460,
+      note: "Current month, with growth vs 12 months ago in the tooltip.",
+      valueFmt: v => typeof v === "number" ? fmt.usd(v) : v,
+      option: {
+        legend: false,
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: ps => {
+          const p = ps[0]; const before = sum(mv.filter(r => r.month === yearAgo && r.plan === p.name), "end_mrr") * 12;
+          return `${p.name}<br>ARR <b>${fmt.usd(p.value)}</b><br>YoY ${before ? fmt.pct(p.value / before - 1) : "new"}`; } },
+        grid: { left: 6, right: 64, top: 10, bottom: 6, containLabel: true },
+        xAxis: { type: "value", axisLabel: { formatter: v => fmt.usd(v) } },
+        yAxis: { type: "category", data: plans, inverse: true },
+        series: [{ name: "ARR", type: "bar", color: PALETTE[0], barMaxWidth: 30,
+                   data: plans.map(p => sum(mv.filter(r => r.month === last && r.plan === p), "end_mrr") * 12),
+                   label: { show: true, position: "right", fontSize: 11, color: "#191919", formatter: p => fmt.usd(p.value) } }],
+      },
+    });
+    const regions = unique(mv, "region");
+    const regArr = regions.map(rg => ({ rg, now: sum(mv.filter(r => r.month === last && r.region === rg), "end_mrr") * 12,
+                                        then: sum(mv.filter(r => r.month === yearAgo && r.region === rg), "end_mrr") * 12 }))
+                          .sort((a, b) => b.now - a.now);
+    D.card(g3, {
+      title: "ARR by region", span: 6, height: 280,
+      valueFmt: v => typeof v === "number" ? fmt.usd(v) : v,
+      option: {
+        legend: false, tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: fmt.usd },
+        xAxis: { type: "category", data: regArr.map(r => r.rg) },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.usd(v) } },
+        series: [{ name: "ARR", type: "bar", color: PALETTE[0], barMaxWidth: 46, data: regArr.map(r => r.now),
+                   label: { show: true, position: "top", fontSize: 11, color: "#191919", formatter: p => fmt.usd(p.value) } }],
+      },
+    });
+    const growth = regArr.map(r => ({ rg: r.rg, g: div(r.now - r.then, r.then) })).sort((a, b) => b.g - a.g);
+    D.card(g3, {
+      title: "ARR growth by region, year on year", span: 6, height: 280,
+      note: "Separate chart rather than a second axis: growth and ARR are different scales.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v) : v,
+      option: {
+        legend: false, tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt.pct(v) },
+        xAxis: { type: "category", data: growth.map(r => r.rg) },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.pct(v, 0) } },
+        series: [{ name: "YoY growth", type: "bar", color: PALETTE[2], barMaxWidth: 46, data: growth.map(r => r.g),
+                   label: { show: true, position: "top", fontSize: 11, color: "#191919", formatter: p => fmt.pct(p.value, 0) } }],
+      },
+    });
+
+    // ---------------- headline ----------------
+    const smb = s => { const r = mv.filter(x => s.includes(x.month) && x.segment === "SMB"); return div(sum(r, "logos_churned"), sum(r, "logos_start")); };
+    const smbNote = (state.segment === "All" || state.segment === "SMB") && smb(months.slice(-5)) != null
+      ? ` SMB logo churn averaged <b>${fmt.pct(smb(months.slice(-5)), 2)}</b> a month since the July price increase, vs <b>${fmt.pct(smb(months.slice(-11, -5)), 2)}</b> in the six months before.` : "";
+    return `<b>ARR ${fmt.usd(arr(last))}</b>, up ${fmt.pct(div(arr(last) - arr(yearAgo), arr(yearAgo)))} year on year.
+      Net revenue retention is <b>${fmt.pct(nrr(last))}</b> (gross ${fmt.pct(grr(last))}).${smbNote}`;
+  },
+});
+</script>
+</body>
+</html>

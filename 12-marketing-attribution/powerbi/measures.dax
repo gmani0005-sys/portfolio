@@ -1,0 +1,93 @@
+// Marketing Performance & Attribution: DAX measures
+// Tables: fact_marketing_weekly (grain: week x market x channel x campaign_type)
+//         fact_attribution_monthly (grain: month x market x channel x model)
+//         dim_date, dim_channel, dim_market, dim_model (disconnected slicer table: model)
+
+// ---------- Spend and funnel ----------
+Spend = SUM ( fact_marketing_weekly[spend] )
+Revenue = SUM ( fact_marketing_weekly[revenue] )
+Orders = SUM ( fact_marketing_weekly[purchases] )
+New Customers = SUM ( fact_marketing_weekly[new_customers] )
+Impressions = SUM ( fact_marketing_weekly[impressions] )
+Clicks = SUM ( fact_marketing_weekly[clicks] )
+Sessions = SUM ( fact_marketing_weekly[sessions] )
+Add To Cart = SUM ( fact_marketing_weekly[add_to_cart] )
+
+ROAS = DIVIDE ( [Revenue], [Spend] )
+CAC = DIVIDE ( [Spend], [New Customers] )
+CTR % = DIVIDE ( [Clicks], [Impressions] )
+Click To Session % = DIVIDE ( [Sessions], [Clicks] )
+Session To Cart % = DIVIDE ( [Add To Cart], [Sessions] )
+Cart To Order % = DIVIDE ( [Orders], [Add To Cart] )
+Session Conversion % = DIVIDE ( [Orders], [Sessions] )
+
+// ---------- Rolling 13-week comparison ----------
+Spend L13W =
+VAR _end = MAX ( dim_date[week] )
+RETURN CALCULATE ( [Spend], dim_date[week] > _end - 91, dim_date[week] <= _end )
+
+Spend P13W =
+VAR _end = MAX ( dim_date[week] ) - 91
+RETURN CALCULATE ( [Spend], dim_date[week] > _end - 91, dim_date[week] <= _end )
+
+Revenue L13W =
+VAR _end = MAX ( dim_date[week] )
+RETURN CALCULATE ( [Revenue], dim_date[week] > _end - 91, dim_date[week] <= _end )
+
+Revenue P13W =
+VAR _end = MAX ( dim_date[week] ) - 91
+RETURN CALCULATE ( [Revenue], dim_date[week] > _end - 91, dim_date[week] <= _end )
+
+ROAS L13W = DIVIDE ( [Revenue L13W], [Spend L13W] )
+ROAS P13W = DIVIDE ( [Revenue P13W], [Spend P13W] )
+ROAS Change % = DIVIDE ( [ROAS L13W] - [ROAS P13W], [ROAS P13W] )
+
+// ---------- Attribution (model chosen on a disconnected slicer) ----------
+Selected Model = SELECTEDVALUE ( dim_model[model], "Position-based" )
+
+Attributed Revenue =
+CALCULATE (
+    SUM ( fact_attribution_monthly[revenue] ),
+    fact_attribution_monthly[model] = [Selected Model]
+)
+
+Attributed Conversions =
+CALCULATE (
+    SUM ( fact_attribution_monthly[conversions] ),
+    fact_attribution_monthly[model] = [Selected Model]
+)
+
+Last Click Revenue =
+CALCULATE ( SUM ( fact_attribution_monthly[revenue] ), fact_attribution_monthly[model] = "Last click" )
+
+Attributed Revenue Share =
+DIVIDE ( [Attributed Revenue], CALCULATE ( [Attributed Revenue], ALL ( dim_channel ) ) )
+
+Last Click Revenue Share =
+DIVIDE ( [Last Click Revenue], CALCULATE ( [Last Click Revenue], ALL ( dim_channel ) ) )
+
+// Organic Search has no media cost: return BLANK rather than infinity
+Attributed ROAS = IF ( [Spend] > 0, DIVIDE ( [Attributed Revenue], [Spend] ) )
+Last Click ROAS = IF ( [Spend] > 0, DIVIDE ( [Last Click Revenue], [Spend] ) )
+
+Credit Shift pts = [Attributed Revenue Share] - [Last Click Revenue Share]
+
+Budget Signal =
+VAR _d = [Credit Shift pts]
+RETURN
+    SWITCH (
+        TRUE (),
+        [Selected Model] = "Last click", BLANK (),
+        _d > 0.03, "▲ Under-credited: protect or test more spend",
+        _d < -0.03, "▼ Over-credited: test a budget cut",
+        "■ Fairly credited"
+    )
+
+// ---------- Headline ----------
+Headline =
+VAR _ps = CALCULATE ( [Last Click ROAS], dim_channel[channel] = "Paid Search" )
+VAR _psm = CALCULATE ( [Attributed ROAS], dim_channel[channel] = "Paid Search" )
+RETURN
+    "Blended ROAS is " & FORMAT ( [ROAS], "0.00" ) & "× on ₹" & FORMAT ( [Spend] / 1e7, "0.0" )
+        & " Cr. Last click credits Paid Search with " & FORMAT ( _ps, "0.0" ) & "×; "
+        & [Selected Model] & " puts it at " & FORMAT ( _psm, "0.0" ) & "×."

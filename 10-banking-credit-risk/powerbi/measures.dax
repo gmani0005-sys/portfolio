@@ -1,0 +1,72 @@
+// ============================================================================
+// Credit Risk Portfolio: DAX measures
+// Model: fact_portfolio_monthly (month_start, product, region, sector, bucket, accounts, exposure_cr, provision_cr)
+//        fact_bucket_transitions (month_start, product, region, from_bucket, to_bucket, accounts)
+//        fact_vintage (month_start, product, vintage, accounts, ever90, mob_quarter_end)
+//        dim_bucket (bucket, bucket_order, stage), dim_month (date table), dim_product, dim_region
+// Exposure is a balance: always take the LAST month in context, never sum over time.
+// ============================================================================
+
+Gross Loan Book (Cr) =
+CALCULATE ( SUM ( fact_portfolio_monthly[exposure_cr] ), LASTDATE ( dim_month[month_start] ) )
+
+Stage 2 Exposure (Cr) = CALCULATE ( [Gross Loan Book (Cr)], dim_bucket[stage] = "Stage 2" )
+Stage 3 Exposure (Cr) = CALCULATE ( [Gross Loan Book (Cr)], dim_bucket[stage] = "Stage 3" )
+
+Gross NPA % = DIVIDE ( [Stage 3 Exposure (Cr)], [Gross Loan Book (Cr)] )
+
+Stage 3 Provisions (Cr) =
+CALCULATE ( SUM ( fact_portfolio_monthly[provision_cr] ), dim_bucket[stage] = "Stage 3", LASTDATE ( dim_month[month_start] ) )
+
+Net NPA % =
+DIVIDE ( [Stage 3 Exposure (Cr)] - [Stage 3 Provisions (Cr)], [Gross Loan Book (Cr)] - [Stage 3 Provisions (Cr)] )
+
+Provision Coverage % = DIVIDE ( [Stage 3 Provisions (Cr)], [Stage 3 Exposure (Cr)] )
+
+ECL Provisions (Cr) =
+CALCULATE ( SUM ( fact_portfolio_monthly[provision_cr] ), LASTDATE ( dim_month[month_start] ) )
+
+Stage 2 Share % = DIVIDE ( [Stage 2 Exposure (Cr)], [Gross Loan Book (Cr)] )
+
+DPD 30+ % =
+DIVIDE ( CALCULATE ( [Gross Loan Book (Cr)], dim_bucket[bucket_order] >= 3 ), [Gross Loan Book (Cr)] )
+
+DPD 30+ % 6M Ago = CALCULATE ( [DPD 30+ %], DATEADD ( dim_month[month_start], -6, MONTH ) )
+
+DPD 30+ Change (pts) = [DPD 30+ %] - [DPD 30+ % 6M Ago]
+
+Gross NPA % 6M Ago = CALCULATE ( [Gross NPA %], DATEADD ( dim_month[month_start], -6, MONTH ) )
+
+// ---------- Roll rates (transition matrix) ----------
+Transition Accounts = SUM ( fact_bucket_transitions[accounts] )
+
+Roll Rate % =
+// use with from_bucket on rows and to_bucket on columns: share of each row
+DIVIDE ( [Transition Accounts], CALCULATE ( [Transition Accounts], REMOVEFILTERS ( fact_bucket_transitions[to_bucket] ) ) )
+
+Roll Rate Current to 30 (3M) =
+VAR W = DATESINPERIOD ( dim_month[month_start], MAX ( dim_month[month_start] ), -3, MONTH )
+RETURN
+    DIVIDE (
+        CALCULATE ( [Transition Accounts], W, fact_bucket_transitions[from_bucket] = "Current", fact_bucket_transitions[to_bucket] = "1-30" ),
+        CALCULATE ( [Transition Accounts], W, fact_bucket_transitions[from_bucket] = "Current" )
+    )
+
+Roll Rate 61-90 to NPA (3M) =
+VAR W = DATESINPERIOD ( dim_month[month_start], MAX ( dim_month[month_start] ), -3, MONTH )
+RETURN
+    DIVIDE (
+        CALCULATE ( [Transition Accounts], W, fact_bucket_transitions[from_bucket] = "61-90", fact_bucket_transitions[to_bucket] = "90+" ),
+        CALCULATE ( [Transition Accounts], W, fact_bucket_transitions[from_bucket] = "61-90" )
+    )
+
+// ---------- Vintages ----------
+Cumulative 90+ % = DIVIDE ( SUM ( fact_vintage[ever90] ), SUM ( fact_vintage[accounts] ) )
+
+// ---------- Status for the watchlist (icon conditional formatting) ----------
+Watchlist Status =
+SWITCH ( TRUE (), [DPD 30+ Change (pts)] > 0.01, 3, [DPD 30+ Change (pts)] > 0.003, 2, 1 )
+
+Headline =
+"Gross NPA " & FORMAT ( [Gross NPA %], "0.00%" ) & " on " & FORMAT ( [Gross Loan Book (Cr)], "₹#,0 Cr" )
+    & " · Net NPA " & FORMAT ( [Net NPA %], "0.00%" ) & " · Coverage " & FORMAT ( [Provision Coverage %], "0%" )

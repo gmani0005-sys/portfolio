@@ -1,0 +1,401 @@
+sku,category,supplier,unit_cost,abc,xyz
+ELE-001,Electronics,Apex Components,2433.05,A,Y
+ELE-002,Electronics,Apex Components,2130.34,A,X
+ELE-003,Electronics,Apex Components,3235.63,B,Y
+ELE-004,Electronics,Apex Components,3150.69,A,X
+ELE-005,Electronics,Apex Components,3337.67,A,Y
+ELE-006,Electronics,Apex Components,1694.41,B,Y
+ELE-007,Electronics,Apex Components,1113.3,B,Y
+ELE-008,Electronics,Apex Components,1321.12,A,Y
+ELE-009,Electronics,Apex Components,1782.52,A,Y
+ELE-010,Electronics,Apex Components,2984.21,A,Y
+ELE-011,Electronics,Apex Components,2758.06,A,Y
+ELE-012,Electronics,Apex Components,1841.95,A,Y
+ELE-013,Electronics,Apex Components,2964.15,A,Y
+ELE-014,Electronics,Apex Components,3084.59,A,Y
+ELE-015,Electronics,Apex Components,3068.05,A,X
+ELE-016,Electronics,Apex Components,2171.24,A,Y
+ELE-017,Electronics,Apex Components,2752.77,A,Y
+ELE-018,Electronics,Apex Components,2922.57,A,X
+ELE-019,Electronics,Apex Components,2235.04,A,Y
+ELE-020,Electronics,Apex Components,1278.95,A,X
+ELE-021,Electronics,Apex Components,1604.48,A,Y
+ELE-022,Electronics,Nova Electronics,4039.88,A,X
+ELE-023,Electronics,Apex Components,2646.11,A,Y
+ELE-024,Electronics,Nova Electronics,1906.92,A,Y
+ELE-025,Electronics,Apex Components,1780.7,A,Y
+ELE-026,Electronics,Nova Electronics,1789.04,A,Y
+ELE-027,Electronics,Apex Components,2196.34,B,Y
+ELE-028,Electronics,Nova Electronics,2223.86,B,Y
+ELE-029,Electronics,Apex Components,5577.29,A,X
+ELE-030,Electronics,Nova Electronics,4075.54,A,Y
+ELE-031,Electronics,Apex Components,3046.35,A,Y
+ELE-032,Electronics,Nova Electronics,2591.54,A,X
+ELE-033,Electronics,Apex Components,2028.94,A,X
+ELE-034,Electronics,Nova Electronics,3299.71,A,Y
+ELE-035,Electronics,Apex Components,4073.0,A,Y
+ELE-036,Electronics,Nova Electronics,1815.13,A,Y
+ELE-037,Electronics,Apex Components,1928.02,A,Y
+ELE-038,Electronics,Nova Electronics,1111.82,A,Y
+ELE-039,Electronics,Apex Components,3024.1,A,Y
+ELE-040,Electronics,Nova Electronics,3248.27,A,Y
+ELE-041,Electronics,Apex Components,2799.88,A,Y
+ELE-042,Electronics,Nova Electronics,2602.03,A,Y
+ELE-043,Electronics,Apex Components,3779.91,A,X
+ELE-044,Electronics,Nova Electronics,3073.68,A,Y
+ELE-045,Electronics,Apex Components,2490.91,A,Y
+ELE-046,Electronics,Nova Electronics,2802.93,A,Y
+ELE-047,Electronics,Apex Components,3423.22,A,Y
+ELE-048,Electronics,Nova Electronics,1915.76,A,Y
+ELE-049,Electronics,Apex Components,1711.12,A,Y
+ELE-050,Electronics,Nova Electronics,2408.06,B,X
+ELE-051,Electronics,Apex Components,2906.56,A,Y
+ELE-052,Electronics,Nova Electronics,3576.33,A,Y
+ELE-053,Electronics,Apex Components,2478.63,A,Y
+ELE-054,Electronics,Nova Electronics,2281.39,A,X
+ELE-055,Electronics,Apex Components,1960.79,B,Y
+ELE-056,Electronics,Nova Electronics,3525.92,A,Y
+ELE-057,Electronics,Apex Components,2283.85,A,Y
+ELE-058,Electronics,Nova Electronics,1589.83,A,Y
+ELE-059,Electronics,Apex Components,1645.7,A,Y
+ELE-060,Electronics,Nova Electronics,3714.28,A,X
+ELE-061,Electronics,Apex Components,2868.32,A,X
+ELE-062,Electronics,Nova Electronics,1699.11,B,Y
+ELE-063,Electronics,Apex Components,2084.24,A,X
+ELE-064,Electronics,Nova Electronics,3174.1,A,Y
+ELE-065,Electronics,Apex Components,2053.96,A,X
+ELE-066,Electronics,Nova Electronics,1872.94,A,X
+ELE-067,Electronics,Apex Components,1915.75,A,X
+ELE-068,Electronics,Nova Electronics,2384.52,A,Y
+ELE-069,Electronics,Apex Components,1504.93,A,Y
+ELE-070,Electronics,Nova Electronics,1821.95,A,Y
+HOM-001,Home,HomeCraft,661.85,B,Y
+HOM-002,Home,UrbanNest,689.82,B,Y
+HOM-003,Home,HomeCraft,489.45,A,Y
+HOM-004,Home,UrbanNest,745.14,C,Y
+HOM-005,Home,HomeCraft,725.88,C,Y
+HOM-006,Home,UrbanNest,345.32,C,Y
+HOM-007,Home,HomeCraft,411.11,C,Y
+HOM-008,Home,UrbanNest,744.01,B,X
+HOM-009,Home,HomeCraft,410.17,C,X
+HOM-010,Home,UrbanNest,504.33,C,Y
+HOM-011,Home,HomeCraft,478.54,C,Y
+HOM-012,Home,UrbanNest,911.09,B,X
+HOM-013,Home,HomeCraft,1867.6,A,Y
+HOM-014,Home,UrbanNest,458.03,B,Y
+HOM-015,Home,HomeCraft,943.38,A,Y
+HOM-016,Home,UrbanNest,744.75,A,Y
+HOM-017,Home,HomeCraft,1082.48,B,Y
+HOM-018,Home,UrbanNest,518.31,C,Y
+HOM-019,Home,HomeCraft,976.24,A,Y
+HOM-020,Home,UrbanNest,774.46,B,Y
+HOM-021,Home,HomeCraft,804.2,A,Y
+HOM-022,Home,UrbanNest,408.43,C,Y
+HOM-023,Home,HomeCraft,955.27,B,Y
+HOM-024,Home,UrbanNest,777.57,B,Y
+HOM-025,Home,HomeCraft,620.23,B,Y
+HOM-026,Home,UrbanNest,794.47,C,X
+HOM-027,Home,HomeCraft,624.11,A,Y
+HOM-028,Home,UrbanNest,481.73,B,Y
+HOM-029,Home,HomeCraft,391.58,C,Y
+HOM-030,Home,UrbanNest,252.88,C,Y
+HOM-031,Home,HomeCraft,533.89,B,Y
+HOM-032,Home,UrbanNest,773.04,A,Y
+HOM-033,Home,HomeCraft,598.03,C,Y
+HOM-034,Home,UrbanNest,878.63,B,Y
+HOM-035,Home,HomeCraft,965.19,A,Y
+HOM-036,Home,UrbanNest,549.68,C,Y
+HOM-037,Home,HomeCraft,359.18,C,Y
+HOM-038,Home,UrbanNest,401.6,C,Y
+HOM-039,Home,HomeCraft,334.38,B,Y
+HOM-040,Home,UrbanNest,1346.03,B,Y
+HOM-041,Home,HomeCraft,364.62,B,Y
+HOM-042,Home,UrbanNest,581.81,C,Y
+HOM-043,Home,HomeCraft,327.29,C,Y
+HOM-044,Home,UrbanNest,1115.11,B,Z
+HOM-045,Home,HomeCraft,562.09,C,Y
+HOM-046,Home,UrbanNest,722.94,B,Y
+HOM-047,Home,HomeCraft,645.27,C,Y
+HOM-048,Home,UrbanNest,687.82,C,Y
+HOM-049,Home,HomeCraft,1247.28,B,Y
+HOM-050,Home,UrbanNest,349.93,B,Y
+HOM-051,Home,HomeCraft,633.78,A,Y
+HOM-052,Home,UrbanNest,990.99,C,Y
+HOM-053,Home,HomeCraft,282.77,C,Y
+HOM-054,Home,UrbanNest,406.72,B,Y
+HOM-055,Home,HomeCraft,512.54,C,Y
+HOM-056,Home,UrbanNest,555.0,C,Y
+HOM-057,Home,HomeCraft,570.41,B,Y
+HOM-058,Home,UrbanNest,467.08,B,Y
+HOM-059,Home,HomeCraft,873.13,A,Y
+HOM-060,Home,UrbanNest,579.42,B,Y
+HOM-061,Home,HomeCraft,892.95,C,Y
+HOM-062,Home,UrbanNest,608.56,C,Y
+HOM-063,Home,HomeCraft,997.64,A,Y
+HOM-064,Home,UrbanNest,540.2,C,Y
+HOM-065,Home,HomeCraft,643.67,B,Y
+HOM-066,Home,UrbanNest,456.86,B,Y
+HOM-067,Home,HomeCraft,1000.57,C,Y
+HOM-068,Home,UrbanNest,378.98,C,Y
+HOM-069,Home,HomeCraft,999.9,B,Y
+HOM-070,Home,UrbanNest,559.99,B,Z
+HOM-071,Home,HomeCraft,509.15,C,Y
+HOM-072,Home,UrbanNest,691.81,A,Y
+HOM-073,Home,HomeCraft,342.8,C,Y
+HOM-074,Home,UrbanNest,380.05,C,Y
+HOM-075,Home,HomeCraft,431.78,C,Y
+HOM-076,Home,UrbanNest,1082.31,A,Y
+HOM-077,Home,HomeCraft,438.89,B,Y
+HOM-078,Home,UrbanNest,819.13,C,Z
+HOM-079,Home,HomeCraft,473.79,B,Y
+HOM-080,Home,UrbanNest,334.43,B,X
+GRO-001,Grocery,FreshFields,105.45,A,X
+GRO-002,Grocery,AgroPrime,94.08,C,X
+GRO-003,Grocery,FreshFields,54.91,B,X
+GRO-004,Grocery,AgroPrime,171.69,A,X
+GRO-005,Grocery,FreshFields,92.04,C,X
+GRO-006,Grocery,AgroPrime,102.42,A,X
+GRO-007,Grocery,FreshFields,51.4,C,Y
+GRO-008,Grocery,AgroPrime,95.51,C,X
+GRO-009,Grocery,FreshFields,172.76,C,X
+GRO-010,Grocery,AgroPrime,145.8,C,Y
+GRO-011,Grocery,FreshFields,111.25,B,X
+GRO-012,Grocery,AgroPrime,77.48,B,X
+GRO-013,Grocery,FreshFields,89.01,B,X
+GRO-014,Grocery,AgroPrime,101.75,A,X
+GRO-015,Grocery,FreshFields,55.94,C,X
+GRO-016,Grocery,AgroPrime,145.92,B,X
+GRO-017,Grocery,FreshFields,135.27,B,X
+GRO-018,Grocery,AgroPrime,48.63,B,X
+GRO-019,Grocery,FreshFields,57.78,B,X
+GRO-020,Grocery,AgroPrime,55.8,B,X
+GRO-021,Grocery,FreshFields,62.9,C,X
+GRO-022,Grocery,AgroPrime,76.81,B,X
+GRO-023,Grocery,FreshFields,79.45,C,X
+GRO-024,Grocery,AgroPrime,83.49,C,X
+GRO-025,Grocery,FreshFields,79.44,A,X
+GRO-026,Grocery,AgroPrime,103.36,B,X
+GRO-027,Grocery,FreshFields,77.63,C,X
+GRO-028,Grocery,AgroPrime,83.55,A,X
+GRO-029,Grocery,FreshFields,117.88,C,X
+GRO-030,Grocery,AgroPrime,85.55,C,X
+GRO-031,Grocery,FreshFields,143.49,C,X
+GRO-032,Grocery,AgroPrime,72.12,A,X
+GRO-033,Grocery,FreshFields,51.01,C,X
+GRO-034,Grocery,AgroPrime,92.63,A,X
+GRO-035,Grocery,FreshFields,159.43,B,X
+GRO-036,Grocery,AgroPrime,190.73,A,X
+GRO-037,Grocery,FreshFields,85.1,C,X
+GRO-038,Grocery,AgroPrime,127.04,C,X
+GRO-039,Grocery,FreshFields,67.27,B,X
+GRO-040,Grocery,AgroPrime,61.68,C,X
+GRO-041,Grocery,FreshFields,98.79,C,X
+GRO-042,Grocery,AgroPrime,43.05,B,X
+GRO-043,Grocery,FreshFields,153.73,B,X
+GRO-044,Grocery,AgroPrime,48.2,C,X
+GRO-045,Grocery,FreshFields,155.23,C,Y
+GRO-046,Grocery,AgroPrime,90.0,B,X
+GRO-047,Grocery,FreshFields,42.65,C,X
+GRO-048,Grocery,AgroPrime,101.82,C,X
+GRO-049,Grocery,FreshFields,64.45,C,X
+GRO-050,Grocery,AgroPrime,56.79,C,X
+GRO-051,Grocery,FreshFields,79.46,C,X
+GRO-052,Grocery,AgroPrime,51.62,C,X
+GRO-053,Grocery,FreshFields,186.26,A,X
+GRO-054,Grocery,AgroPrime,38.82,C,X
+GRO-055,Grocery,FreshFields,67.89,C,X
+GRO-056,Grocery,AgroPrime,99.97,C,X
+GRO-057,Grocery,FreshFields,144.3,C,X
+GRO-058,Grocery,AgroPrime,74.38,A,X
+GRO-059,Grocery,FreshFields,128.16,B,X
+GRO-060,Grocery,AgroPrime,92.78,B,X
+GRO-061,Grocery,FreshFields,95.15,A,X
+GRO-062,Grocery,AgroPrime,110.12,A,X
+GRO-063,Grocery,FreshFields,196.89,B,X
+GRO-064,Grocery,AgroPrime,176.77,A,X
+GRO-065,Grocery,FreshFields,55.57,B,X
+GRO-066,Grocery,AgroPrime,84.96,C,X
+GRO-067,Grocery,FreshFields,62.37,B,Y
+GRO-068,Grocery,AgroPrime,112.79,A,X
+GRO-069,Grocery,FreshFields,93.25,B,X
+GRO-070,Grocery,AgroPrime,69.46,B,X
+GRO-071,Grocery,FreshFields,81.36,A,X
+GRO-072,Grocery,AgroPrime,100.94,B,X
+GRO-073,Grocery,FreshFields,133.92,C,X
+GRO-074,Grocery,AgroPrime,99.25,C,X
+GRO-075,Grocery,FreshFields,158.12,A,X
+GRO-076,Grocery,AgroPrime,61.99,C,X
+GRO-077,Grocery,FreshFields,148.27,A,X
+GRO-078,Grocery,AgroPrime,169.19,A,X
+GRO-079,Grocery,FreshFields,93.46,C,X
+GRO-080,Grocery,AgroPrime,109.31,B,Y
+GRO-081,Grocery,FreshFields,59.26,B,X
+GRO-082,Grocery,AgroPrime,47.86,C,Y
+GRO-083,Grocery,FreshFields,69.76,C,X
+GRO-084,Grocery,AgroPrime,116.22,C,X
+GRO-085,Grocery,FreshFields,83.21,C,X
+GRO-086,Grocery,AgroPrime,133.26,A,X
+GRO-087,Grocery,FreshFields,83.81,C,X
+GRO-088,Grocery,AgroPrime,118.51,C,X
+GRO-089,Grocery,FreshFields,127.53,A,X
+GRO-090,Grocery,AgroPrime,77.51,B,X
+GRO-091,Grocery,FreshFields,106.14,A,X
+GRO-092,Grocery,AgroPrime,84.01,B,X
+GRO-093,Grocery,FreshFields,155.77,A,X
+GRO-094,Grocery,AgroPrime,81.69,B,X
+GRO-095,Grocery,FreshFields,61.94,C,X
+GRO-096,Grocery,AgroPrime,85.13,B,X
+GRO-097,Grocery,FreshFields,110.97,C,X
+GRO-098,Grocery,AgroPrime,110.37,B,Y
+GRO-099,Grocery,FreshFields,60.18,B,X
+GRO-100,Grocery,AgroPrime,40.26,C,X
+PER-001,Personal Care,GlowLabs,141.78,B,X
+PER-002,Personal Care,PureCare,126.87,C,X
+PER-003,Personal Care,GlowLabs,446.57,B,X
+PER-004,Personal Care,PureCare,156.11,B,Y
+PER-005,Personal Care,GlowLabs,210.96,B,X
+PER-006,Personal Care,PureCare,453.7,A,X
+PER-007,Personal Care,GlowLabs,108.07,A,X
+PER-008,Personal Care,PureCare,254.78,B,Y
+PER-009,Personal Care,GlowLabs,468.88,B,X
+PER-010,Personal Care,PureCare,318.87,B,Y
+PER-011,Personal Care,GlowLabs,112.04,A,X
+PER-012,Personal Care,PureCare,151.06,C,X
+PER-013,Personal Care,GlowLabs,227.22,B,X
+PER-014,Personal Care,PureCare,181.28,B,X
+PER-015,Personal Care,GlowLabs,228.21,B,X
+PER-016,Personal Care,PureCare,210.88,B,Y
+PER-017,Personal Care,GlowLabs,161.94,A,X
+PER-018,Personal Care,PureCare,195.91,B,X
+PER-019,Personal Care,GlowLabs,376.17,C,Y
+PER-020,Personal Care,PureCare,209.55,B,Y
+PER-021,Personal Care,GlowLabs,202.73,A,Y
+PER-022,Personal Care,PureCare,155.81,C,X
+PER-023,Personal Care,GlowLabs,135.49,C,X
+PER-024,Personal Care,PureCare,393.89,A,X
+PER-025,Personal Care,GlowLabs,196.19,B,Y
+PER-026,Personal Care,PureCare,167.82,C,X
+PER-027,Personal Care,GlowLabs,237.81,A,Y
+PER-028,Personal Care,PureCare,160.74,B,X
+PER-029,Personal Care,GlowLabs,264.42,B,X
+PER-030,Personal Care,PureCare,138.37,B,X
+PER-031,Personal Care,GlowLabs,237.46,B,X
+PER-032,Personal Care,PureCare,189.18,B,X
+PER-033,Personal Care,GlowLabs,106.28,A,X
+PER-034,Personal Care,PureCare,203.4,C,Y
+PER-035,Personal Care,GlowLabs,272.06,B,Y
+PER-036,Personal Care,PureCare,207.27,A,X
+PER-037,Personal Care,GlowLabs,318.2,A,Y
+PER-038,Personal Care,PureCare,252.59,A,X
+PER-039,Personal Care,GlowLabs,212.76,C,X
+PER-040,Personal Care,PureCare,197.38,C,X
+PER-041,Personal Care,GlowLabs,160.8,C,Y
+PER-042,Personal Care,PureCare,134.55,B,X
+PER-043,Personal Care,GlowLabs,185.02,A,X
+PER-044,Personal Care,PureCare,98.29,C,Y
+PER-045,Personal Care,GlowLabs,195.39,A,X
+PER-046,Personal Care,PureCare,154.83,C,X
+PER-047,Personal Care,GlowLabs,307.54,C,X
+PER-048,Personal Care,PureCare,140.53,C,Y
+PER-049,Personal Care,GlowLabs,215.83,A,X
+PER-050,Personal Care,PureCare,359.98,B,X
+PER-051,Personal Care,GlowLabs,154.17,B,X
+PER-052,Personal Care,PureCare,156.47,C,X
+PER-053,Personal Care,GlowLabs,88.86,B,X
+PER-054,Personal Care,PureCare,139.65,C,X
+PER-055,Personal Care,GlowLabs,163.96,C,X
+PER-056,Personal Care,PureCare,138.15,C,X
+PER-057,Personal Care,GlowLabs,162.06,B,Y
+PER-058,Personal Care,PureCare,110.63,C,Y
+PER-059,Personal Care,GlowLabs,213.58,C,Y
+PER-060,Personal Care,PureCare,206.38,A,Y
+PER-061,Personal Care,GlowLabs,107.32,B,X
+PER-062,Personal Care,PureCare,115.41,B,X
+PER-063,Personal Care,GlowLabs,240.65,A,X
+PER-064,Personal Care,PureCare,184.97,B,X
+PER-065,Personal Care,GlowLabs,115.73,B,Y
+PER-066,Personal Care,PureCare,154.77,B,X
+PER-067,Personal Care,GlowLabs,127.29,B,Y
+PER-068,Personal Care,PureCare,171.14,C,X
+PER-069,Personal Care,GlowLabs,394.86,A,X
+PER-070,Personal Care,PureCare,318.48,A,X
+PER-071,Personal Care,GlowLabs,226.19,C,X
+PER-072,Personal Care,PureCare,148.41,C,X
+PER-073,Personal Care,GlowLabs,174.68,C,X
+PER-074,Personal Care,PureCare,251.21,C,X
+PER-075,Personal Care,GlowLabs,125.87,C,X
+PER-076,Personal Care,PureCare,423.15,A,X
+PER-077,Personal Care,GlowLabs,378.61,B,X
+PER-078,Personal Care,PureCare,170.1,C,X
+PER-079,Personal Care,GlowLabs,177.31,A,X
+PER-080,Personal Care,PureCare,125.39,C,X
+APP-001,Apparel,ThreadWorks,741.39,C,Z
+APP-002,Apparel,StyleSource,1333.82,A,Y
+APP-003,Apparel,ThreadWorks,435.23,B,Y
+APP-004,Apparel,StyleSource,1367.45,B,Y
+APP-005,Apparel,ThreadWorks,391.14,C,Z
+APP-006,Apparel,StyleSource,1188.35,B,Y
+APP-007,Apparel,ThreadWorks,441.33,B,Y
+APP-008,Apparel,StyleSource,755.33,B,Z
+APP-009,Apparel,ThreadWorks,399.9,B,Z
+APP-010,Apparel,StyleSource,790.73,B,Y
+APP-011,Apparel,ThreadWorks,1162.51,A,Y
+APP-012,Apparel,StyleSource,255.43,C,Y
+APP-013,Apparel,ThreadWorks,723.57,B,Y
+APP-014,Apparel,StyleSource,687.19,C,Z
+APP-015,Apparel,ThreadWorks,1683.61,A,Y
+APP-016,Apparel,StyleSource,609.5,B,Y
+APP-017,Apparel,ThreadWorks,550.14,B,Y
+APP-018,Apparel,StyleSource,584.01,C,Y
+APP-019,Apparel,ThreadWorks,1323.46,B,Y
+APP-020,Apparel,StyleSource,1495.42,A,Y
+APP-021,Apparel,ThreadWorks,1467.88,A,Y
+APP-022,Apparel,StyleSource,476.65,C,Y
+APP-023,Apparel,ThreadWorks,649.24,C,Z
+APP-024,Apparel,StyleSource,848.98,A,Y
+APP-025,Apparel,ThreadWorks,589.62,B,Y
+APP-026,Apparel,StyleSource,746.84,C,Z
+APP-027,Apparel,ThreadWorks,1360.69,A,Z
+APP-028,Apparel,StyleSource,742.86,B,Y
+APP-029,Apparel,ThreadWorks,1351.41,A,Z
+APP-030,Apparel,StyleSource,726.84,C,Y
+APP-031,Apparel,ThreadWorks,1619.75,B,Y
+APP-032,Apparel,StyleSource,756.44,C,Z
+APP-033,Apparel,ThreadWorks,2308.52,A,Y
+APP-034,Apparel,StyleSource,592.46,B,Z
+APP-035,Apparel,ThreadWorks,1130.39,C,Z
+APP-036,Apparel,StyleSource,1231.92,B,Y
+APP-037,Apparel,ThreadWorks,977.07,C,Y
+APP-038,Apparel,StyleSource,898.98,A,Y
+APP-039,Apparel,ThreadWorks,991.08,B,Y
+APP-040,Apparel,StyleSource,566.62,B,Z
+APP-041,Apparel,ThreadWorks,1086.18,C,Y
+APP-042,Apparel,StyleSource,1354.71,A,Y
+APP-043,Apparel,ThreadWorks,676.77,B,Y
+APP-044,Apparel,StyleSource,662.53,A,Y
+APP-045,Apparel,ThreadWorks,568.29,C,Y
+APP-046,Apparel,StyleSource,1040.73,B,Y
+APP-047,Apparel,ThreadWorks,1175.77,A,Y
+APP-048,Apparel,StyleSource,430.97,C,Y
+APP-049,Apparel,ThreadWorks,987.98,A,Z
+APP-050,Apparel,StyleSource,736.13,B,Y
+APP-051,Apparel,ThreadWorks,1017.82,B,Y
+APP-052,Apparel,StyleSource,954.82,A,Y
+APP-053,Apparel,ThreadWorks,920.28,B,Y
+APP-054,Apparel,StyleSource,904.1,C,Z
+APP-055,Apparel,ThreadWorks,852.8,A,Y
+APP-056,Apparel,StyleSource,704.42,B,Y
+APP-057,Apparel,ThreadWorks,1342.96,A,Y
+APP-058,Apparel,StyleSource,639.2,B,Z
+APP-059,Apparel,ThreadWorks,832.91,B,Y
+APP-060,Apparel,StyleSource,505.64,C,Y
+APP-061,Apparel,ThreadWorks,687.89,C,Y
+APP-062,Apparel,StyleSource,865.84,C,Y
+APP-063,Apparel,ThreadWorks,1128.77,A,Y
+APP-064,Apparel,StyleSource,961.05,B,Y
+APP-065,Apparel,ThreadWorks,1052.93,B,Z
+APP-066,Apparel,StyleSource,1172.2,B,Y
+APP-067,Apparel,ThreadWorks,895.3,C,Y
+APP-068,Apparel,StyleSource,876.74,C,Y
+APP-069,Apparel,ThreadWorks,797.06,C,Y
+APP-070,Apparel,StyleSource,749.8,C,Y

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Risk Portfolio</title>
+<link rel="stylesheet" href="../assets/dash.css">
+<script src="../assets/echarts.min.js"></script>
+<script src="../assets/dash.js"></script>
+<script src="data.js"></script>
+</head>
+<body>
+<script>
+const PAGES = /*PAGES*/[{"id":"portfolio","name":"Portfolio Quality"},{"id":"migration","name":"Delinquency Migration"},{"id":"vintage","name":"Vintages & Concentration"}]/*END*/;
+const { fmt, sum, unique, div, delta, PALETTE, SEQ, DIV } = D;
+const unpack = t => t.rows.map(r => Object.fromEntries(t.cols.map((c, i) => [c, r[i]])));
+const STAGE = { "Current": "Stage 1", "1-30": "Stage 1", "31-60": "Stage 2", "61-90": "Stage 2", "90+": "Stage 3" };
+const PORT = unpack(DATA.portfolio).map(r => Object.assign(r, { stage: STAGE[r.bucket] }));
+const FLOWS = unpack(DATA.flows), ROLL = unpack(DATA.rollRates), VINT = unpack(DATA.vintage);
+const months = unique(PORT, "month");
+const PRODUCTS = ["Home Loan", "Auto Loan", "Personal Loan", "SME Loan", "Credit Card"];
+const prodColor = p => PALETTE[PRODUCTS.indexOf(p)];
+const STAGES = ["Stage 1", "Stage 2", "Stage 3"];
+const STAGE_COLOR = { "Stage 1": "#84b9f3", "Stage 2": "#2370cd", "Stage 3": "#0e3d7e" };   // ordinal blue ramp
+const BUCKETS = ["Current", "1-30", "31-60", "61-90", "90+"], TO = ["Current", "1-30", "31-60", "61-90", "90+", "Written off", "Closed"];
+const shortM = m => new Date(m + "-01").toLocaleString("en-US", { month: "short", year: "2-digit" });
+const cr = v => fmt.crore(v);
+
+D.init({
+  title: "Credit Risk Portfolio",
+  subtitle: "Asset quality, Ind AS 109 staging, delinquency roll rates and vintage performance for a retail & SME loan book",
+  asOf: shortM(DATA.asOf),
+  repoUrl: "https://github.com/gmani0005-sys/portfolio/tree/main/10-banking-credit-risk",
+  pages: PAGES,
+  filters: [
+    { key: "product", label: "Product", plural: "products", values: PRODUCTS },
+    { key: "region", label: "Region", plural: "regions", values: ["North", "South", "West", "East"] },
+  ],
+  render: ({ filter, pages, state }) => {
+    const port = filter(PORT);
+    const inM = m => port.filter(r => r.month === m);
+    const book = rs => sum(rs, "exposure_cr");
+    const st = (rs, s) => rs.filter(r => r.stage === s);
+    const gnpa = rs => div(book(st(rs, "Stage 3")), book(rs));
+    const nnpa = rs => { const s3 = st(rs, "Stage 3"); const p3 = sum(s3, "provision_cr"); return div(book(s3) - p3, book(rs) - p3); };
+    const pcr = rs => { const s3 = st(rs, "Stage 3"); return div(sum(s3, "provision_cr"), book(s3)); };
+    const dpd30 = rs => div(book(rs.filter(r => ["31-60", "61-90", "90+"].includes(r.bucket))), book(rs));
+    const last = months[months.length - 1], ago6 = months[months.length - 7], ago12 = months[months.length - 13];
+    const prodShown = PRODUCTS.filter(p => port.some(r => r.product === p));
+
+    // ---------------- Page 1: Portfolio Quality ----------------
+    const p1 = pages.portfolio;
+    D.kpis(p1, [
+      { label: "Gross loan book", value: cr(book(inM(last))), spark: months.map(m => book(inM(m))),
+        delta: delta(book(inM(last)), book(inM(ago12)), { higherIsBetter: null, text: "vs 12 months ago" }) },
+      { label: "Gross NPA", value: fmt.pct(gnpa(inM(last)), 2), spark: months.map(m => gnpa(inM(m))),
+        delta: delta(gnpa(inM(last)), gnpa(inM(ago6)), { kind: "pts", higherIsBetter: false, text: "vs 6 months ago" }) },
+      { label: "Net NPA", value: fmt.pct(nnpa(inM(last)), 2), spark: months.map(m => nnpa(inM(m))),
+        delta: delta(nnpa(inM(last)), nnpa(inM(ago6)), { kind: "pts", higherIsBetter: false, text: "vs 6 months ago" }) },
+      { label: "Provision coverage (Stage 3)", value: fmt.pct(pcr(inM(last))), spark: months.map(m => pcr(inM(m))),
+        delta: delta(pcr(inM(last)), pcr(inM(ago6)), { kind: "pts", text: "vs 6 months ago" }) },
+      { label: "Stage 2 share", value: fmt.pct(div(book(st(inM(last), "Stage 2")), book(inM(last))), 2),
+        spark: months.map(m => div(book(st(inM(m), "Stage 2")), book(inM(m)))),
+        delta: delta(div(book(st(inM(last), "Stage 2")), book(inM(last))), div(book(st(inM(ago6), "Stage 2")), book(inM(ago6))), { kind: "pts", higherIsBetter: false, text: "early stress signal" }) },
+      { label: "ECL provisions held", value: cr(sum(inM(last), "provision_cr")),
+        delta: delta(sum(inM(last), "provision_cr"), sum(inM(ago12), "provision_cr"), { higherIsBetter: null, text: "vs 12 months ago" }) },
+    ]);
+    const g1 = D.grid(p1);
+    D.card(g1, {
+      title: "Loan book by product", span: 6, height: 320, note: "Outstanding exposure at month end, ₹ crore.",
+      valueFmt: v => typeof v === "number" ? cr(v) : v,
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: cr },
+        xAxis: { type: "category", data: months.map(shortM) },
+        yAxis: { type: "value", axisLabel: { formatter: v => "₹" + fmt.num(v) } },
+        series: prodShown.map(p => ({ name: p, type: "bar", stack: "book", color: prodColor(p), barMaxWidth: 26,
+          data: months.map(m => book(port.filter(r => r.month === m && r.product === p))) })),
+      },
+    });
+    D.card(g1, {
+      title: "Gross NPA ratio by product", span: 6, height: 320,
+      note: "Stage 3 (90+ DPD) exposure ÷ product exposure. Unsecured books deteriorate from April 2026.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v, 2) : v,
+      option: {
+        tooltip: { trigger: "axis", valueFormatter: v => fmt.pct(v, 2) },
+        grid: { left: 6, right: 96, top: 40, bottom: 6, containLabel: true },
+        xAxis: { type: "category", data: months.map(shortM), boundaryGap: false },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.pct(v, 0) } },
+        series: prodShown.map((p, i) => ({ name: p, type: "line", color: prodColor(p), endLabel: { show: true, formatter: p, color: "#5f6670", fontSize: 11 },
+          data: months.map(m => gnpa(port.filter(r => r.month === m && r.product === p))),
+          markLine: i === 0 && months.includes("2026-04") ? { silent: true, symbol: "none", data: [{ xAxis: months.indexOf("2026-04") }],
+            lineStyle: { color: "#5f6670", type: "dashed" }, label: { formatter: "Unsecured stress", color: "#5f6670", fontSize: 11 } } : undefined })),
+      },
+    });
+    const mix = prodShown.map(p => { const rs = port.filter(r => r.month === last && r.product === p); const b = book(rs);
+      return { p, ...Object.fromEntries(STAGES.map(s => [s, div(book(st(rs, s)), b)])) }; });
+    D.card(g1, {
+      title: "Ind AS 109 stage mix by product", span: 12, height: 250,
+      note: "Share of exposure by stage, current month. Stage 1: performing; Stage 2: 31–90 DPD (lifetime ECL); Stage 3: 90+ DPD, credit-impaired.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v, 2) : v,
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt.pct(v, 2) },
+        grid: { left: 6, right: 18, top: 36, bottom: 6, containLabel: true },
+        xAxis: { type: "value", max: 1, axisLabel: { formatter: v => fmt.pct(v, 0) } },
+        yAxis: { type: "category", data: mix.map(x => x.p), inverse: true },
+        series: STAGES.map(s => ({ name: s, type: "bar", stack: "mix", color: STAGE_COLOR[s], barMaxWidth: 22, data: mix.map(x => x[s]),
+          label: { show: s !== "Stage 1", position: "insideRight", color: "#fff", fontSize: 10, formatter: p => p.value >= 0.035 ? fmt.pct(p.value, 1) : "" } })),
+      },
+    });
+
+    // ---------------- Page 2: Delinquency Migration ----------------
+    const p2 = pages.migration;
+    const g2 = D.grid(p2);
+    const fl = filter(FLOWS).filter(r => r.month === last);
+    const cells = [];
+    BUCKETS.forEach((f, yi) => {
+      const base = sum(fl.filter(r => r.from_bucket === f), "accounts");
+      TO.forEach((t, xi) => {
+        const v = div(sum(fl.filter(r => r.from_bucket === f && r.to_bucket === t), "accounts"), base);
+        if (v != null) cells.push({ value: [xi, yi, +(v * 100).toFixed(1)], label: { color: v >= 0.5 ? "#fff" : "#191919" } });
+      });
+    });
+    D.card(g2, {
+      title: `Roll-rate matrix, ${shortM(last)}`, span: 7, height: 340,
+      note: "Where accounts in each bucket moved in one month (% of the row). Cells right of the diagonal are deterioration, left are cures.",
+      table: { cols: [{ name: "From \\ To" }, ...TO.map(t => ({ name: t, num: true }))],
+               rows: BUCKETS.map((f, yi) => [f, ...TO.map((t, xi) => { const c = cells.find(v => v.value[0] === xi && v.value[1] === yi); return c ? c.value[2] + "%" : "–"; })]) },
+      option: {
+        legend: false, grid: { left: 6, right: 6, top: 30, bottom: 6, containLabel: true },
+        tooltip: { trigger: "item", formatter: p => `${BUCKETS[p.value[1]]} → ${TO[p.value[0]]}: <b>${p.value[2]}%</b>` },
+        xAxis: { type: "category", data: TO, position: "top", name: "To bucket", nameLocation: "middle", nameGap: 22 },
+        yAxis: { type: "category", data: BUCKETS, inverse: true, name: "From", nameLocation: "middle", nameGap: 54 },
+        visualMap: { min: 0, max: 100, show: false, inRange: { color: SEQ } },
+        series: [{ type: "heatmap", data: cells, label: { show: true, fontSize: 11, formatter: p => p.value[2] + "%" }, itemStyle: { borderColor: "#fff", borderWidth: 2 } }],
+      },
+    });
+    const rr = filter(ROLL);
+    // 3-month rolling: pools numerators and denominators so small books don't jump around
+    const rateBy = (key, p) => months.map((m, i) => { const w = months.slice(Math.max(0, i - 2), i + 1);
+      const rs = rr.filter(r => w.includes(r.month) && r.product === p); return div(sum(rs, key + "_hit"), sum(rs, key + "_base")); });
+    D.card(g2, {
+      title: "Current → 1–30 DPD roll rate (3-month rolling)", span: 5, height: 340,
+      note: "Share of performing accounts that miss a payment each month: the earliest warning signal.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v, 2) : v,
+      option: {
+        tooltip: { trigger: "axis", valueFormatter: v => fmt.pct(v, 2) },
+        xAxis: { type: "category", data: months.map(shortM), boundaryGap: false },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.pct(v, 1) } },
+        series: prodShown.map(p => ({ name: p, type: "line", color: prodColor(p), data: rateBy("c_to_30", p) })),
+      },
+    });
+    D.card(g2, {
+      title: "61–90 → 90+ DPD roll rate, flow into NPA (3-month rolling)", span: 6, height: 360,
+      note: "Share of 61–90 DPD accounts that become non-performing next month.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v, 1) : v,
+      option: {
+        tooltip: { trigger: "axis", valueFormatter: v => fmt.pct(v, 1) },
+        xAxis: { type: "category", data: months.map(shortM), boundaryGap: false },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.pct(v, 0) } },
+        series: prodShown.map(p => ({ name: p, type: "line", color: prodColor(p), data: rateBy("d90_to_npa", p) })),
+      },
+    });
+    const ew = [];
+    for (const p of prodShown) for (const rg of ["North", "South", "West", "East"]) {
+      const now = port.filter(r => r.month === last && r.product === p && r.region === rg);
+      const then = port.filter(r => r.month === ago6 && r.product === p && r.region === rg);
+      if (!now.length) continue;
+      ew.push({ p, rg, now: dpd30(now), then: dpd30(then), exp: book(now) });
+    }
+    ew.sort((a, b) => (b.now - b.then) - (a.now - a.then));
+    const lvl = d => d > 0.01 ? D.statusBadge("critical", "Act") : d > 0.003 ? D.statusBadge("warning", "Watch") : D.statusBadge("good", "Stable");
+    D.card(g2, {
+      title: "Early-warning watchlist: 30+ DPD change in 6 months", span: 6, height: 360,
+      note: "Top 10 product × region cells by deterioration. Act: > +1.0 pt; Watch: > +0.3 pt.",
+      html: D.tableHTML({
+        cols: [{ name: "Status" }, { name: "Product" }, { name: "Region" }, { name: "Exposure", num: true }, { name: "30+ DPD now", num: true }, { name: "6 months ago", num: true }, { name: "Change", num: true }],
+        rows: ew.slice(0, 10).map(x => [lvl(x.now - x.then), x.p, x.rg, cr(x.exp), fmt.pct(x.now, 2), fmt.pct(x.then, 2), fmt.pts(x.now - x.then, 2)]),
+      }, v => v),
+    });
+
+    // ---------------- Page 3: Vintages & Concentration ----------------
+    const p3 = pages.vintage;
+    const g3 = D.grid(p3);
+    const vt = filter(VINT);
+    const vintages = unique(vt, "vintage").filter(v => v <= "2026Q2");
+    const vColor = i => SEQ[Math.round(1 + i * (SEQ.length - 2) / Math.max(1, vintages.length - 1))];
+    const mobs = [...new Set(vt.map(r => r.mob_quarter_end))].sort((a, b) => a - b).filter(x => x <= 33);
+    D.card(g3, {
+      title: "Vintage curves: cumulative 90+ DPD by months on book", span: 7, height: 360,
+      note: `Each line is an origination quarter (lighter = older). Recent vintages rising faster than older ones at the same age means underwriting or macro stress. ${state.product === "All" ? "Showing all products; filter a product for a cleaner read." : state.product + "."}`,
+      valueFmt: v => typeof v === "number" ? fmt.pct(v, 2) : v,
+      option: {
+        tooltip: { trigger: "axis", valueFormatter: v => v == null ? "–" : fmt.pct(v, 2) },
+        legend: { type: "scroll" },
+        xAxis: { type: "category", data: mobs.map(String), name: "Months on book", nameLocation: "middle", nameGap: 26, boundaryGap: false },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.pct(v, 1) } },
+        series: vintages.map((v, i) => ({ name: v, type: "line", color: vColor(i), showSymbol: true, symbolSize: 5, connectNulls: true,
+          data: mobs.map(mb => { const rs = vt.filter(r => r.vintage === v && r.mob_quarter_end === mb); return rs.length ? div(sum(rs, "ever90"), sum(rs, "accounts")) : null; }) })),
+      },
+    });
+    const sme = port.filter(r => r.month === last && r.product === "SME Loan" && r.sector);
+    const sectors = unique(sme, "sector").map(s => { const rs = sme.filter(r => r.sector === s); return { s, exp: book(rs), npa: gnpa(rs) }; })
+      .sort((a, b) => b.exp - a.exp);
+    const totalSme = sum(sectors, "exp");
+    D.card(g3, {
+      title: "SME book by sector", span: 5, height: 360,
+      note: sectors.length ? `Exposure with gross NPA % in the label. Largest sector holds ${fmt.pct(sectors[0].exp / totalSme, 0)} of the SME book.` : "Select All products or SME Loan to see sectors.",
+      table: { cols: [{ name: "Sector" }, { name: "Exposure", num: true, fmt: cr }, { name: "Share", num: true, fmt: v => fmt.pct(v, 1) }, { name: "Gross NPA", num: true, fmt: v => fmt.pct(v, 2) }],
+               rows: sectors.map(x => [x.s, x.exp, x.exp / totalSme, x.npa]) },
+      option: {
+        legend: false,
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: ps => { const x = sectors[ps[0].dataIndex]; return `${x.s}<br>Exposure <b>${cr(x.exp)}</b><br>Gross NPA <b>${fmt.pct(x.npa, 2)}</b>`; } },
+        grid: { left: 6, right: 120, top: 10, bottom: 6, containLabel: true },
+        xAxis: { type: "value", axisLabel: { formatter: v => "₹" + fmt.num(v) } },
+        yAxis: { type: "category", data: sectors.map(x => x.s), inverse: true },
+        series: [{ name: "Exposure", type: "bar", barMaxWidth: 20,
+          data: sectors.map(x => ({ value: x.exp, itemStyle: { color: x.npa > 0.03 ? DIV.neg : PALETTE[0] } })),
+          label: { show: true, position: "right", fontSize: 11, color: "#191919", formatter: p => `${cr(p.value)} · NPA ${fmt.pct(sectors[p.dataIndex].npa, 1)}` } }],
+      },
+    });
+    const regions = ["North", "South", "West", "East"].filter(rg => port.some(r => r.region === rg));
+    D.card(g3, {
+      title: "Asset quality by region", span: 12, height: 240,
+      note: "Gross NPA and 30+ DPD by region, current month. Bars side by side on one percentage scale.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v, 2) : v,
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt.pct(v, 2) },
+        xAxis: { type: "category", data: regions },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.pct(v, 1) } },
+        series: [
+          { name: "30+ DPD", type: "bar", color: PALETTE[0], barMaxWidth: 34, data: regions.map(rg => dpd30(port.filter(r => r.month === last && r.region === rg))) },
+          { name: "Gross NPA", type: "bar", color: PALETTE[1], barMaxWidth: 34, data: regions.map(rg => gnpa(port.filter(r => r.month === last && r.region === rg))) },
+        ],
+      },
+    });
+
+    // ---------------- headline ----------------
+    const uns = rs => rs.filter(r => ["Personal Loan", "Credit Card"].includes(r.product));
+    const tex = sectors.find(x => x.s === "Textiles");
+    return `Gross NPA is <b>${fmt.pct(gnpa(inM(last)), 2)}</b> on a <b>${cr(book(inM(last)))}</b> book (net ${fmt.pct(nnpa(inM(last)), 2)}, coverage ${fmt.pct(pcr(inM(last)), 0)}).
+      ${state.product === "All" || ["Personal Loan", "Credit Card"].includes(state.product) ? `Unsecured gross NPA rose from <b>${fmt.pct(gnpa(uns(inM(ago6))), 2)}</b> to <b>${fmt.pct(gnpa(uns(inM(last))), 2)}</b> in six months; first-payment misses are still climbing.` : ""}
+      ${tex && tex.npa > 0.03 ? `In SME, <b>Textiles</b> carries ${fmt.pct(tex.npa, 1)} gross NPA, the highest of any sector.` : ""}`;
+  },
+});
+</script>
+</body>
+</html>

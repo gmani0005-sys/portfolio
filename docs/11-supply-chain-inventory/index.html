@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory & Supplier Performance</title>
+<link rel="stylesheet" href="../assets/dash.css">
+<script src="../assets/echarts.min.js"></script>
+<script src="../assets/dash.js"></script>
+<script src="data.js"></script>
+</head>
+<body>
+<script>
+const PAGES = /*PAGES*/[{"id":"health","name":"Inventory Health"},{"id":"abc","name":"ABC-XYZ & Actions"},{"id":"suppliers","name":"Supplier Performance"}]/*END*/;
+const { fmt, sum, unique, div, delta, PALETTE, SEQ, DIV, STATUS } = D;
+const unpack = t => t.rows.map(r => Object.fromEntries(t.cols.map((c, i) => [c, r[i]])));
+const WK = unpack(DATA.weekly), SNAP = unpack(DATA.snapshot), SUP = unpack(DATA.suppliers);
+const weeks = unique(WK, "week"), WHS = ["Mumbai DC", "Delhi DC", "Bengaluru DC"];
+const CATS = ["Electronics", "Home", "Grocery", "Personal Care", "Apparel"];
+const catColor = c => PALETTE[CATS.indexOf(c)], whColor = w => PALETTE[WHS.indexOf(w)];
+const crore = v => "₹" + (v / 1e7).toFixed(2) + " Cr";
+const lakh = v => "₹" + (v / 1e5).toFixed(1) + " L";
+const shortW = w => new Date(w).toLocaleString("en-US", { day: "numeric", month: "short" });
+const FILL_TARGET = 0.98, OTIF_TARGET = 0.95;
+const STATUS_ORDER = [["Stockout risk", "critical"], ["Healthy", "good"], ["Excess", "warning"]];
+
+D.init({
+  title: "Inventory & Supplier Performance",
+  subtitle: "Stock health, service levels, ABC-XYZ segmentation and supplier OTIF across three distribution centres",
+  asOf: DATA.asOf,
+  repoUrl: "https://github.com/gmani0005-sys/portfolio/tree/main/11-supply-chain-inventory",
+  pages: PAGES,
+  filters: [
+    { key: "warehouse", label: "Warehouse", plural: "warehouses", values: WHS },
+    { key: "category", label: "Category", plural: "categories", values: CATS },
+  ],
+  render: ({ filter, pages, state }) => {
+    const wk = filter(WK), snap = filter(SNAP), sup = filter(SUP);
+    const inW = ws => wk.filter(r => ws.includes(r.week));
+    const last = weeks[weeks.length - 1], last4 = weeks.slice(-4), prev4 = weeks.slice(-8, -4), ago13 = weeks[weeks.length - 14];
+    const inv = ws => sum(inW(ws), "inventory_value") / ws.length;
+    const fill = ws => div(sum(inW(ws), "served_units"), sum(inW(ws), "demand_units"));
+    const dos = ws => div(sum(inW([ws[ws.length - 1]]), "inventory_value"), sum(inW(ws), "cogs_value") / (7 * ws.length));
+    const turns = div(sum(wk, "cogs_value"), sum(wk, "inventory_value") / weeks.length);
+    const catsShown = CATS.filter(c => wk.some(r => r.category === c));
+    const whShown = WHS.filter(w => wk.some(r => r.warehouse === w));
+
+    // ---------------- Page 1: Inventory Health ----------------
+    const p1 = pages.health;
+    D.kpis(p1, [
+      { label: "Inventory value", value: crore(inv([last])), spark: weeks.map(w => inv([w])),
+        delta: delta(inv([last]), inv([ago13]), { higherIsBetter: null, text: "vs 13 weeks ago" }) },
+      { label: "Days of supply", value: fmt.num(dos(last4), 0) + " days", spark: weeks.slice(3).map((w, i) => dos(weeks.slice(i, i + 4))),
+        delta: delta(dos(last4), dos(prev4), { higherIsBetter: null, text: "vs prior 4 weeks" }) },
+      { label: "Fill rate (4 weeks)", value: fmt.pct(fill(last4)), spark: weeks.map(w => fill([w])),
+        delta: delta(fill(last4), FILL_TARGET, { kind: "pts", text: "vs 98% target" }) },
+      { label: "Lost sales (4 weeks)", value: lakh(sum(inW(last4), "lost_sales_value")), spark: weeks.map(w => sum(inW([w]), "lost_sales_value")),
+        delta: delta(sum(inW(last4), "lost_sales_value"), sum(inW(prev4), "lost_sales_value"), { higherIsBetter: false, text: "vs prior 4 weeks" }) },
+      { label: "Inventory turns", value: fmt.num(turns, 1) + "×", delta: { value: "52 wks", dir: "flat", good: null, text: "annual COGS ÷ average stock" } },
+      { label: "Excess stock value", value: lakh(sum(snap, "excess_value")),
+        delta: { value: fmt.num(snap.filter(r => r.status === "Excess").length), dir: "flat", good: null, text: "SKU-locations over 12 weeks of cover" } },
+    ]);
+    const g1 = D.grid(p1);
+    D.card(g1, {
+      title: "Inventory value by category", span: 7, height: 300, note: "Weekly closing stock at cost.",
+      valueFmt: v => typeof v === "number" ? crore(v) : v,
+      option: {
+        tooltip: { trigger: "axis", valueFormatter: crore },
+        xAxis: { type: "category", data: weeks.map(shortW), boundaryGap: false },
+        yAxis: { type: "value", axisLabel: { formatter: v => "₹" + (v / 1e7).toFixed(1) + "Cr" } },
+        series: catsShown.map(c => ({ name: c, type: "line", stack: "inv", color: catColor(c), areaStyle: { opacity: 0.85 }, lineStyle: { width: 1, color: "#fff" },
+          data: weeks.map(w => sum(wk.filter(r => r.week === w && r.category === c), "inventory_value")) })),
+      },
+    });
+    D.card(g1, {
+      title: "Weekly fill rate by warehouse", span: 5, height: 300,
+      note: "Units shipped ÷ units demanded. Dashed: 98% target. The October–November festive peak tests safety stock.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v) : v,
+      option: {
+        tooltip: { trigger: "axis", valueFormatter: v => fmt.pct(v) },
+        xAxis: { type: "category", data: weeks.map(shortW), boundaryGap: false },
+        yAxis: { type: "value", min: 0.9, max: 1, axisLabel: { formatter: v => fmt.pct(v, 0) } },
+        series: whShown.map((w, i) => ({ name: w, type: "line", color: whColor(w),
+          data: weeks.map(x => fill([x]) == null ? null : div(sum(wk.filter(r => r.week === x && r.warehouse === w), "served_units"), sum(wk.filter(r => r.week === x && r.warehouse === w), "demand_units"))),
+          markLine: i === 0 ? { silent: true, symbol: "none", data: [{ yAxis: FILL_TARGET }], lineStyle: { color: "#5f6670", type: "dashed" }, label: { formatter: "98%", color: "#5f6670" } } : undefined })),
+      },
+    });
+    D.card(g1, {
+      title: "Stock health by category: SKU-locations by weeks of cover", span: 12, height: 250,
+      note: "Stockout risk: under 1 week of cover. Healthy: 1–12 weeks. Excess: over 12 weeks. Cover = stock on hand ÷ average weekly demand over the last 8 weeks.",
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        grid: { left: 6, right: 18, top: 36, bottom: 6, containLabel: true },
+        xAxis: { type: "value" },
+        yAxis: { type: "category", data: catsShown, inverse: true },
+        series: STATUS_ORDER.map(([s, k]) => ({ name: s, type: "bar", stack: "st", color: STATUS[k], barMaxWidth: 22,
+          data: catsShown.map(c => snap.filter(r => r.category === c && r.status === s).length),
+          label: { show: true, position: "inside", color: k === "warning" ? "#191919" : "#fff", fontSize: 10, formatter: p => p.value >= 8 ? p.value : "" } })),
+      },
+    });
+
+    // ---------------- Page 2: ABC-XYZ & Actions ----------------
+    const p2 = pages.abc;
+    const g2 = D.grid(p2);
+    const ABC = ["A", "B", "C"], XYZ = ["X", "Y", "Z"];
+    const totalInv = sum(snap, "inventory_value");
+    const mx = [];
+    ABC.forEach((a, yi) => XYZ.forEach((x, xi) => {
+      const rs = snap.filter(r => r.abc === a && r.xyz === x);
+      const share = div(sum(rs, "inventory_value"), totalInv) || 0;
+      mx.push({ value: [xi, yi, +(share * 100).toFixed(1)], n: rs.length, label: { color: share >= 0.15 ? "#fff" : "#191919" } });
+    }));
+    D.card(g2, {
+      title: "ABC-XYZ matrix: share of inventory value", span: 5, height: 360,
+      note: "ABC by annual consumption value (80 / 15 / 5%). XYZ by demand variability (CV < 0.2 / < 0.4 / ≥ 0.4). Cell label: % of stock value · SKU-locations.",
+      table: { cols: [{ name: "" }, ...XYZ.map(x => ({ name: x, num: true }))],
+               rows: ABC.map((a, yi) => [a, ...XYZ.map((x, xi) => { const c = mx.find(m => m.value[0] === xi && m.value[1] === yi); return `${c.value[2]}% · ${c.n}`; })]) },
+      option: {
+        legend: false, grid: { left: 6, right: 6, top: 30, bottom: 6, containLabel: true },
+        tooltip: { trigger: "item", formatter: p => `${ABC[p.value[1]]}${XYZ[p.value[0]]}: <b>${p.value[2]}%</b> of stock value, ${p.data.n} SKU-locations` },
+        xAxis: { type: "category", data: ["X · steady", "Y · variable", "Z · erratic"], position: "top" },
+        yAxis: { type: "category", data: ["A · top 80%", "B · next 15%", "C · last 5%"], inverse: true },
+        visualMap: { min: 0, max: 40, show: false, inRange: { color: SEQ } },
+        series: [{ type: "heatmap", data: mx, label: { show: true, fontSize: 12, formatter: p => `${p.value[2]}%\n${p.data.n} SKUs` },
+                   itemStyle: { borderColor: "#fff", borderWidth: 3 } }],
+      },
+    });
+    const risk = snap.filter(r => r.status === "Stockout risk").sort((a, b) => (a.abc > b.abc ? 1 : a.abc < b.abc ? -1 : b.lost_sales_8w - a.lost_sales_8w)).slice(0, 10);
+    D.card(g2, {
+      title: "Reorder now: stockout-risk SKUs, A-class first", span: 7, height: 380,
+      note: `Top 10 of ${snap.filter(r => r.status === "Stockout risk").length} SKU-locations under 1 week of cover. Lost sales are the last 8 weeks.`,
+      html: D.tableHTML({
+        cols: [{ name: "Status" }, { name: "SKU" }, { name: "Category" }, { name: "Warehouse" }, { name: "Class" }, { name: "Supplier" }, { name: "Cover (wks)", num: true }, { name: "Lost sales 8w", num: true }],
+        rows: risk.map(r => [D.statusBadge("critical", "Stockout risk"), r.sku, r.category, r.warehouse, r.abc + r.xyz, r.supplier, fmt.num(r.weeks_of_cover, 1), lakh(r.lost_sales_8w || 0)]),
+      }, v => v),
+    });
+    const excess = snap.filter(r => r.status === "Excess").sort((a, b) => b.excess_value - a.excess_value).slice(0, 10);
+    D.card(g2, {
+      title: "Excess stock to clear or stop reordering", span: 12, height: 320,
+      note: `Stock beyond 12 weeks of cover: ${lakh(sum(snap, "excess_value"))} tied up. These lines were bought ahead of demand that then faded.`,
+      html: D.tableHTML({
+        cols: [{ name: "Status" }, { name: "SKU" }, { name: "Category" }, { name: "Warehouse" }, { name: "Class" }, { name: "Supplier" }, { name: "Cover (wks)", num: true }, { name: "Stock value", num: true }, { name: "Excess value", num: true }],
+        rows: excess.map(r => [D.statusBadge("warning", "Excess"), r.sku, r.category, r.warehouse, r.abc + r.xyz, r.supplier, fmt.num(r.weeks_of_cover, 1), lakh(r.inventory_value), lakh(r.excess_value)]),
+      }, v => v),
+    });
+
+    // ---------------- Page 3: Supplier Performance ----------------
+    const p3 = pages.suppliers;
+    const g3 = D.grid(p3);
+    const supNames = unique(sup, "supplier");
+    const sp = supNames.map(s => { const rs = sup.filter(r => r.supplier === s); const n = sum(rs, "receipts");
+      return { s, n, otif: div(sum(rs, "otif"), n), ot: div(sum(rs, "on_time"), n), inf: div(sum(rs, "in_full"), n),
+               delay: div(sum(rs, "lead_time_sum") - sum(rs, "promised_sum"), n) }; }).sort((a, b) => a.otif - b.otif);
+    D.card(g3, {
+      title: "Supplier OTIF (on time, in full)", span: 6, height: 360,
+      note: "Share of receipts that arrived by the promised week with at least 98% of the ordered quantity. Dashed: 95% target. Red: below 85%.",
+      table: { cols: [{ name: "Supplier" }, { name: "Receipts", num: true }, { name: "OTIF", num: true, fmt: v => fmt.pct(v) }, { name: "On time", num: true, fmt: v => fmt.pct(v) }, { name: "In full", num: true, fmt: v => fmt.pct(v) }],
+               rows: sp.map(x => [x.s, x.n, x.otif, x.ot, x.inf]) },
+      option: {
+        legend: false, grid: { left: 6, right: 54, top: 10, bottom: 6, containLabel: true },
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: ps => { const x = sp[ps[0].dataIndex];
+          return `${x.s}<br>OTIF <b>${fmt.pct(x.otif)}</b><br>On time ${fmt.pct(x.ot)} · In full ${fmt.pct(x.inf)}<br>${x.n} receipts`; } },
+        xAxis: { type: "value", max: 1, axisLabel: { formatter: v => fmt.pct(v, 0) } },
+        yAxis: { type: "category", data: sp.map(x => x.s) },
+        series: [{ name: "OTIF", type: "bar", barMaxWidth: 18,
+          data: sp.map(x => ({ value: x.otif, itemStyle: { color: x.otif < 0.85 ? DIV.neg : PALETTE[0] } })),
+          label: { show: true, position: "right", fontSize: 11, color: "#191919", formatter: p => fmt.pct(p.value, 0) },
+          markLine: { silent: true, symbol: "none", data: [{ xAxis: OTIF_TARGET }], lineStyle: { color: "#5f6670", type: "dashed" }, label: { show: false } } }],
+      },
+    });
+    D.card(g3, {
+      title: "Average delay vs promised lead time", span: 6, height: 360,
+      note: "Average weeks late per receipt. One unreliable supplier forces higher safety stock on every SKU it supplies.",
+      valueFmt: v => typeof v === "number" ? fmt.num(v, 2) : v,
+      option: {
+        legend: false, grid: { left: 6, right: 54, top: 10, bottom: 6, containLabel: true },
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt.num(v, 2) + " weeks" },
+        xAxis: { type: "value", axisLabel: { formatter: v => v.toFixed(1) + " w" } },
+        yAxis: { type: "category", data: sp.map(x => x.s) },
+        series: [{ name: "Weeks late", type: "bar", barMaxWidth: 18, color: PALETTE[1], data: sp.map(x => x.delay),
+                   label: { show: true, position: "right", fontSize: 11, color: "#191919", formatter: p => p.value.toFixed(2) } }],
+      },
+    });
+    const sm = unique(sup, "month");
+    const worst = sp.length ? sp[0].s : null;
+    D.card(g3, {
+      title: worst ? `Monthly OTIF: ${worst} vs all other suppliers` : "Monthly OTIF", span: 12, height: 260,
+      note: "Is the weakest supplier improving? Track it against the rest of the base.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v) : v,
+      option: {
+        tooltip: { trigger: "axis", valueFormatter: v => fmt.pct(v) },
+        xAxis: { type: "category", data: sm.map(m => new Date(m + "-01").toLocaleString("en-US", { month: "short", year: "2-digit" })), boundaryGap: false },
+        yAxis: { type: "value", min: 0, max: 1, axisLabel: { formatter: v => fmt.pct(v, 0) } },
+        series: [
+          { name: worst || "", type: "line", color: DIV.neg, data: sm.map(m => { const rs = sup.filter(r => r.month === m && r.supplier === worst); return div(sum(rs, "otif"), sum(rs, "receipts")); }) },
+          { name: "All other suppliers", type: "line", color: PALETTE[0], data: sm.map(m => { const rs = sup.filter(r => r.month === m && r.supplier !== worst); return div(sum(rs, "otif"), sum(rs, "receipts")); }) },
+        ],
+      },
+    });
+
+    // ---------------- headline ----------------
+    const apex = sp.find(x => x.s === "Apex Components");
+    return `Fill rate is <b>${fmt.pct(fill(last4))}</b> over the last 4 weeks (target 98%), with <b>${lakh(sum(inW(last4), "lost_sales_value"))}</b> of lost sales.
+      ${apex ? `<b>Apex Components</b> delivers on time and in full only <b>${fmt.pct(apex.otif, 0)}</b> of the time, the main cause of Electronics stockouts.` : ""}
+      Meanwhile <b>${lakh(sum(snap, "excess_value"))}</b> is tied up in excess stock, mostly slow Apparel and Home lines.`;
+  },
+});
+</script>
+</body>
+</html>

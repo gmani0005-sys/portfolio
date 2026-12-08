@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing Performance & Attribution</title>
+<link rel="stylesheet" href="../assets/dash.css">
+<script src="../assets/echarts.min.js"></script>
+<script src="../assets/dash.js"></script>
+<script src="data.js"></script>
+</head>
+<body>
+<script>
+const PAGES = /*PAGES*/[{"id":"performance","name":"Performance"},{"id":"funnel","name":"Funnel & Efficiency"},{"id":"attribution","name":"Attribution & Budget"}]/*END*/;
+const { fmt, sum, unique, div, delta, PALETTE, SEQ, DIV } = D;
+const unpack = t => t.rows.map(r => Object.fromEntries(t.cols.map((c, i) => [c, r[i]])));
+const FUN = unpack(DATA.funnel), CR = unpack(DATA.credit);
+const weeks = unique(FUN, "week");
+const CHANNELS = ["Paid Search", "Paid Social", "Display", "Affiliate", "Email", "Organic Search"];
+const chColor = c => PALETTE[CHANNELS.indexOf(c)];
+const MODELS = ["Position-based", "Last click", "First click", "Linear", "Time decay"];
+const shortW = w => new Date(w).toLocaleString("en-US", { day: "numeric", month: "short" });
+const lakh = v => "₹" + (v / 1e5).toFixed(1) + " L";
+const crore = v => "₹" + (v / 1e7).toFixed(2) + " Cr";
+const money = v => Math.abs(v) >= 1e7 ? crore(v) : lakh(v);
+
+D.init({
+  title: "Marketing Performance & Attribution",
+  subtitle: "Spend efficiency, funnel conversion and multi-touch attribution for a D2C brand across three markets",
+  asOf: DATA.asOf,
+  repoUrl: "https://github.com/gmani0005-sys/portfolio/tree/main/12-marketing-attribution",
+  pages: PAGES,
+  filters: [
+    { key: "market", label: "Market", plural: "markets", values: ["India", "UAE", "Singapore"] },
+    { key: "campaign_type", label: "Campaign type", plural: "campaign types", values: ["Prospecting", "Retargeting", "Brand"] },
+    { key: "model", label: "Attribution model", plural: "", values: MODELS, noAll: true },
+  ],
+  render: ({ filter, pages, state }) => {
+    const fn = filter(FUN);
+    const model = state.model;
+    // attribution rows have no campaign type; market and model filters apply
+    const cr = CR.filter(r => (state.market === "All" || r.market === state.market));
+    const inW = ws => fn.filter(r => ws.includes(r.week));
+    const last13 = weeks.slice(-13), prev13 = weeks.slice(-26, -13);
+    const roas = rs => div(sum(rs, "revenue"), sum(rs, "spend"));
+    const cac = rs => div(sum(rs, "spend"), sum(rs, "new_customers"));
+    const cvr = rs => div(sum(rs, "purchases"), sum(rs, "sessions"));
+    const chShown = CHANNELS.filter(c => fn.some(r => r.channel === c));
+    const paid = chShown.filter(c => c !== "Organic Search");
+
+    // ---------------- Page 1: Performance ----------------
+    const p1 = pages.performance;
+    D.kpis(p1, [
+      { label: "Spend (13 weeks)", value: money(sum(inW(last13), "spend")), spark: weeks.map(w => sum(inW([w]), "spend")),
+        delta: delta(sum(inW(last13), "spend"), sum(inW(prev13), "spend"), { higherIsBetter: null, text: "vs prior 13 weeks" }) },
+      { label: "Revenue (13 weeks)", value: money(sum(inW(last13), "revenue")), spark: weeks.map(w => sum(inW([w]), "revenue")),
+        delta: delta(sum(inW(last13), "revenue"), sum(inW(prev13), "revenue"), { text: "vs prior 13 weeks" }) },
+      { label: "Blended ROAS", value: fmt.num(roas(inW(last13)), 2) + "×", spark: weeks.map(w => roas(inW([w]))),
+        delta: delta(roas(inW(last13)), roas(inW(prev13)), { text: "vs prior 13 weeks" }) },
+      { label: "CAC (new customers)", value: "₹" + fmt.num(cac(inW(last13))), spark: weeks.map(w => cac(inW([w]))),
+        delta: delta(cac(inW(last13)), cac(inW(prev13)), { higherIsBetter: false, text: "vs prior 13 weeks" }) },
+      { label: "Orders (13 weeks)", value: fmt.compact(sum(inW(last13), "purchases")), spark: weeks.map(w => sum(inW([w]), "purchases")),
+        delta: delta(sum(inW(last13), "purchases"), sum(inW(prev13), "purchases"), { text: "vs prior 13 weeks" }) },
+      { label: "Session conversion", value: fmt.pct(cvr(inW(last13)), 2), spark: weeks.map(w => cvr(inW([w]))),
+        delta: delta(cvr(inW(last13)), cvr(inW(prev13)), { kind: "pts", text: "vs prior 13 weeks" }) },
+    ]);
+    const g1 = D.grid(p1);
+    D.card(g1, {
+      title: "Weekly spend by channel", span: 7, height: 300, note: "Media and email cost. Paid Search budget was raised 40% from June 2026; all channels step up for the October–November festive season.",
+      valueFmt: v => typeof v === "number" ? lakh(v) : v,
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: lakh },
+        xAxis: { type: "category", data: weeks.map(shortW) },
+        yAxis: { type: "value", axisLabel: { formatter: v => "₹" + (v / 1e5).toFixed(0) + "L" } },
+        series: paid.map(c => ({ name: c, type: "bar", stack: "s", color: chColor(c), barMaxWidth: 16,
+          data: weeks.map(w => sum(fn.filter(r => r.week === w && r.channel === c), "spend")) })),
+      },
+    });
+    D.card(g1, {
+      title: "Weekly blended ROAS", span: 5, height: 300,
+      note: "Revenue ÷ spend, all channels. A separate chart, not a second axis on the spend chart.",
+      valueFmt: v => typeof v === "number" ? fmt.num(v, 2) + "×" : v,
+      option: {
+        legend: false, tooltip: { trigger: "axis", valueFormatter: v => fmt.num(v, 2) + "×" },
+        xAxis: { type: "category", data: weeks.map(shortW), boundaryGap: false },
+        yAxis: { type: "value", axisLabel: { formatter: v => v.toFixed(1) + "×" } },
+        series: [{ name: "ROAS", type: "line", color: PALETTE[0], areaStyle: { color: "rgba(37,125,224,.08)" }, data: weeks.map(w => roas(inW([w]))) }],
+      },
+    });
+    const modelRev = ch => sum(cr.filter(r => r.model === model && r.channel === ch), "revenue");
+    const spendCh = ch => sum(fn.filter(r => r.channel === ch), "spend");
+    const roasRows = paid.map(c => ({ c, v: div(modelRev(c), spendCh(c)) })).sort((a, b) => b.v - a.v);
+    D.card(g1, {
+      title: `ROAS by channel: ${model} attribution`, span: 12, height: 260,
+      note: "Credited revenue ÷ spend, last 52 weeks. Change the attribution model above: last click flatters the channels that close the sale. Organic Search has no media cost and is excluded.",
+      valueFmt: v => typeof v === "number" ? fmt.num(v, 2) + "×" : v,
+      option: {
+        legend: false, tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt.num(v, 2) + "×" },
+        xAxis: { type: "category", data: roasRows.map(r => r.c) },
+        yAxis: { type: "value", axisLabel: { formatter: v => v + "×" } },
+        series: [{ name: "ROAS", type: "bar", barMaxWidth: 46, data: roasRows.map(r => ({ value: r.v, itemStyle: { color: chColor(r.c) } })),
+                   label: { show: true, position: "top", color: "#191919", fontSize: 11, formatter: p => fmt.num(p.value, 1) + "×" } }],
+      },
+    });
+
+    // ---------------- Page 2: Funnel & Efficiency ----------------
+    const p2 = pages.funnel;
+    const g2 = D.grid(p2);
+    const paidRows = fn.filter(r => r.impressions > 0);
+    const stages = [["Impressions", "impressions"], ["Clicks", "clicks"], ["Sessions", "sessions"], ["Add to cart", "add_to_cart"], ["Purchases", "purchases"]];
+    const fv = stages.map(([n, k]) => ({ n, v: sum(paidRows, k) }));
+    const ORD = ["#84b9f3", "#519ced", "#2370cd", "#1757ac", "#0e3d7e"];   // ordinal ramp, every step >= 2:1 on white
+    D.card(g2, {
+      title: "Paid media funnel", span: 5, height: 340,
+      note: "Last 52 weeks, paid channels. Each step shows the conversion from the step above.",
+      table: { cols: [{ name: "Stage" }, { name: "Volume", num: true, fmt: v => fmt.compact(v) }, { name: "Step conversion", num: true, fmt: v => v == null ? "–" : fmt.pct(v, 2) }],
+               rows: fv.map((s, i) => [s.n, s.v, i ? s.v / fv[i - 1].v : null]) },
+      option: {
+        legend: false,
+        tooltip: { trigger: "item", formatter: p => `${p.name}: <b>${fmt.compact(fv[p.dataIndex].v)}</b>${p.dataIndex ? "<br>" + fmt.pct(fv[p.dataIndex].v / fv[p.dataIndex - 1].v, 2) + " of previous step" : ""}` },
+        series: [{ type: "funnel", left: "4%", right: "30%", top: 8, bottom: 8, minSize: "12%", sort: "none", gap: 2,
+          data: fv.map((s, i) => ({ name: s.n, value: 100 - i * 18, itemStyle: { color: ORD[i], borderColor: "#fff", borderWidth: 2 } })),
+          label: { show: true, position: "right", color: "#191919", fontSize: 12,
+                   formatter: p => `${p.name}  ${fmt.compact(fv[p.dataIndex].v)}${p.dataIndex ? "  (" + fmt.pct(fv[p.dataIndex].v / fv[p.dataIndex - 1].v, 1) + ")" : ""}` } }],
+      },
+    });
+    const rateCols = [["CTR", "clicks", "impressions"], ["Click → session", "sessions", "clicks"], ["Session → cart", "add_to_cart", "sessions"], ["Cart → order", "purchases", "add_to_cart"]];
+    const heat = [];
+    const rowsCh = chShown;
+    rowsCh.forEach((c, yi) => rateCols.forEach(([n, a, b], xi) => {
+      const rs = fn.filter(r => r.channel === c);
+      const v = div(sum(rs, a), sum(rs, b));
+      heat.push({ value: [xi, yi, v == null ? null : +(v * 100).toFixed(2)] });
+    }));
+    D.card(g2, {
+      title: "Step conversion rates by channel", span: 7, height: 340,
+      note: "Where each channel leaks. Email and Organic start at the session, so they have no ad metrics. Colour is scaled within each column.",
+      table: { cols: [{ name: "Channel" }, ...rateCols.map(c => ({ name: c[0], num: true }))],
+               rows: rowsCh.map((c, yi) => [c, ...rateCols.map((_, xi) => { const h = heat.find(x => x.value[0] === xi && x.value[1] === yi); return h.value[2] == null ? "–" : h.value[2] + "%"; })]) },
+      option: {
+        legend: false, grid: { left: 6, right: 6, top: 30, bottom: 6, containLabel: true },
+        tooltip: { trigger: "item", formatter: p => `${rowsCh[p.value[1]]} · ${rateCols[p.value[0]][0]}: <b>${p.value[2] == null ? "n/a" : p.value[2] + "%"}</b>` },
+        xAxis: { type: "category", data: rateCols.map(c => c[0]), position: "top" },
+        yAxis: { type: "category", data: rowsCh, inverse: true },
+        visualMap: rateCols.map((_, xi) => {
+          const vals = heat.filter(h => h.value[0] === xi && h.value[2] != null).map(h => h.value[2]);
+          return { show: false, dimension: 2, seriesIndex: xi, min: Math.min(...vals), max: Math.max(...vals), inRange: { color: SEQ.slice(0, 5) } };
+        }),
+        series: rateCols.map((_, xi) => ({ type: "heatmap", data: heat.filter(h => h.value[0] === xi).map(h => h.value[2] == null ? { value: [h.value[0], h.value[1], "-"] } : h),
+          label: { show: true, fontSize: 11, color: "#191919", formatter: p => p.value[2] === "-" ? "n/a" : p.value[2] + "%" }, itemStyle: { borderColor: "#fff", borderWidth: 2 } })),
+      },
+    });
+    const ps = fn.filter(r => r.channel === "Paid Search");
+    const psWeeks = weeks.map(w => { const rs = ps.filter(r => r.week === w); return { w, spend: sum(rs, "spend"), rev: sum(rs, "revenue") }; });
+    const before = psWeeks.filter(x => x.w < "2026-06-01"), after = psWeeks.filter(x => x.w >= "2026-06-01");
+    D.card(g2, {
+      title: "Paid Search: weekly spend vs revenue", span: 12, height: 300,
+      note: `Diminishing returns. After the 40% budget increase, ROAS fell from ${fmt.num(div(sum(before, "rev"), sum(before, "spend")), 2)}× to ${fmt.num(div(sum(after, "rev"), sum(after, "spend")), 2)}×. Extra spend bought less and less revenue.`,
+      table: { cols: [{ name: "Week" }, { name: "Spend", num: true, fmt: lakh }, { name: "Revenue", num: true, fmt: lakh }], rows: psWeeks.map(x => [x.w, x.spend, x.rev]) },
+      option: {
+        tooltip: { trigger: "item", formatter: p => `Week of ${p.value[2]}<br>Spend <b>${lakh(p.value[0])}</b><br>Revenue <b>${lakh(p.value[1])}</b>` },
+        xAxis: { type: "value", name: "Weekly spend", nameLocation: "middle", nameGap: 26, scale: true, axisLabel: { formatter: v => "₹" + (v / 1e5).toFixed(0) + "L" } },
+        yAxis: { type: "value", scale: true, axisLabel: { formatter: v => "₹" + (v / 1e5).toFixed(0) + "L" } },
+        series: [
+          { name: "Before budget increase", type: "scatter", symbolSize: 10, color: PALETTE[0], itemStyle: { borderColor: "#fff", borderWidth: 2 }, data: before.map(x => [x.spend, x.rev, x.w]) },
+          { name: "After +40% budget (Jun 2026 →)", type: "scatter", symbolSize: 10, color: PALETTE[1], itemStyle: { borderColor: "#fff", borderWidth: 2 }, data: after.map(x => [x.spend, x.rev, x.w]) },
+        ],
+      },
+    });
+
+    // ---------------- Page 3: Attribution & Budget ----------------
+    const p3 = pages.attribution;
+    const g3 = D.grid(p3);
+    const share = (m, ch) => div(sum(cr.filter(r => r.model === m && r.channel === ch), "revenue"), sum(cr.filter(r => r.model === m), "revenue"));
+    const compare = ["Last click", model === "Last click" ? "Position-based" : model, "First click"].filter((v, i, a) => a.indexOf(v) === i);
+    D.card(g3, {
+      title: "Revenue share by channel under different attribution models", span: 7, height: 330,
+      note: `Same orders, same revenue: only the credit moves. Average journey: ${DATA.avgJourneyLength} touches before purchase.`,
+      valueFmt: v => typeof v === "number" ? fmt.pct(v) : v,
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt.pct(v) },
+        xAxis: { type: "category", data: CHANNELS, axisLabel: { interval: 0 } },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.pct(v, 0) } },
+        series: compare.map((m, i) => ({ name: m, type: "bar", color: PALETTE[i === 0 ? 7 : i === 1 ? 0 : 6], barMaxWidth: 20, data: CHANNELS.map(c => share(m, c)) })),
+      },
+    });
+    const lcRoas = c => div(sum(cr.filter(r => r.model === "Last click" && r.channel === c), "revenue"), spendCh(c));
+    const mdRoas = c => div(modelRev(c), spendCh(c));
+    const realloc = paid.map(c => {
+      const lc = share("Last click", c), md = share(model, c);
+      const d = md - lc;
+      const sig = model === "Last click" ? "–" : d > 0.03 ? "▲ Under-credited: protect or test more spend" : d < -0.03 ? "▼ Over-credited: test a budget cut" : "■ Fairly credited";
+      return { c, spend: spendCh(c), spendShare: div(spendCh(c), sum(fn, "spend")), lc, md, lcR: lcRoas(c), mdR: mdRoas(c), sig };
+    }).sort((a, b) => (b.md - b.lc) - (a.md - a.lc));
+    D.card(g3, {
+      title: `ROAS: last click vs ${model === "Last click" ? "Position-based" : model}`, span: 5, height: 330,
+      note: "Upper-funnel channels look weak under last click because they start journeys that other channels finish.",
+      valueFmt: v => typeof v === "number" ? fmt.num(v, 2) + "×" : v,
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt.num(v, 2) + "×" },
+        grid: { left: 6, right: 40, top: 40, bottom: 6, containLabel: true },
+        xAxis: { type: "value", axisLabel: { formatter: v => v + "×" } },
+        yAxis: { type: "category", data: realloc.map(r => r.c), inverse: true },
+        series: [
+          { name: "Last click", type: "bar", color: PALETTE[7], barMaxWidth: 12, data: realloc.map(r => r.lcR) },
+          { name: model === "Last click" ? "Position-based" : model, type: "bar", color: PALETTE[0], barMaxWidth: 12,
+            data: realloc.map(r => model === "Last click" ? div(sum(cr.filter(x => x.model === "Position-based" && x.channel === r.c), "revenue"), r.spend) : r.mdR) },
+        ],
+      },
+    });
+    D.card(g3, {
+      title: "Budget signals", span: 12, height: 300,
+      note: "Compares each channel's revenue share under the selected model with last click. Use these as hypotheses for incrementality tests (geo holdouts, conversion lift), not as automatic budget moves.",
+      html: D.tableHTML({
+        cols: [{ name: "Channel" }, { name: "Spend", num: true }, { name: "Spend share", num: true }, { name: "Revenue share (last click)", num: true },
+               { name: `Revenue share (${model})`, num: true }, { name: "ROAS (last click)", num: true }, { name: `ROAS (${model})`, num: true }, { name: "Signal" }],
+        rows: realloc.map(r => [r.c, money(r.spend), fmt.pct(r.spendShare), fmt.pct(r.lc), fmt.pct(r.md), fmt.num(r.lcR, 2) + "×", fmt.num(r.mdR, 2) + "×", r.sig]),
+      }, v => v),
+    });
+
+    // ---------------- headline ----------------
+    const psLc = lcRoas("Paid Search"), psPb = div(sum(cr.filter(r => r.model === "Position-based" && r.channel === "Paid Search"), "revenue"), spendCh("Paid Search"));
+    const dLc = lcRoas("Display"), dPb = div(sum(cr.filter(r => r.model === "Position-based" && r.channel === "Display"), "revenue"), spendCh("Display"));
+    return `Blended ROAS is <b>${fmt.num(roas(fn), 2)}×</b> on <b>${money(sum(fn, "spend"))}</b> of spend over 52 weeks.
+      ${psLc ? `Last click credits Paid Search with <b>${fmt.num(psLc, 1)}×</b>, but position-based attribution puts it at <b>${fmt.num(psPb, 1)}×</b>,` : ""}
+      ${dLc ? `while Display rises from <b>${fmt.num(dLc, 1)}×</b> to <b>${fmt.num(dPb, 1)}×</b>.` : ""} Paid Search's extra H2 budget hit diminishing returns.`;
+  },
+});
+</script>
+</body>
+</html>

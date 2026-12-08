@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital Operations</title>
+<link rel="stylesheet" href="../assets/dash.css">
+<script src="../assets/echarts.min.js"></script>
+<script src="../assets/dash.js"></script>
+<script src="data.js"></script>
+</head>
+<body>
+<script>
+const PAGES = /*PAGES*/[{"id":"capacity","name":"Capacity & Flow"},{"id":"ed","name":"Emergency Department"},{"id":"quality","name":"Length of Stay & Quality"}]/*END*/;
+const { fmt, sum, unique, groupBy, div, delta, PALETTE, SEQ, DIV, STATUS } = D;
+const MON = DATA.monthly;
+const months = unique(MON, "month");
+const SITES = ["City Central", "North Campus", "Riverside"];
+const SPECS = unique(MON, "specialty");
+const siteColor = s => PALETTE[SITES.indexOf(s)];
+const shortM = m => new Date(m + "-01").toLocaleString("en-US", { month: "short", year: "2-digit" });
+const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const daysIn = m => new Date(+m.slice(0, 4), +m.slice(5, 7), 0).getDate();
+const BENCH = Object.fromEntries(DATA.benchmarks.map(b => [b.specialty, b.benchmark_los]));
+const OCC_TARGET = 0.85, OCC_UNSAFE = 0.92, ED_TARGET = 0.95;
+
+D.init({
+  title: "Hospital Operations",
+  subtitle: "Bed capacity, emergency department flow, length of stay and readmissions across a three-site hospital trust",
+  asOf: DATA.asOf,
+  repoUrl: "https://github.com/gmani0005-sys/portfolio/tree/main/09-hospital-operations",
+  pages: PAGES,
+  filters: [
+    { key: "site", label: "Site", plural: "sites", values: SITES },
+    { key: "specialty", label: "Specialty", plural: "specialties", values: SPECS },
+  ],
+  render: ({ filter, pages, state }) => {
+    const mon = filter(MON);
+    const occ = rs => div(sum(rs, "bed_days_used"), sum(rs, "bed_days_available"));
+    const alos = rs => div(sum(rs, "los_days"), sum(rs, "discharges"));
+    const readm = rs => div(sum(rs, "readmissions"), sum(rs, "discharges"));
+    const noon = rs => div(sum(rs, "before_noon"), sum(rs, "discharges"));
+    const inM = m => mon.filter(r => r.month === m);
+    const last = months[months.length - 1], prev = months[months.length - 2];
+    const ed = filter(DATA.edMonth);
+    const ed4 = rs => div(sum(rs, "within_4h"), sum(rs, "visits"));
+    const edM = m => ed.filter(r => r.month === m);
+    const sitesShown = SITES.filter(s => mon.some(r => r.site === s));
+
+    // ---------------- Page 1: Capacity & Flow ----------------
+    const p1 = pages.capacity;
+    D.kpis(p1, [
+      { label: "Bed occupancy", value: fmt.pct(occ(inM(last))), spark: months.map(m => occ(inM(m))),
+        delta: delta(occ(inM(last)), occ(inM(prev)), { kind: "pts", higherIsBetter: false, text: `vs ${shortM(prev)} · target ≤ 85%` }) },
+      { label: "Average length of stay", value: fmt.num(alos(inM(last)), 1) + " days", spark: months.map(m => alos(inM(m))),
+        delta: delta(alos(inM(last)), alos(inM(prev)), { higherIsBetter: false, text: `vs ${shortM(prev)}` }) },
+      { label: "Admissions per day", value: fmt.num(sum(inM(last), "admissions") / daysIn(last), 0), spark: months.map(m => sum(inM(m), "admissions") / daysIn(m)),
+        delta: delta(sum(inM(last), "admissions") / daysIn(last), sum(inM(prev), "admissions") / daysIn(prev), { higherIsBetter: null, text: `vs ${shortM(prev)}` }) },
+      { label: "Discharged before noon", value: fmt.pct(noon(inM(last))), spark: months.map(m => noon(inM(m))),
+        delta: delta(noon(inM(last)), noon(inM(prev)), { kind: "pts", text: "target 33%" }) },
+      { label: "30-day readmissions", value: fmt.pct(readm(inM(last))), spark: months.map(m => readm(inM(m))),
+        delta: delta(readm(inM(last)), readm(inM(prev)), { kind: "pts", higherIsBetter: false, text: `vs ${shortM(prev)}` }) },
+      { label: "ED seen within 4 hours", value: fmt.pct(ed4(edM(last))), spark: months.map(m => ed4(edM(m))),
+        delta: delta(ed4(edM(last)), ed4(edM(prev)), { kind: "pts", text: "target 95%" }) },
+    ]);
+    const g1 = D.grid(p1);
+    const wk = filter(DATA.weekly);
+    const weeks = unique(wk, "week");
+    D.card(g1, {
+      title: "Weekly bed occupancy by site", span: 8, height: 320,
+      note: "Average midnight census ÷ staffed beds. Shaded band: above 92%, where flow breaks down. Dashed line: 85% target.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v) : v,
+      option: {
+        tooltip: { trigger: "axis", valueFormatter: v => fmt.pct(v) },
+        xAxis: { type: "category", data: weeks.map(w => new Date(w).toLocaleString("en-US", { day: "numeric", month: "short" })), boundaryGap: false },
+        yAxis: { type: "value", min: 0.6, max: 1.0, axisLabel: { formatter: v => fmt.pct(v, 0) } },
+        grid: { left: 6, right: 96, top: 40, bottom: 6, containLabel: true },
+        series: sitesShown.map((s, i) => ({ name: s, type: "line", smooth: 0.3, color: siteColor(s), endLabel: { show: true, formatter: s, color: "#5f6670", fontSize: 11 },
+          data: weeks.map(w => { const r = wk.filter(x => x.week === w && x.site === s); return div(sum(r, "occupied"), sum(r, "beds")); }),
+          markArea: i === 0 ? { silent: true, itemStyle: { color: "rgba(220,60,61,.07)" }, data: [[{ yAxis: OCC_UNSAFE }, { yAxis: 1.0 }]],
+                                label: { show: true, position: "insideTopLeft", formatter: "Above 92%", color: "#b42324", fontSize: 11 } } : undefined,
+          markLine: i === 0 ? { silent: true, symbol: "none", data: [{ yAxis: OCC_TARGET }], lineStyle: { color: "#5f6670", type: "dashed" },
+                                label: { formatter: "85% target", position: "insideEndBottom", color: "#5f6670", fontSize: 11 } } : undefined })),
+      },
+    });
+    const specsShown = SPECS.filter(s => mon.some(r => r.specialty === s));
+    const occCells = [];
+    specsShown.forEach((sp, yi) => months.forEach((m, xi) => {
+      const v = occ(mon.filter(r => r.specialty === sp && r.month === m));
+      if (v != null) occCells.push({ value: [xi, yi, +(v * 100).toFixed(0)], label: { color: v >= 0.9 ? "#fff" : "#191919" } });
+    }));
+    D.card(g1, {
+      title: "Occupancy by specialty and month", span: 4, height: 320,
+      note: "Darker = fuller. Values in %.",
+      table: { cols: [{ name: "Specialty" }, ...months.map(m => ({ name: shortM(m), num: true }))],
+               rows: specsShown.map((sp, yi) => [sp, ...months.map((m, xi) => { const c = occCells.find(v => v.value[0] === xi && v.value[1] === yi); return c ? c.value[2] + "%" : ""; })]) },
+      option: {
+        legend: false, grid: { left: 6, right: 6, top: 6, bottom: 34, containLabel: true },
+        tooltip: { trigger: "item", formatter: p => `${specsShown[p.value[1]]}, ${shortM(months[p.value[0]])}: <b>${p.value[2]}%</b>` },
+        xAxis: { type: "category", data: months.map(m => shortM(m).slice(0, 3)), axisLabel: { interval: 0, fontSize: 10 } },
+        yAxis: { type: "category", data: specsShown, inverse: true },
+        visualMap: { min: 70, max: 100, show: true, orient: "horizontal", left: "center", bottom: 0, itemWidth: 10, itemHeight: 120,
+                     inRange: { color: SEQ }, text: ["100%", "70%"], textStyle: { color: "#5f6670", fontSize: 10 } },
+        series: [{ type: "heatmap", data: occCells, label: { show: true, fontSize: 9 }, itemStyle: { borderColor: "#fff", borderWidth: 2 } }],
+      },
+    });
+    D.card(g1, {
+      title: "Admissions and discharges per day", span: 12, height: 260,
+      note: "When admissions outpace discharges for weeks, occupancy climbs. Winter shows the gap.",
+      valueFmt: v => typeof v === "number" ? fmt.num(v, 1) : v,
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt.num(v, 1) },
+        xAxis: { type: "category", data: months.map(shortM) },
+        yAxis: { type: "value" },
+        series: [
+          { name: "Admissions / day", type: "bar", color: PALETTE[0], barMaxWidth: 22, data: months.map(m => sum(inM(m), "admissions") / daysIn(m)) },
+          { name: "Discharges / day", type: "bar", color: PALETTE[1], barMaxWidth: 22, data: months.map(m => sum(inM(m), "discharges") / daysIn(m)) },
+        ],
+      },
+    });
+
+    // ---------------- Page 2: Emergency Department ----------------
+    const p2 = pages.ed;
+    const visitsPerDay = m => sum(edM(m), "visits") / daysIn(m);
+    const lwbs = rs => div(sum(rs, "left_without_being_seen"), sum(rs, "visits"));
+    D.kpis(p2, [
+      { label: "ED attendances per day", value: fmt.num(visitsPerDay(last)), spark: months.map(visitsPerDay),
+        delta: delta(visitsPerDay(last), visitsPerDay(prev), { higherIsBetter: null, text: `vs ${shortM(prev)}` }) },
+      { label: "Seen within 4 hours", value: fmt.pct(ed4(edM(last))), spark: months.map(m => ed4(edM(m))),
+        delta: delta(ed4(edM(last)), ED_TARGET, { kind: "pts", text: "vs 95% target" }) },
+      { label: "Left without being seen", value: fmt.pct(lwbs(edM(last)), 2), spark: months.map(m => lwbs(edM(m))),
+        delta: delta(lwbs(edM(last)), lwbs(edM(prev)), { kind: "pts", higherIsBetter: false, text: `vs ${shortM(prev)}` }) },
+      { label: "Patients over 4 hours (month)", value: fmt.num(sum(edM(last), r => r.visits - r.within_4h)),
+        delta: delta(sum(edM(last), r => r.visits - r.within_4h), sum(edM(prev), r => r.visits - r.within_4h), { higherIsBetter: false, text: `vs ${shortM(prev)}` }) },
+    ]);
+    const g2 = D.grid(p2);
+    const eh = filter(DATA.edHour);
+    const heat = [];
+    let hmax = 0;
+    for (let d = 0; d < 7; d++) for (let h = 0; h < 24; h++) {
+      const v = sum(eh.filter(r => r.weekday === d && r.arrival_hour === h), "visits_per_day");
+      hmax = Math.max(hmax, v); heat.push([h, d, +v.toFixed(1)]);
+    }
+    D.card(g2, {
+      title: "When patients arrive: average attendances by hour and weekday", span: 7, height: 330,
+      note: "Staff rosters should follow this shape. Arrivals peak from 09:00 to 20:00, highest on Mondays.",
+      table: { cols: [{ name: "Day" }, ...[...Array(24).keys()].map(h => ({ name: String(h).padStart(2, "0"), num: true }))],
+               rows: DOW.map((d, di) => [d, ...[...Array(24).keys()].map(h => heat.find(x => x[0] === h && x[1] === di)[2])]) },
+      option: {
+        legend: false, grid: { left: 6, right: 6, top: 6, bottom: 40, containLabel: true },
+        tooltip: { trigger: "item", formatter: p => `${DOW[p.value[1]]} ${String(p.value[0]).padStart(2, "0")}:00: <b>${p.value[2]}</b> arrivals/day` },
+        xAxis: { type: "category", data: [...Array(24).keys()].map(h => String(h).padStart(2, "0")), name: "Hour of arrival", nameLocation: "middle", nameGap: 24 },
+        yAxis: { type: "category", data: DOW, inverse: true },
+        visualMap: { min: 0, max: Math.ceil(hmax), show: false, inRange: { color: SEQ } },
+        series: [{ type: "heatmap", data: heat, itemStyle: { borderColor: "#fff", borderWidth: 2 } }],
+      },
+    });
+    D.card(g2, {
+      title: "4-hour performance by site", span: 5, height: 330,
+      note: "Share of attendances admitted, transferred or discharged within 4 hours. Dashed line: 95% standard.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v) : v,
+      option: {
+        tooltip: { trigger: "axis", valueFormatter: v => fmt.pct(v) },
+        xAxis: { type: "category", data: months.map(shortM), boundaryGap: false },
+        yAxis: { type: "value", min: 0.6, max: 1, axisLabel: { formatter: v => fmt.pct(v, 0) } },
+        series: sitesShown.map((s, i) => ({ name: s, type: "line", color: siteColor(s),
+          data: months.map(m => ed4(ed.filter(r => r.month === m && r.site === s))),
+          markLine: i === 0 ? { silent: true, symbol: "none", data: [{ yAxis: ED_TARGET }], lineStyle: { color: "#5f6670", type: "dashed" },
+                                label: { formatter: "95%", color: "#5f6670", fontSize: 11 } } : undefined })),
+      },
+    });
+    const tri = unique(ed, "triage_category");
+    D.card(g2, {
+      title: "4-hour performance and walk-outs by triage category", span: 6, height: 280,
+      note: "Lower-acuity patients wait longest, and more of them leave before being seen.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v) : v,
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt.pct(v) },
+        grid: { left: 6, right: 54, top: 40, bottom: 6, containLabel: true },
+        xAxis: { type: "value", max: 1, axisLabel: { formatter: v => fmt.pct(v, 0) } },
+        yAxis: { type: "category", data: tri, inverse: true },
+        series: [{ name: "Within 4 hours", type: "bar", color: PALETTE[0], barMaxWidth: 18, data: tri.map(t => ed4(ed.filter(r => r.triage_category === t))),
+                   label: { show: true, position: "right", fontSize: 11, color: "#191919", formatter: p => fmt.pct(p.value, 0) } }],
+      },
+    });
+    D.card(g2, {
+      title: "Left without being seen, by site and month", span: 6, height: 280,
+      note: "Walk-outs rise when the department is crowded: a patient-safety and lost-revenue signal.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v, 2) : v,
+      option: {
+        tooltip: { trigger: "axis", valueFormatter: v => fmt.pct(v, 2) },
+        xAxis: { type: "category", data: months.map(shortM), boundaryGap: false },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.pct(v, 1) } },
+        series: sitesShown.map(s => ({ name: s, type: "line", color: siteColor(s), data: months.map(m => lwbs(ed.filter(r => r.month === m && r.site === s))) })),
+      },
+    });
+
+    // ---------------- Page 3: Length of Stay & Quality ----------------
+    const p3 = pages.quality;
+    const g3 = D.grid(p3);
+    const losVar = specsShown.map(sp => {
+      const rs = mon.filter(r => r.specialty === sp);
+      const a = alos(rs);
+      return { sp, alos: a, bench: BENCH[sp], diff: a - BENCH[sp], excess: (a - BENCH[sp]) * sum(rs, "discharges") };
+    }).sort((x, y) => y.diff - x.diff);
+    D.card(g3, {
+      title: "Length of stay vs benchmark", span: 6, height: 320,
+      note: "Average days above (red) or below (blue) the peer benchmark, last 12 months.",
+      table: { cols: [{ name: "Specialty" }, { name: "ALOS", num: true }, { name: "Benchmark", num: true }, { name: "Difference (days)", num: true }, { name: "Excess bed-days", num: true }],
+               rows: losVar.map(x => [x.sp, x.alos, x.bench, x.diff, Math.round(x.excess)]) },
+      option: {
+        legend: false, tooltip: { trigger: "axis", axisPointer: { type: "shadow" },
+          formatter: ps => { const x = losVar[ps[0].dataIndex]; return `${x.sp}<br>ALOS <b>${fmt.num(x.alos, 1)}</b> vs ${fmt.num(x.bench, 1)} days<br>${fmt.num(x.excess)} excess bed-days`; } },
+        grid: { left: 6, right: 50, top: 10, bottom: 6, containLabel: true },
+        xAxis: { type: "value", axisLabel: { formatter: v => (v > 0 ? "+" : "") + v.toFixed(1) } },
+        yAxis: { type: "category", data: losVar.map(x => x.sp), inverse: true },
+        series: [{ name: "Days vs benchmark", type: "bar", barMaxWidth: 20,
+          data: losVar.map(x => ({ value: +x.diff.toFixed(2), itemStyle: { color: x.diff > 0 ? DIV.neg : DIV.pos, borderRadius: x.diff > 0 ? [0, 4, 4, 0] : [4, 0, 0, 4] } })),
+          label: { show: true, position: "right", fontSize: 11, color: "#191919", formatter: p => { const v = Math.abs(p.value) < 0.05 ? 0 : p.value; return (v > 0 ? "+" : "") + v.toFixed(1); } } }],
+      },
+    });
+    D.card(g3, {
+      title: "30-day readmission rate by specialty and site", span: 6, height: 320,
+      note: "Patients readmitted within 30 days of discharge.",
+      valueFmt: v => typeof v === "number" ? fmt.pct(v) : v,
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt.pct(v) },
+        xAxis: { type: "category", data: specsShown, axisLabel: { interval: 0, fontSize: 10 } },
+        yAxis: { type: "value", axisLabel: { formatter: v => fmt.pct(v, 0) } },
+        series: sitesShown.map(s => ({ name: s, type: "bar", color: siteColor(s), barMaxWidth: 16,
+          data: specsShown.map(sp => readm(mon.filter(r => r.site === s && r.specialty === sp))) })),
+      },
+    });
+    const score = [];
+    for (const s of sitesShown) for (const sp of specsShown) {
+      const rs = mon.filter(r => r.site === s && r.specialty === sp);
+      if (!rs.length) continue;
+      const lastRs = rs.filter(r => r.month === last);
+      score.push({ s, sp, occ: occ(lastRs), alos: alos(rs), bench: BENCH[sp], readm: readm(rs), noon: noon(rs) });
+    }
+    const st = (v, good, warn, lowerBetter = true) => {
+      const ok = lowerBetter ? v <= good : v >= good, mid = lowerBetter ? v <= warn : v >= warn;
+      return ok ? D.statusBadge("good", "On track") : mid ? D.statusBadge("warning", "Watch") : D.statusBadge("critical", "Act");
+    };
+    score.sort((a, b) => (b.alos - b.bench) - (a.alos - a.bench));
+    D.card(g3, {
+      title: "Ward scorecard", span: 12, height: 420,
+      note: "Last 12 months, except occupancy (latest month). Sorted by length-of-stay gap. Status thresholds: occupancy 85% / 92%, ALOS +0.3 / +0.8 days vs benchmark, readmissions 10% / 13%.",
+      html: D.tableHTML({
+        cols: [{ name: "Site" }, { name: "Specialty" }, { name: "Occupancy", num: true }, { name: "" }, { name: "ALOS (days)", num: true }, { name: "Benchmark", num: true },
+               { name: "" }, { name: "Readmissions", num: true }, { name: "" }, { name: "Before noon", num: true }],
+        rows: score.map(x => [x.s, x.sp, fmt.pct(x.occ, 0), st(x.occ, OCC_TARGET, OCC_UNSAFE), fmt.num(x.alos, 1), fmt.num(x.bench, 1),
+                              st(x.alos - x.bench, 0.3, 0.8), fmt.pct(x.readm), st(x.readm, 0.10, 0.13), fmt.pct(x.noon, 0)]),
+      }, v => v),
+    });
+
+    // ---------------- headline ----------------
+    const winter = mon.filter(r => ["2025-12", "2026-01", "2026-02"].includes(r.month));
+    const worst = losVar[0];
+    const excessBeds = worst && worst.diff > 0 ? worst.excess / 365 : 0;
+    return `Winter occupancy averaged <b>${fmt.pct(occ(winter))}</b> and ED 4-hour performance is <b>${fmt.pct(ed4(edM(last)))}</b> against a 95% standard.
+      ${worst && worst.diff > 0.3 ? `<b>${worst.sp}</b> length of stay runs <b>${fmt.num(worst.diff, 1)} days</b> over benchmark: about <b>${fmt.num(excessBeds)} beds</b> occupied every day by delayed discharges.` : ""}
+      Only <b>${fmt.pct(noon(inM(last)), 0)}</b> of patients leave before noon, so beds free up after the afternoon ED peak.`;
+  },
+});
+</script>
+</body>
+</html>

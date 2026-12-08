@@ -1,0 +1,114 @@
+// ============================================================================
+// SaaS Revenue & Retention: DAX measures
+// Model: fact_mrr_monthly (customer_id, month_start, mrr)
+//        dim_customer (customer_id, segment, region, plan, start_month, ...)
+//        dim_month (month_start, marked as date table, month grain)
+// Relationships: fact[customer_id] -> dim_customer, fact[month_start] -> dim_month
+// ============================================================================
+
+MRR = SUM ( fact_mrr_monthly[mrr] )
+
+// Point-in-time: ARR is the last month in context, never a sum across months
+ARR =
+CALCULATE ( [MRR], LASTDATE ( dim_month[month_start] ) ) * 12
+
+MRR Prior Month =
+CALCULATE ( [MRR], DATEADD ( dim_month[month_start], -1, MONTH ) )
+
+MRR 12M Ago =
+CALCULATE ( [MRR], DATEADD ( dim_month[month_start], -12, MONTH ) )
+
+ARR YoY % =
+VAR Now_ = [ARR]
+VAR Then_ = CALCULATE ( [ARR], DATEADD ( dim_month[month_start], -12, MONTH ) )
+RETURN DIVIDE ( Now_ - Then_, Then_ )
+
+// ---------- MRR movements (evaluated per customer, then summed) ----------
+New MRR =
+SUMX (
+    VALUES ( dim_customer[customer_id] ),
+    VAR Cur = [MRR]
+    VAR Prev = [MRR Prior Month]
+    RETURN IF ( Prev = 0 && Cur > 0, Cur )
+)
+
+Expansion MRR =
+SUMX (
+    VALUES ( dim_customer[customer_id] ),
+    VAR Cur = [MRR]
+    VAR Prev = [MRR Prior Month]
+    RETURN IF ( Prev > 0 && Cur > Prev, Cur - Prev )
+)
+
+Contraction MRR =
+SUMX (
+    VALUES ( dim_customer[customer_id] ),
+    VAR Cur = [MRR]
+    VAR Prev = [MRR Prior Month]
+    RETURN IF ( Prev > 0 && Cur > 0 && Cur < Prev, Prev - Cur )
+)
+
+Churned MRR =
+SUMX (
+    VALUES ( dim_customer[customer_id] ),
+    VAR Cur = [MRR]
+    VAR Prev = [MRR Prior Month]
+    RETURN IF ( Prev > 0 && ISBLANK ( Cur ), Prev )
+)
+
+Net New MRR = [New MRR] + [Expansion MRR] - [Contraction MRR] - [Churned MRR]
+
+Net New ARR = [Net New MRR] * 12
+
+// ---------- Retention (trailing 12 months) ----------
+NRR TTM =
+VAR Base =
+    FILTER (
+        ADDCOLUMNS ( VALUES ( dim_customer[customer_id] ), "@then", [MRR 12M Ago], "@now", [MRR] ),
+        [@then] > 0
+    )
+RETURN DIVIDE ( SUMX ( Base, [@now] ), SUMX ( Base, [@then] ) )
+
+GRR TTM =
+VAR Base =
+    FILTER (
+        ADDCOLUMNS ( VALUES ( dim_customer[customer_id] ), "@then", [MRR 12M Ago], "@now", [MRR] ),
+        [@then] > 0
+    )
+RETURN DIVIDE ( SUMX ( Base, MIN ( [@now], [@then] ) ), SUMX ( Base, [@then] ) )
+
+// ---------- Logos ----------
+Paying Customers =
+CALCULATE ( DISTINCTCOUNT ( fact_mrr_monthly[customer_id] ), LASTDATE ( dim_month[month_start] ) )
+
+Customers Lost =
+SUMX (
+    VALUES ( dim_customer[customer_id] ),
+    IF ( [MRR Prior Month] > 0 && ISBLANK ( [MRR] ), 1 )
+)
+
+Customers at Month Start =
+CALCULATE ( DISTINCTCOUNT ( fact_mrr_monthly[customer_id] ), DATEADD ( dim_month[month_start], -1, MONTH ) )
+
+Logo Churn Rate = DIVIDE ( [Customers Lost], [Customers at Month Start] )
+
+Logo Churn Rate 3M =
+VAR Window = DATESINPERIOD ( dim_month[month_start], MAX ( dim_month[month_start] ), -3, MONTH )
+RETURN
+    DIVIDE (
+        SUMX ( Window, CALCULATE ( [Customers Lost] ) ),
+        SUMX ( Window, CALCULATE ( [Customers at Month Start] ) )
+    )
+
+// ---------- Cohorts ----------
+// Use with dim_customer[start_month] on rows and a "months since start" calculated column on fact
+Cohort Net Retention % =
+VAR CohortStart =
+    CALCULATE ( [MRR], FILTER ( fact_mrr_monthly, fact_mrr_monthly[months_since_start] = 0 ),
+                REMOVEFILTERS ( fact_mrr_monthly[months_since_start] ) )
+RETURN DIVIDE ( [MRR], CohortStart )
+
+// ---------- Storytelling ----------
+Headline =
+"ARR " & FORMAT ( [ARR], "$#,0.0,,M" ) & ", " & FORMAT ( [ARR YoY %], "+0.0%;-0.0%" )
+    & " YoY · NRR " & FORMAT ( [NRR TTM], "0.0%" ) & " · GRR " & FORMAT ( [GRR TTM], "0.0%" )

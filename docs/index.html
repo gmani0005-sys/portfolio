@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics Dashboards · Manikandan Gunasekaran</title>
+<meta name="description" content="Interactive enterprise analytics dashboards by Manikandan Gunasekaran: SaaS revenue, hospital operations, credit risk, supply chain and marketing attribution.">
+<style>
+  :root { --ink:#191919; --muted:#5f6368; --line:#e3e6ea; --bg:#f4f6f9; --brand:#0f3d82; --accent:#257de0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--brand); color:#fff; padding:48px 32px 40px; }
+  .wrap { max-width:1200px; margin:0 auto; }
+  header h1 { margin:0 0 8px; font-size:32px; font-weight:650; letter-spacing:-.01em; }
+  header p { margin:0; max-width:760px; line-height:1.55; color:#dbe6f6; font-size:16px; }
+  header .links { margin-top:18px; display:flex; gap:18px; flex-wrap:wrap; font-size:14px; }
+  header a { color:#fff; }
+  main { padding:32px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:24px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; text-decoration:none; color:inherit; transition:box-shadow .15s, transform .15s; }
+  .card:hover, .card:focus-visible { box-shadow:0 6px 24px rgba(15,61,130,.14); transform:translateY(-2px); outline:none; }
+  .card img { width:100%; aspect-ratio:800/496; object-fit:cover; object-position:top; border-bottom:1px solid var(--line); display:block; }
+  .body { padding:18px 20px 20px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .tag { font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); }
+  .card h2 { margin:0; font-size:19px; font-weight:650; }
+  .card p { margin:0; color:var(--muted); line-height:1.5; font-size:14px; }
+  .card ul { margin:0; padding-left:18px; font-size:14px; line-height:1.5; }
+  .foot { margin-top:auto; padding-top:8px; display:flex; justify-content:space-between; font-size:13px; color:var(--muted); }
+  .foot b { color:var(--accent); font-weight:600; }
+  .note { margin-top:32px; font-size:13px; color:var(--muted); line-height:1.6; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Analytics Dashboards</h1>
+    <p>Five interactive, enterprise-style dashboards across SaaS, healthcare, banking, supply chain and marketing. Each has a defined KPI framework, a headline that updates with the filters, an accessible table view for every chart, and a Power BI kit (data, DAX measures and a page-by-page build spec).</p>
+    <div class="links">
+      <a href="https://github.com/gmani0005-sys/portfolio">Full portfolio on GitHub</a>
+      <span>Manikandan Gunasekaran · Senior Data Analyst · Power BI · DAX · SQL · Python</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <a class="card" href="08-saas-revenue-retention/">
+      <img src="assets/thumbs/08-saas-revenue-retention.jpg" alt="SaaS Revenue & Retention dashboard: ARR, net revenue retention and MRR movements">
+      <div class="body">
+        <span class="tag">SaaS · Finance & Customer Success</span>
+        <h2>SaaS Revenue & Retention</h2>
+        <p>$77.4M ARR across 2,342 customers: growth, net and gross retention, cohorts and churn risk.</p>
+        <ul><li>A July price rise lifted SMB churn from 2.2% to 3.4% a month</li><li>$3.7M of expected ARR loss ranked by account</li></ul>
+        <div class="foot"><span>ARR bridge · NRR/GRR · cohorts</span><b>Open →</b></div>
+      </div>
+    </a>
+    <a class="card" href="09-hospital-operations/">
+      <img src="assets/thumbs/09-hospital-operations.jpg" alt="Hospital Operations dashboard: bed occupancy, ED performance and length of stay">
+      <div class="body">
+        <span class="tag">Healthcare · Operations</span>
+        <h2>Hospital Operations</h2>
+        <p>A three-site trust's daily command view: beds, emergency department flow, length of stay and readmissions.</p>
+        <ul><li>ED 4-hour performance 85.7% against a 95% standard</li><li>Orthopaedics over-stays tie up about 17 beds a day</li></ul>
+        <div class="foot"><span>Occupancy · ED 4-hour · LOS</span><b>Open →</b></div>
+      </div>
+    </a>
+    <a class="card" href="10-banking-credit-risk/">
+      <img src="assets/thumbs/10-banking-credit-risk.jpg" alt="Credit Risk Portfolio dashboard: NPA, Ind AS 109 staging and delinquency migration">
+      <div class="body">
+        <span class="tag">Banking · Risk</span>
+        <h2>Credit Risk Portfolio</h2>
+        <p>A ₹6,856 crore retail and SME loan book: NPAs, Ind AS 109 staging, roll rates, vintages and concentration.</p>
+        <ul><li>Unsecured GNPA rose from 1.99% to 3.00% in six months</li><li>Early-warning watchlist with Act / Watch status</li></ul>
+        <div class="foot"><span>GNPA · ECL stages · roll rates</span><b>Open →</b></div>
+      </div>
+    </a>
+    <a class="card" href="11-supply-chain-inventory/">
+      <img src="assets/thumbs/11-supply-chain-inventory.jpg" alt="Inventory & Supplier Performance dashboard: stock value, fill rate and supplier OTIF">
+      <div class="body">
+        <span class="tag">Supply chain · Inventory</span>
+        <h2>Inventory & Supplier Performance</h2>
+        <p>₹16.9 crore of stock across three distribution centres: stockouts vs excess, ABC-XYZ and supplier OTIF.</p>
+        <ul><li>One supplier is on time and in full only 43% of the time</li><li>₹90 lakh tied up in excess stock</li></ul>
+        <div class="foot"><span>Fill rate · ABC-XYZ · OTIF</span><b>Open →</b></div>
+      </div>
+    </a>
+    <a class="card" href="12-marketing-attribution/">
+      <img src="assets/thumbs/12-marketing-attribution.jpg" alt="Marketing Performance & Attribution dashboard: spend, ROAS and multi-touch attribution">
+      <div class="body">
+        <span class="tag">Marketing · Growth</span>
+        <h2>Marketing Performance & Attribution</h2>
+        <p>₹23.2 crore of media spend across three markets: ROAS, funnel leaks and five attribution models, switchable live.</p>
+        <ul><li>Last click over-credits Paid Search (5.5× vs 3.5×)</li><li>Paid Search hit diminishing returns after a 40% budget rise</li></ul>
+        <div class="foot"><span>ROAS · funnel · attribution</span><b>Open →</b></div>
+      </div>
+    </a>
+  </div>
+  <p class="note">All data is synthetic, generated by Python simulations in the repository, with automated tests that check the metrics reconcile. Built with ECharts; colour palette validated for colour-vision deficiency.</p>
+</main>
+</body>
+</html>
