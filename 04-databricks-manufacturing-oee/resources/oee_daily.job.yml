@@ -1,0 +1,26 @@
+resources:
+  jobs:
+    oee_daily:
+      name: oee_daily_${bundle.target}
+      description: Refresh the OEE pipeline, then redeploy the governed OEE metric view.
+      schedule:
+        quartz_cron_expression: "0 30 6 * * ?"   # 06:30 daily, after night shift (C) closes
+        timezone_id: Asia/Kolkata
+        pause_status: UNPAUSED
+      email_notifications:
+        on_failure:
+          - ${var.alert_email}
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: refresh_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.manufacturing_oee.id}
+            full_refresh: false
+
+        - task_key: deploy_metric_view
+          depends_on:
+            - task_key: refresh_pipeline
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../sql/20_metric_view_oee.sql

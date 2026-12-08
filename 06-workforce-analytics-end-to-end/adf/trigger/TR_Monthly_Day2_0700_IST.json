@@ -1,0 +1,38 @@
+{
+  "name": "TR_Monthly_Day2_0700_IST",
+  "properties": {
+    "type": "ScheduleTrigger",
+    "runtimeState": "Started",
+    "description": "HRIS publishes the month-end snapshot on day 1; load it on day 2 at 07:00 IST.",
+    "typeProperties": {
+      "recurrence": {
+        "frequency": "Month",
+        "interval": 1,
+        "startTime": "2026-12-02T07:00:00",
+        "timeZone": "India Standard Time",
+        "schedule": {
+          "monthDays": [
+            2
+          ],
+          "hours": [
+            7
+          ],
+          "minutes": [
+            0
+          ]
+        }
+      }
+    },
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "PL_HR_Monthly",
+          "type": "PipelineReference"
+        },
+        "parameters": {
+          "snapshot_date": "@formatDateTime(adddays(startOfMonth(trigger().scheduledTime), -1), 'yyyy-MM-dd')"
+        }
+      }
+    ]
+  }
+}

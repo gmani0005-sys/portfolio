@@ -1,0 +1,44 @@
+# Declarative Automation Bundle: deploys the OEE pipeline, the daily job and the metric view.
+#   databricks bundle validate --strict -t dev
+#   databricks bundle deploy -t dev
+#   databricks bundle run oee_daily -t dev
+bundle:
+  name: manufacturing_oee
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for all OEE data
+    default: manufacturing
+  schema:
+    description: Schema the pipeline publishes to
+    default: oee
+  warehouse_id:
+    description: SQL warehouse used to deploy the metric view
+  alert_email:
+    description: Who is notified when the daily job fails
+    default: data-platform-oncall@example.com
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://<your-workspace>.cloud.databricks.com
+    variables:
+      schema: oee_dev
+
+  prod:
+    mode: production
+    workspace:
+      host: https://<your-workspace>.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      schema: oee
+    permissions:
+      - level: CAN_MANAGE
+        group_name: data-platform-admins
+      - level: CAN_VIEW
+        group_name: manufacturing-analysts

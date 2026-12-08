@@ -1,0 +1,636 @@
+employee_id,full_name,gender,department,job_level,location,hire_date,employment_status,termination_date,termination_type,termination_reason,snapshot_date
+E00001,Employee 00001,F,Sales,L1,Bengaluru,2020-05-23,Active,,,,2025-12-31
+E00003,Employee 00003,M,Sales,L3,Bengaluru,2017-12-04,Active,,,,2025-12-31
+E00005,Employee 00005,F,Engineering,L4,Hyderabad,2018-07-25,Active,,,,2025-12-31
+E00005,Employee 00005,F,Engineering,L4,Hyderabad,2018-07-25,Active,,,,2025-12-31
+E00006,Employee 00006,F,Engineering,L2,Pune,2024-06-11,Active,,,,2025-12-31
+E00007,Employee 00007,F,Engineering,L2,Chennai,2018-12-06,Active,,,,2025-12-31
+E00008,Employee 00008,F,Engineering,L3,Hyderabad,2020-11-29,Active,,,,2025-12-31
+E00009,Employee 00009,F,Finance,L4,Bengaluru,2018-03-31,Active,,,,2025-12-31
+E00010,Employee 00010,F,Engineering,L3,Hyderabad,2024-07-04,Active,,,,2025-12-31
+E00011,Employee 00011,F,Finance,L1,Chennai,2024-01-05,Active,,,,2025-12-31
+E00012,Employee 00012,M,Engineering,L1,Chennai,2020-08-25,Active,,,,2025-12-31
+E00013,Employee 00013,M,Engineering,L2,Bengaluru,2017-09-27,Active,,,,2025-12-31
+E00014,Employee 00014,M,HR,L4,Bengaluru,2020-12-14,Active,,,,2025-12-31
+E00015,Employee 00015,F,Operations,L2,Hyderabad,2016-11-12,Active,,,,2025-12-31
+E00016,Employee 00016,F,Engineering,L1,Bengaluru,2023-07-12,Active,,,,2025-12-31
+E00017,Employee 00017,F,HR,L4,Pune,2020-04-29,Active,,,,2025-12-31
+E00018,Employee 00018,M,Customer Success,L3,Pune,2019-04-29,Active,,,,2025-12-31
+E00019,Employee 00019,M,Operations,L2,Chennai,2022-11-02,Active,,,,2025-12-31
+E00020,Employee 00020,M,Engineering,L2,Hyderabad,2021-02-19,Active,,,,2025-12-31
+E00021,Employee 00021,M,Sales,L2,Bengaluru,2020-08-05,Active,,,,2025-12-31
+E00022,Employee 00022,M,Finance,L3,Bengaluru,2024-07-02,Active,,,,2025-12-31
+E00023,Employee 00023,F,Customer Success,L4,Pune,2021-06-06,Active,,,,2025-12-31
+E00024,Employee 00024,M,Finance,L1,Bengaluru,2023-09-26,Active,,,,2025-12-31
+E00025,Employee 00025,F,Engineering,L4,Hyderabad,2020-08-14,Terminated,2025-12-07,Voluntary,Relocation,2025-12-31
+E00026,Employee 00026,M,Engineering,L4,Pune,2022-01-18,Active,,,,2025-12-31
+E00027,Employee 00027,M,Sales,L2,Pune,2019-07-28,Active,,,,2025-12-31
+E00028,Employee 00028,F,HR,L1,Hyderabad,2020-05-01,Active,,,,2025-12-31
+E00029,Employee 00029,F,Sales,L1,Pune,2022-09-28,Active,,,,2025-12-31
+E00030,Employee 00030,F,Engineering,L4,Bengaluru,2017-02-18,Active,,,,2025-12-31
+E00031,Employee 00031,M,Operations,L3,Bengaluru,2017-09-29,Active,,,,2025-12-31
+E00032,Employee 00032,M,Customer Success,L3,Chennai,2020-05-05,Active,,,,2025-12-31
+E00033,Employee 00033,F,Sales,L2,Pune,2023-08-30,Active,,,,2025-12-31
+E00034,Employee 00034,F,HR,L2,Hyderabad,2017-05-20,Active,,,,2025-12-31
+E00035,Employee 00035,M,Engineering,L2,Pune,2022-08-15,Active,,,,2025-12-31
+E00036,Employee 00036,F,Operations,L5,Chennai,2022-09-04,Active,,,,2025-12-31
+E00037,Employee 00037,F,Engineering,L3,Pune,2018-05-31,Active,,,,2025-12-31
+E00038,Employee 00038,M,Operations,L1,Chennai,2018-09-03,Active,,,,2025-12-31
+E00039,Employee 00039,F,Operations,L1,Pune,2020-06-30,Active,,,,2025-12-31
+E00040,Employee 00040,M,Sales,L5,Hyderabad,2023-06-25,Active,,,,2025-12-31
+E00041,Employee 00041,F,Operations,L2,Bengaluru,2020-03-26,Active,,,,2025-12-31
+E00042,Employee 00042,M,Sales,L1,Hyderabad,2021-11-08,Active,,,,2025-12-31
+E00043,Employee 00043,M,Finance,L3,Chennai,2018-07-01,Active,,,,2025-12-31
+E00044,Employee 00044,M,Engineering,L2,Chennai,2018-12-17,Active,,,,2025-12-31
+E00045,Employee 00045,F,Customer Success,L1,Chennai,2021-03-23,Active,,,,2025-12-31
+E00046,Employee 00046,M,Operations,L2,Pune,2018-07-14,Active,,,,2025-12-31
+E00047,Employee 00047,F,Engineering,L3,Chennai,2020-04-12,Active,,,,2025-12-31
+E00047,Employee 00047,F,Engineering,L3,Chennai,2020-04-12,Active,,,,2025-12-31
+E00048,Employee 00048,M,Engineering,L2,Pune,2020-06-19,Active,,,,2025-12-31
+E00050,Employee 00050,F,Customer Success,L2,Pune,2022-05-07,Active,,,,2025-12-31
+E00051,Employee 00051,F,Operations,L2,Bengaluru,2021-10-31,Active,,,,2025-12-31
+E00052,Employee 00052,M,Engineering,L3,Chennai,2018-08-27,Active,,,,2025-12-31
+E00053,Employee 00053,F,Engineering,L3,Bengaluru,2017-04-27,Active,,,,2025-12-31
+E00054,Employee 00054,M,Engineering,L1,Bengaluru,2018-10-22,Active,,,,2025-12-31
+E00055,Employee 00055,F,Operations,L1,Chennai,2018-01-10,Active,,,,2025-12-31
+E00056,Employee 00056,M,Customer Success,L1,Bengaluru,2021-01-30,Active,,,,2025-12-31
+E00057,Employee 00057,F,Operations,L1,Chennai,2023-09-04,Active,,,,2025-12-31
+E00058,Employee 00058,F,Operations,L4,Bengaluru,2022-04-13,Terminated,2025-12-11,Voluntary,Higher Studies,2025-12-31
+E00059,Employee 00059,M,Customer Success,L1,Chennai,2023-01-21,Active,,,,2025-12-31
+E00062,Employee 00062,F,Customer Success,L3,Pune,2020-02-16,Active,,,,2025-12-31
+E00063,Employee 00063,F,Operations,L2,Pune,2021-03-03,Active,,,,2025-12-31
+E00064,Employee 00064,F,Engineering,L3,Chennai,2018-01-29,Active,,,,2025-12-31
+E00065,Employee 00065,M,Operations,L3,Bengaluru,2021-09-07,Active,,,,2025-12-31
+E00067,Employee 00067,F,Customer Success,L2,Chennai,2023-01-31,Active,,,,2025-12-31
+E00070,Employee 00070,M,Sales,L1,Bengaluru,2019-04-13,Active,,,,2025-12-31
+E00071,Employee 00071,M,Sales,L4,Chennai,2021-02-03,Active,,,,2025-12-31
+E00072,Employee 00072,F,Sales,L3,Hyderabad,2020-10-11,Active,,,,2025-12-31
+E00073,Employee 00073,F,Operations,L2,Bengaluru,2022-08-02,Active,,,,2025-12-31
+E00075,Employee 00075,F,Operations,L1,Bengaluru,2023-01-15,Active,,,,2025-12-31
+E00076,Employee 00076,M,Operations,L2,Chennai,2017-03-20,Active,,,,2025-12-31
+E00077,Employee 00077,M,Engineering,L2,Chennai,2022-03-19,Active,,,,2025-12-31
+E00078,Employee 00078,F,Engineering,L2,Pune,2017-11-18,Active,,,,2025-12-31
+E00079,Employee 00079,M,Finance,L1,Pune,2022-10-18,Active,,,,2025-12-31
+E00080,Employee 00080,M,Operations,L1,Pune,2024-10-22,Active,,,,2025-12-31
+E00081,Employee 00081,M,Engineering,L1,Pune,2023-08-23,Active,,,,2025-12-31
+E00082,Employee 00082,M,Engineering,L1,Chennai,2018-12-20,Active,,,,2025-12-31
+E00083,Employee 00083,F,Engineering,L3,Hyderabad,2020-12-10,Active,,,,2025-12-31
+E00085,Employee 00085,F,Engineering,L1,Bengaluru,2018-11-20,Active,,,,2025-12-31
+E00086,Employee 00086,M,Engineering,L3,Chennai,2022-07-19,Active,,,,2025-12-31
+E00087,Employee 00087,F,Engineering,L3,Chennai,2017-09-09,Active,,,,2025-12-31
+E00090,Employee 00090,F,Engineering,L1,Chennai,2023-08-13,Active,,,,2025-12-31
+E00091,Employee 00091,F,Engineering,L1,Pune,2022-06-17,Active,,,,2025-12-31
+E00092,Employee 00092,F,Operations,L2,Hyderabad,2017-12-14,Active,,,,2025-12-31
+E00093,Employee 00093,M,Engineering,L1,Hyderabad,2019-01-25,Active,,,,2025-12-31
+E00095,Employee 00095,M,Customer Success,L2,Bengaluru,2020-02-23,Active,,,,2025-12-31
+E00096,Employee 00096,F,Operations,L4,Hyderabad,2018-02-20,Active,,,,2025-12-31
+E00097,Employee 00097,M,Engineering,L2,Hyderabad,2022-08-02,Active,,,,2025-12-31
+E00098,Employee 00098,F,HR,L3,Chennai,2021-02-15,Active,,,,2025-12-31
+E00099,Employee 00099,F,Engineering,L4,Bengaluru,2018-08-10,Active,,,,2025-12-31
+E00100,Employee 00100,F,Finance,L1,Pune,2020-03-04,Active,,,,2025-12-31
+E00101,Employee 00101,F,Engineering,L1,Hyderabad,2022-06-23,Active,,,,2025-12-31
+E00103,Employee 00103,F,Operations,L2,Bengaluru,2022-12-08,Active,,,,2025-12-31
+E00104,Employee 00104,F,Sales,L2,Pune,2020-03-24,Active,,,,2025-12-31
+E00107,Employee 00107,M,Finance,L1,Pune,2023-06-25,Active,,,,2025-12-31
+E00108,Employee 00108,M,Engineering,L2,Hyderabad,2019-11-25,Active,,,,2025-12-31
+E00109,Employee 00109,M,Engineering,L2,Bengaluru,2021-09-29,Active,,,,2025-12-31
+E00110,Employee 00110,F,Sales,L1,Hyderabad,2018-01-15,Active,,,,2025-12-31
+E00111,Employee 00111,M,Operations,L3,Hyderabad,2023-04-20,Active,,,,2025-12-31
+E00112,Employee 00112,F,Customer Success,L2,Hyderabad,2018-05-30,Active,,,,2025-12-31
+E00113,Employee 00113,F,Engineering,L1,Chennai,2019-10-15,Active,,,,2025-12-31
+E00114,Employee 00114,F,Engineering,L1,Pune,2022-03-19,Active,,,,2025-12-31
+E00115,Employee 00115,F,Engineering,L1,Chennai,2016-12-24,Active,,,,2025-12-31
+E00116,Employee 00116,F,Engineering,L1,Pune,2021-04-17,Active,,,,2025-12-31
+E00118,Employee 00118,F,Engineering,L3,Bengaluru,2022-06-23,Active,,,,2025-12-31
+E00119,Employee 00119,M,Customer Success,L3,Bengaluru,2022-08-01,Active,,,,2025-12-31
+E00120,Employee 00120,F,Engineering,L4,Pune,2018-02-25,Active,,,,2025-12-31
+E00121,Employee 00121,M,Engineering,L1,Hyderabad,2024-09-09,Active,,,,2025-12-31
+E00122,Employee 00122,M,Engineering,L5,Pune,2024-05-29,Active,,,,2025-12-31
+E00123,Employee 00123,M,Engineering,L3,Chennai,2020-11-07,Active,,,,2025-12-31
+E00124,Employee 00124,M,Engineering,L2,Bengaluru,2018-10-06,Active,,,,2025-12-31
+E00125,Employee 00125,F,Engineering,L2,Hyderabad,2024-06-21,Active,,,,2025-12-31
+E00127,Employee 00127,F,Engineering,L5,Pune,2022-01-07,Active,,,,2025-12-31
+E00128,Employee 00128,F,Sales,L4,Pune,2023-05-31,Active,,,,2025-12-31
+E00129,Employee 00129,F,Engineering,L3,Pune,2020-07-17,Active,,,,2025-12-31
+E00130,Employee 00130,F,Sales,L1,Bengaluru,2021-10-28,Active,,,,2025-12-31
+E00132,Employee 00132,F,Engineering,L2,Hyderabad,2023-04-29,Active,,,,2025-12-31
+E00133,Employee 00133,M,Engineering,L1,Hyderabad,2020-08-13,Active,,,,2025-12-31
+E00136,Employee 00136,F,Operations,L5,Pune,2020-12-09,Active,,,,2025-12-31
+E00137,Employee 00137,F,HR,L1,Bengaluru,2018-12-01,Active,,,,2025-12-31
+E00138,Employee 00138,F,Operations,L2,Hyderabad,2016-10-19,Active,,,,2025-12-31
+E00140,Employee 00140,M,Engineering,L1,Bengaluru,2018-02-11,Active,,,,2025-12-31
+E00141,Employee 00141,F,Sales,L3,Chennai,2018-10-06,Active,,,,2025-12-31
+E00143,Employee 00143,M,Finance,L5,Pune,2020-10-03,Active,,,,2025-12-31
+E00144,Employee 00144,F,Engineering,L3,Chennai,2018-06-27,Active,,,,2025-12-31
+E00145,Employee 00145,M,Operations,L2,Bengaluru,2021-03-23,Active,,,,2025-12-31
+E00146,Employee 00146,M,Sales,L1,Pune,2017-06-13,Active,,,,2025-12-31
+E00147,Employee 00147,M,Customer Success,L3,Pune,2019-07-22,Active,,,,2025-12-31
+E00148,Employee 00148,F,Engineering,L2,Chennai,2018-02-15,Active,,,,2025-12-31
+E00149,Employee 00149,F,Engineering,L5,Chennai,2017-01-17,Active,,,,2025-12-31
+E00150,Employee 00150,F,Sales,L2,Pune,2023-02-19,Active,,,,2025-12-31
+E00151,Employee 00151,F,Sales,L5,Pune,2020-07-05,Active,,,,2025-12-31
+E00152,Employee 00152,M,Engineering,L2,Hyderabad,2023-01-23,Active,,,,2025-12-31
+E00153,Employee 00153,F,Engineering,L1,Bengaluru,2017-11-10,Active,,,,2025-12-31
+E00154,Employee 00154,M,Operations,L2,Bengaluru,2017-03-05,Active,,,,2025-12-31
+E00155,Employee 00155,F,Engineering,L3,Hyderabad,2019-09-07,Active,,,,2025-12-31
+E00156,Employee 00156,M,Customer Success,L1,Bengaluru,2021-03-21,Terminated,2025-12-22,Voluntary,Career Change,2025-12-31
+E00158,Employee 00158,F,Engineering,L3,Bengaluru,2020-08-02,Active,,,,2025-12-31
+E00159,Employee 00159,F,Engineering,L4,Chennai,2021-02-04,Active,,,,2025-12-31
+E00161,Employee 00161,F,Engineering,L5,Hyderabad,2020-01-06,Active,,,,2025-12-31
+E00162,Employee 00162,M,Finance,L2,Bengaluru,2018-03-26,Active,,,,2025-12-31
+E00163,Employee 00163,M,Finance,L2,Bengaluru,2017-12-08,Active,,,,2025-12-31
+E00164,Employee 00164,M,HR,L1,Hyderabad,2019-07-02,Active,,,,2025-12-31
+E00165,Employee 00165,M,Operations,L2,Chennai,2018-03-24,Active,,,,2025-12-31
+E00167,Employee 00167,M,Engineering,L5,Pune,2019-06-06,Active,,,,2025-12-31
+E00168,Employee 00168,F,Operations,L4,Chennai,2024-04-01,Active,,,,2025-12-31
+E00169,Employee 00169,F,Sales,L2,Bengaluru,2018-10-12,Active,,,,2025-12-31
+E00170,Employee 00170,M,HR,L1,Chennai,2023-06-03,Active,,,,2025-12-31
+E00171,Employee 00171,F,Customer Success,L1,Bengaluru,2024-06-08,Active,,,,2025-12-31
+E00172,Employee 00172,F,Sales,L1,Pune,2022-07-13,Active,,,,2025-12-31
+E00173,Employee 00173,M,Sales,L2,Pune,2019-08-01,Active,,,,2025-12-31
+E00174,Employee 00174,M,Engineering,L1,Chennai,2022-03-10,Active,,,,2025-12-31
+E00175,Employee 00175,M,Customer Success,L4,Pune,2022-07-12,Active,,,,2025-12-31
+E00176,Employee 00176,M,Engineering,L1,Pune,2020-10-14,Active,,,,2025-12-31
+E00178,Employee 00178,F,Sales,L2,Chennai,2022-01-23,Active,,,,2025-12-31
+E00179,Employee 00179,M,Operations,L3,Chennai,2020-02-28,Active,,,,2025-12-31
+E00180,Employee 00180,M,Sales,L2,Pune,2022-12-17,Active,,,,2025-12-31
+E00181,Employee 00181,M,Finance,L2,Bengaluru,2021-05-02,Active,,,,2025-12-31
+E00182,Employee 00182,F,Engineering,L1,Hyderabad,2017-06-17,Active,,,,2025-12-31
+E00183,Employee 00183,F,Customer Success,L1,Hyderabad,2024-02-11,Active,,,,2025-12-31
+E00184,Employee 00184,F,HR,L1,Bengaluru,2021-04-28,Active,,,,2025-12-31
+E00186,Employee 00186,M,Finance,L1,Bengaluru,2021-02-04,Active,,,,2025-12-31
+E00187,Employee 00187,F,Finance,L3,Bengaluru,2023-01-08,Active,,,,2025-12-31
+E00188,Employee 00188,M,Engineering,L2,Chennai,2024-07-21,Active,,,,2025-12-31
+E00189,Employee 00189,M,Engineering,L2,Bengaluru,2023-05-22,Active,,,,2025-12-31
+E00190,Employee 00190,F,Finance,L1,Hyderabad,2021-05-22,Active,,,,2025-12-31
+E00191,Employee 00191,F,Customer Success,L4,Bengaluru,2023-08-28,Active,,,,2025-12-31
+E00192,Employee 00192,F,Operations,L2,Hyderabad,2024-11-28,Active,,,,2025-12-31
+E00193,Employee 00193,F,Engineering,L2,Hyderabad,2020-11-20,Active,,,,2025-12-31
+E00194,Employee 00194,M,Sales,L5,Bengaluru,2019-03-17,Active,,,,2025-12-31
+E00195,Employee 00195,M,HR,L3,Bengaluru,2019-12-01,Active,,,,2025-12-31
+E00196,Employee 00196,F,HR,L2,Chennai,2021-02-09,Active,,,,2025-12-31
+E00197,Employee 00197,F,Engineering,L1,Hyderabad,2022-12-18,Active,,,,2025-12-31
+E00198,Employee 00198,F,Engineering,L1,Chennai,2024-10-03,Active,,,,2025-12-31
+E00199,Employee 00199,F,Engineering,L1,Pune,2023-07-16,Active,,,,2025-12-31
+E00202,Employee 00202,M,Sales,L3,Pune,2024-01-25,Active,,,,2025-12-31
+E00203,Employee 00203,F,Engineering,L3,Chennai,2018-03-17,Active,,,,2025-12-31
+E00204,Employee 00204,F,Operations,L2,Chennai,2019-02-22,Active,,,,2025-12-31
+E00205,Employee 00205,M,Customer Success,L3,Chennai,2021-11-23,Active,,,,2025-12-31
+E00206,Employee 00206,F,Engineering,L3,Bengaluru,2024-07-17,Active,,,,2025-12-31
+E00207,Employee 00207,M,Engineering,L3,Pune,2022-08-29,Active,,,,2025-12-31
+E00208,Employee 00208,F,Customer Success,L4,Chennai,2024-01-08,Active,,,,2025-12-31
+E00211,Employee 00211,F,Customer Success,L4,Chennai,2022-03-05,Active,,,,2025-12-31
+E00212,Employee 00212,F,Engineering,L4,Bengaluru,2017-09-19,Active,,,,2025-12-31
+E00213,Employee 00213,M,Operations,L4,Pune,2019-01-19,Active,,,,2025-12-31
+E00217,Employee 00217,F,Engineering,L1,Pune,2023-01-13,Active,,,,2025-12-31
+E00219,Employee 00219,M,Operations,L1,Pune,2017-02-03,Active,,,,2025-12-31
+E00220,Employee 00220,F,HR,L1,Pune,2019-10-09,Active,,,,2025-12-31
+E00222,Employee 00222,M,Customer Success,L3,Pune,2024-10-05,Active,,,,2025-12-31
+E00223,Employee 00223,M,Customer Success,L3,Bengaluru,2018-08-17,Active,,,,2025-12-31
+E00224,Employee 00224,F,Sales,L3,Chennai,2018-11-25,Active,,,,2025-12-31
+E00225,Employee 00225,M,Engineering,L2,Hyderabad,2019-07-09,Active,,,,2025-12-31
+E00226,Employee 00226,M,Engineering,L5,Chennai,2018-05-16,Active,,,,2025-12-31
+E00227,Employee 00227,M,Operations,L1,Pune,2019-10-27,Active,,,,2025-12-31
+E00228,Employee 00228,F,Operations,L2,Chennai,2023-10-08,Active,,,,2025-12-31
+E00229,Employee 00229,M,Operations,L4,Bengaluru,2023-02-11,Active,,,,2025-12-31
+E00230,Employee 00230,F,Operations,L1,Hyderabad,2022-05-10,Active,,,,2025-12-31
+E00232,Employee 00232,F,Engineering,L1,Bengaluru,2022-12-11,Active,,,,2025-12-31
+E00233,Employee 00233,F,Sales,L2,Hyderabad,2018-12-12,Active,,,,2025-12-31
+E00234,Employee 00234,F,Customer Success,L4,Pune,2021-07-30,Active,,,,2025-12-31
+E00235,Employee 00235,F,Engineering,L3,Bengaluru,2019-06-13,Active,,,,2025-12-31
+E00236,Employee 00236,F,Engineering,L4,Pune,2019-03-05,Active,,,,2025-12-31
+E00237,Employee 00237,M,Sales,L3,Hyderabad,2018-05-06,Active,,,,2025-12-31
+E00239,Employee 00239,M,Finance,L2,Chennai,2022-02-02,Active,,,,2025-12-31
+E00240,Employee 00240,F,Sales,L2,Hyderabad,2022-07-11,Active,,,,2025-12-31
+E00241,Employee 00241,F,Engineering,L4,Hyderabad,2018-12-18,Active,,,,2025-12-31
+E00242,Employee 00242,M,Customer Success,L2,Bengaluru,2018-04-21,Active,,,,2025-12-31
+E00243,Employee 00243,M,Engineering,L1,Bengaluru,2022-05-26,Active,,,,2025-12-31
+E00244,Employee 00244,M,Sales,L3,Hyderabad,2021-05-30,Active,,,,2025-12-31
+E00245,Employee 00245,M,Customer Success,L2,Bengaluru,2024-07-25,Active,,,,2025-12-31
+E00246,Employee 00246,M,Finance,L1,Pune,2024-10-22,Active,,,,2025-12-31
+E00247,Employee 00247,M,Engineering,L2,Hyderabad,2023-07-21,Active,,,,2025-12-31
+E00248,Employee 00248,F,Operations,L2,Chennai,2017-05-05,Active,,,,2025-12-31
+E00249,Employee 00249,M,Finance,L2,Pune,2019-01-22,Active,,,,2025-12-31
+E00250,Employee 00250,F,Engineering,L3,Bengaluru,2019-09-23,Active,,,,2025-12-31
+E00251,Employee 00251,M,Finance,L1,Bengaluru,2021-09-10,Active,,,,2025-12-31
+E00252,Employee 00252,M,Engineering,L2,Hyderabad,2017-05-23,Active,,,,2025-12-31
+E00253,Employee 00253,F,Engineering,L2,Bengaluru,2024-07-17,Active,,,,2025-12-31
+E00254,Employee 00254,M,Engineering,L1,Hyderabad,2022-06-29,Active,,,,2025-12-31
+E00255,Employee 00255,F,Engineering,L1,Bengaluru,2019-04-25,Active,,,,2025-12-31
+E00256,Employee 00256,F,Engineering,L1,Bengaluru,2020-07-09,Active,,,,2025-12-31
+E00258,Employee 00258,M,Sales,L1,Hyderabad,2022-09-11,Active,,,,2025-12-31
+E00259,Employee 00259,F,Finance,L4,Bengaluru,2017-10-10,Active,,,,2025-12-31
+E00260,Employee 00260,M,Customer Success,L1,Bengaluru,2017-09-06,Active,,,,2025-12-31
+E00262,Employee 00262,M,Finance,L4,Chennai,2016-11-09,Active,,,,2025-12-31
+E00263,Employee 00263,F,Operations,L2,Bengaluru,2021-01-19,Active,,,,2025-12-31
+E00264,Employee 00264,M,Customer Success,L2,Pune,2023-09-16,Active,,,,2025-12-31
+E00265,Employee 00265,M,Finance,L1,Chennai,2017-03-18,Active,,,,2025-12-31
+E00266,Employee 00266,M,Operations,L1,Chennai,2022-03-06,Active,,,,2025-12-31
+E00267,Employee 00267,F,Customer Success,L1,Chennai,2018-01-11,Active,,,,2025-12-31
+E00268,Employee 00268,F,Engineering,L3,Pune,2019-09-27,Active,,,,2025-12-31
+E00269,Employee 00269,M,Engineering,L5,Hyderabad,2017-03-21,Active,,,,2025-12-31
+E00270,Employee 00270,M,Engineering,L3,Pune,2024-02-14,Active,,,,2025-12-31
+E00271,Employee 00271,M,Operations,L4,Hyderabad,2017-09-19,Active,,,,2025-12-31
+E00272,Employee 00272,F,Finance,L1,Chennai,2017-11-12,Active,,,,2025-12-31
+E00273,Employee 00273,M,Finance,L2,Bengaluru,2024-03-02,Active,,,,2025-12-31
+E00275,Employee 00275,M,Sales,L1,Hyderabad,2022-09-15,Active,,,,2025-12-31
+E00277,Employee 00277,F,Engineering,L5,Chennai,2022-03-25,Active,,,,2025-12-31
+E00278,Employee 00278,M,Engineering,L2,Bengaluru,2024-02-17,Active,,,,2025-12-31
+E00279,Employee 00279,M,Engineering,L5,Bengaluru,2022-11-20,Active,,,,2025-12-31
+E00280,Employee 00280,F,Operations,L1,Hyderabad,2024-05-19,Active,,,,2025-12-31
+E00282,Employee 00282,M,Engineering,L4,Bengaluru,2020-03-17,Active,,,,2025-12-31
+E00283,Employee 00283,F,Engineering,L1,Chennai,2023-09-21,Active,,,,2025-12-31
+E00284,Employee 00284,F,Operations,L4,Hyderabad,2024-01-29,Active,,,,2025-12-31
+E00285,Employee 00285,F,Engineering,L3,Bengaluru,2022-11-17,Active,,,,2025-12-31
+E00287,Employee 00287,M,Sales,L2,Pune,2022-08-24,Active,,,,2025-12-31
+E00288,Employee 00288,F,Sales,L3,Bengaluru,2021-01-04,Active,,,,2025-12-31
+E00291,Employee 00291,M,Engineering,L1,Chennai,2022-08-24,Active,,,,2025-12-31
+E00292,Employee 00292,F,HR,L3,Chennai,2021-08-09,Active,,,,2025-12-31
+E00293,Employee 00293,F,Engineering,L5,Hyderabad,2020-06-04,Active,,,,2025-12-31
+E00294,Employee 00294,M,Engineering,L2,Bengaluru,2022-04-29,Active,,,,2025-12-31
+E00295,Employee 00295,M,Engineering,L2,Bengaluru,2024-07-14,Active,,,,2025-12-31
+E00296,Employee 00296,M,Engineering,L3,Pune,2018-04-09,Active,,,,2025-12-31
+E00297,Employee 00297,F,Customer Success,L2,Hyderabad,2018-05-26,Active,,,,2025-12-31
+E00299,Employee 00299,F,Operations,L4,Pune,2023-04-16,Active,,,,2025-12-31
+E00300,Employee 00300,F,Engineering,L2,Pune,2023-03-28,Active,,,,2025-12-31
+E00301,Employee 00301,M,Engineering,L2,Hyderabad,2023-08-20,Active,,,,2025-12-31
+E00302,Employee 00302,M,Engineering,L2,Chennai,2017-11-28,Active,,,,2025-12-31
+E00303,Employee 00303,F,Sales,L1,Chennai,2018-06-30,Active,,,,2025-12-31
+E00305,Employee 00305,M,Customer Success,L2,Chennai,2022-11-07,Active,,,,2025-12-31
+E00306,Employee 00306,M,Engineering,L3,Hyderabad,2020-06-12,Active,,,,2025-12-31
+E00307,Employee 00307,M,Customer Success,L1,Hyderabad,2018-02-01,Active,,,,2025-12-31
+E00308,Employee 00308,F,Engineering,L2,Bengaluru,2021-12-31,Active,,,,2025-12-31
+E00309,Employee 00309,M,Customer Success,L1,Hyderabad,2019-05-24,Active,,,,2025-12-31
+E00310,Employee 00310,F,Sales,L2,Pune,2018-11-22,Active,,,,2025-12-31
+E00311,Employee 00311,F,Engineering,L2,Chennai,2024-06-17,Active,,,,2025-12-31
+E00312,Employee 00312,M,Sales,L3,Hyderabad,2020-02-25,Active,,,,2025-12-31
+E00314,Employee 00314,F,Sales,L3,Hyderabad,2020-02-10,Terminated,2025-12-16,Voluntary,Higher Studies,2025-12-31
+E00315,Employee 00315,F,Finance,L5,Chennai,2024-11-29,Active,,,,2025-12-31
+E00316,Employee 00316,M,Engineering,L2,Pune,2020-07-01,Active,,,,2025-12-31
+E00317,Employee 00317,F,Operations,L2,Pune,2022-06-21,Active,,,,2025-12-31
+E00318,Employee 00318,M,Engineering,L4,Chennai,2018-05-03,Active,,,,2025-12-31
+E00319,Employee 00319,F,HR,L2,Chennai,2021-02-26,Active,,,,2025-12-31
+E00320,Employee 00320,F,Sales,L2,Chennai,2019-11-29,Active,,,,2025-12-31
+E00321,Employee 00321,F,Sales,L3,Hyderabad,2024-04-26,Active,,,,2025-12-31
+E00322,Employee 00322,M,Engineering,L4,Chennai,2020-07-12,Active,,,,2025-12-31
+E00323,Employee 00323,M,Engineering,L3,Chennai,2023-01-11,Active,,,,2025-12-31
+E00324,Employee 00324,F,Finance,L3,Pune,2018-02-13,Active,,,,2025-12-31
+E00325,Employee 00325,F,Operations,L4,Bengaluru,2017-10-16,Active,,,,2025-12-31
+E00329,Employee 00329,M,Operations,L1,Pune,2023-06-24,Active,,,,2025-12-31
+E00330,Employee 00330,F,Sales,L2,Hyderabad,2024-08-15,Active,,,,2025-12-31
+E00331,Employee 00331,F,Engineering,L2,Hyderabad,2020-07-23,Active,,,,2025-12-31
+E00332,Employee 00332,F,Operations,L1,Hyderabad,2019-02-11,Active,,,,2025-12-31
+E00333,Employee 00333,F,Engineering,L3,Bengaluru,2024-11-09,Active,,,,2025-12-31
+E00334,Employee 00334,M,Sales,L4,Hyderabad,2018-03-09,Active,,,,2025-12-31
+E00335,Employee 00335,M,Sales,L1,Chennai,2024-09-16,Active,,,,2025-12-31
+E00336,Employee 00336,F,Operations,L2,Chennai,2023-08-23,Active,,,,2025-12-31
+E00337,Employee 00337,F,Finance,L1,Bengaluru,2021-05-14,Active,,,,2025-12-31
+E00338,Employee 00338,F,Engineering,L2,Bengaluru,2019-10-21,Active,,,,2025-12-31
+E00339,Employee 00339,M,Engineering,L2,Hyderabad,2019-06-25,Active,,,,2025-12-31
+E00340,Employee 00340,F,Operations,L3,Pune,2022-04-03,Active,,,,2025-12-31
+E00341,Employee 00341,M,Operations,L1,Bengaluru,2019-06-07,Active,,,,2025-12-31
+E00343,Employee 00343,F,Engineering,L2,Bengaluru,2020-06-17,Active,,,,2025-12-31
+E00345,Employee 00345,F,Customer Success,L2,Pune,2024-02-19,Active,,,,2025-12-31
+E00346,Employee 00346,F,Engineering,L1,Chennai,2019-10-28,Active,,,,2025-12-31
+E00348,Employee 00348,M,Sales,L1,Chennai,2022-02-13,Active,,,,2025-12-31
+E00349,Employee 00349,F,Engineering,L1,Pune,2023-06-08,Active,,,,2025-12-31
+E00351,Employee 00351,F,Engineering,L2,Chennai,2021-01-25,Active,,,,2025-12-31
+E00353,Employee 00353,M,Engineering,L4,Chennai,2018-07-09,Active,,,,2025-12-31
+E00354,Employee 00354,M,Engineering,L4,Pune,2023-10-23,Active,,,,2025-12-31
+E00355,Employee 00355,M,Operations,L3,Chennai,2024-09-25,Active,,,,2025-12-31
+E00357,Employee 00357,M,Engineering,L1,Bengaluru,2019-10-08,Active,,,,2025-12-31
+E00358,Employee 00358,M,Finance,L2,Bengaluru,2021-06-11,Active,,,,2025-12-31
+E00360,Employee 00360,M,Sales,L2,Bengaluru,2023-01-04,Active,,,,2025-12-31
+E00361,Employee 00361,F,,L4,Pune,2016-10-31,Active,,,,2025-12-31
+E00362,Employee 00362,M,Sales,L1,Pune,2022-03-28,Active,,,,2025-12-31
+E00363,Employee 00363,M,Engineering,L4,Pune,2024-03-05,Active,,,,2025-12-31
+E00365,Employee 00365,F,Sales,L4,Chennai,2022-07-16,Active,,,,2025-12-31
+E00366,Employee 00366,F,Sales,L1,Hyderabad,2021-01-13,Active,,,,2025-12-31
+E00367,Employee 00367,M,Sales,L2,Chennai,2024-10-28,Active,,,,2025-12-31
+E00369,Employee 00369,M,Customer Success,L3,Chennai,2016-12-15,Active,,,,2025-12-31
+E00370,Employee 00370,F,Sales,L2,Chennai,2021-12-23,Active,,,,2025-12-31
+E00371,Employee 00371,F,HR,L2,Chennai,2019-01-07,Active,,,,2025-12-31
+E00372,Employee 00372,M,Engineering,L1,Chennai,2017-05-31,Active,,,,2025-12-31
+E00374,Employee 00374,M,Customer Success,L1,Hyderabad,2023-11-08,Active,,,,2025-12-31
+E00375,Employee 00375,F,Customer Success,L3,Bengaluru,2022-04-06,Active,,,,2025-12-31
+E00377,Employee 00377,M,HR,L5,Hyderabad,2022-12-11,Active,,,,2025-12-31
+E00378,Employee 00378,F,Operations,L2,Chennai,2019-03-31,Active,,,,2025-12-31
+E00379,Employee 00379,F,Customer Success,L4,Bengaluru,2018-07-21,Active,,,,2025-12-31
+E00380,Employee 00380,F,Sales,L2,Pune,2021-01-18,Active,,,,2025-12-31
+E00381,Employee 00381,F,Engineering,L3,Pune,2023-11-28,Active,,,,2025-12-31
+E00383,Employee 00383,F,Engineering,L2,Pune,2023-03-02,Active,,,,2025-12-31
+E00384,Employee 00384,F,Operations,L2,Hyderabad,2022-04-16,Active,,,,2025-12-31
+E00386,Employee 00386,M,HR,L4,Pune,2020-03-31,Active,,,,2025-12-31
+E00387,Employee 00387,F,Engineering,L3,Hyderabad,2018-04-08,Active,,,,2025-12-31
+E00389,Employee 00389,M,Customer Success,L1,Bengaluru,2024-10-28,Active,,,,2025-12-31
+E00390,Employee 00390,M,Engineering,L2,Hyderabad,2017-04-09,Active,,,,2025-12-31
+E00391,Employee 00391,M,HR,L4,Pune,2020-01-09,Active,,,,2025-12-31
+E00393,Employee 00393,F,Sales,L2,Chennai,2018-10-12,Active,,,,2025-12-31
+E00394,Employee 00394,M,Operations,L1,Chennai,2022-12-25,Active,,,,2025-12-31
+E00395,Employee 00395,M,Operations,L3,Hyderabad,2020-04-27,Active,,,,2025-12-31
+E00396,Employee 00396,M,Operations,L1,Bengaluru,2019-01-16,Active,,,,2025-12-31
+E00397,Employee 00397,F,Engineering,L1,Pune,2021-11-18,Active,,,,2025-12-31
+E00398,Employee 00398,F,Engineering,L3,Hyderabad,2021-01-08,Active,,,,2025-12-31
+E00399,Employee 00399,M,HR,L5,Hyderabad,2022-02-28,Active,,,,2025-12-31
+E00400,Employee 00400,F,Customer Success,L2,Chennai,2018-07-07,Active,,,,2025-12-31
+E00401,Employee 00401,M,Customer Success,L1,Bengaluru,2020-04-24,Active,,,,2025-12-31
+E00403,Employee 00403,F,Engineering,L2,Pune,2022-09-12,Active,,,,2025-12-31
+E00405,Employee 00405,F,Sales,L2,Chennai,2023-08-24,Active,,,,2025-12-31
+E00406,Employee 00406,M,Engineering,L2,Pune,2019-05-18,Active,,,,2025-12-31
+E00407,Employee 00407,M,HR,L4,Hyderabad,2019-01-06,Active,,,,2025-12-31
+E00408,Employee 00408,M,Sales,L1,Bengaluru,2020-01-17,Active,,,,2025-12-31
+E00409,Employee 00409,F,Customer Success,L2,Bengaluru,2019-10-01,Active,,,,2025-12-31
+E00410,Employee 00410,M,,L5,Bengaluru,2020-12-17,Active,,,,2025-12-31
+E00411,Employee 00411,M,Engineering,L2,Pune,2021-08-21,Active,,,,2025-12-31
+E00412,Employee 00412,F,Finance,L1,Chennai,2024-07-10,Active,,,,2025-12-31
+E00413,Employee 00413,F,Operations,L3,Chennai,2017-11-18,Active,,,,2025-12-31
+E00414,Employee 00414,M,Sales,L4,Chennai,2022-08-11,Active,,,,2025-12-31
+E00415,Employee 00415,F,Engineering,L3,Bengaluru,2018-08-21,Active,,,,2025-12-31
+E00417,Employee 00417,F,Operations,L2,Pune,2016-11-08,Active,,,,2025-12-31
+E00418,Employee 00418,F,Sales,L3,Bengaluru,2021-03-30,Active,,,,2025-12-31
+E00419,Employee 00419,M,Engineering,L2,Chennai,2018-07-05,Active,,,,2025-12-31
+E00421,Employee 00421,M,Operations,L2,Bengaluru,2019-05-29,Active,,,,2025-12-31
+E00422,Employee 00422,F,HR,L2,Bengaluru,2017-12-22,Active,,,,2025-12-31
+E00423,Employee 00423,F,Operations,L3,Chennai,2024-08-06,Active,,,,2025-12-31
+E00424,Employee 00424,F,Sales,L2,Hyderabad,2023-10-05,Active,,,,2025-12-31
+E00425,Employee 00425,F,HR,L1,Chennai,2017-08-10,Active,,,,2025-12-31
+E00426,Employee 00426,M,Operations,L1,Hyderabad,2019-12-07,Active,,,,2025-12-31
+E00427,Employee 00427,M,Customer Success,L2,Pune,2021-06-27,Active,,,,2025-12-31
+E00428,Employee 00428,M,Operations,L2,Chennai,2017-05-10,Active,,,,2025-12-31
+E00430,Employee 00430,F,Sales,L1,Chennai,2017-01-03,Active,,,,2025-12-31
+E00433,Employee 00433,F,Engineering,L3,Bengaluru,2020-11-28,Active,,,,2025-12-31
+E00434,Employee 00434,F,Engineering,L4,Chennai,2024-10-23,Active,,,,2025-12-31
+E00435,Employee 00435,M,Operations,L3,Pune,2018-02-10,Active,,,,2025-12-31
+E00436,Employee 00436,F,HR,L2,Chennai,2020-11-29,Active,,,,2025-12-31
+E00437,Employee 00437,F,Engineering,L4,Bengaluru,2020-06-12,Active,,,,2025-12-31
+E00438,Employee 00438,F,Engineering,L2,Chennai,2017-03-25,Active,,,,2025-12-31
+E00439,Employee 00439,F,Sales,L3,Chennai,2021-08-27,Active,,,,2025-12-31
+E00440,Employee 00440,M,Engineering,L3,Pune,2017-02-07,Active,,,,2025-12-31
+E00441,Employee 00441,F,Sales,L1,Pune,2022-10-26,Active,,,,2025-12-31
+E00442,Employee 00442,M,Sales,L3,Hyderabad,2017-05-09,Active,,,,2025-12-31
+E00443,Employee 00443,F,Operations,L3,Chennai,2023-02-15,Active,,,,2025-12-31
+E00444,Employee 00444,F,Operations,L4,Chennai,2016-12-01,Active,,,,2025-12-31
+E00445,Employee 00445,M,Customer Success,L1,Pune,2024-06-21,Active,,,,2025-12-31
+E00446,Employee 00446,M,Engineering,L1,Chennai,2024-05-10,Active,,,,2025-12-31
+E00447,Employee 00447,F,Engineering,L4,Chennai,2020-01-14,Active,,,,2025-12-31
+E00448,Employee 00448,F,Finance,L1,Pune,2019-12-31,Active,,,,2025-12-31
+E00449,Employee 00449,M,Engineering,L3,Hyderabad,2018-06-27,Active,,,,2025-12-31
+E00450,Employee 00450,F,Engineering,L1,Chennai,2022-12-20,Active,,,,2025-12-31
+E00451,Employee 00451,F,Operations,L1,Hyderabad,2020-10-31,Active,,,,2025-12-31
+E00452,Employee 00452,M,Finance,L2,Bengaluru,2019-08-27,Active,,,,2025-12-31
+E00453,Employee 00453,F,Finance,L1,Chennai,2017-04-11,Terminated,2025-12-19,Voluntary,Compensation,2025-12-31
+E00454,Employee 00454,M,Engineering,L3,Pune,2017-04-05,Active,,,,2025-12-31
+E00455,Employee 00455,F,Engineering,L1,Hyderabad,2018-07-11,Active,,,,2025-12-31
+E00456,Employee 00456,M,Customer Success,L3,Bengaluru,2018-01-25,Active,,,,2025-12-31
+E00457,Employee 00457,F,Engineering,L1,Hyderabad,2021-08-27,Active,,,,2025-12-31
+E00458,Employee 00458,F,Engineering,L1,Bengaluru,2017-07-08,Active,,,,2025-12-31
+E00460,Employee 00460,M,Engineering,L3,Bengaluru,2023-04-24,Active,,,,2025-12-31
+E00461,Employee 00461,F,Engineering,L1,Pune,2019-11-04,Active,,,,2025-12-31
+E00462,Employee 00462,F,Operations,L4,Pune,2022-11-18,Active,,,,2025-12-31
+E00463,Employee 00463,M,Operations,L3,Pune,2017-07-20,Active,,,,2025-12-31
+E00464,Employee 00464,M,Engineering,L5,Hyderabad,2017-03-17,Active,,,,2025-12-31
+E00466,Employee 00466,M,Customer Success,L2,Hyderabad,2019-12-23,Active,,,,2025-12-31
+E00467,Employee 00467,M,Engineering,L2,Bengaluru,2023-06-26,Active,,,,2025-12-31
+E00468,Employee 00468,F,Sales,L1,Chennai,2022-02-17,Active,,,,2025-12-31
+E00469,Employee 00469,M,HR,L3,Chennai,2018-01-15,Active,,,,2025-12-31
+E00470,Employee 00470,M,Engineering,L3,Chennai,2017-10-18,Active,,,,2025-12-31
+E00471,Employee 00471,M,Sales,L1,Chennai,2017-02-20,Active,,,,2025-12-31
+E00472,Employee 00472,M,Engineering,L1,Pune,2019-02-24,Active,,,,2025-12-31
+E00473,Employee 00473,F,Operations,L1,Hyderabad,2019-04-14,Active,,,,2025-12-31
+E00474,Employee 00474,M,Customer Success,L2,Hyderabad,2021-05-23,Active,,,,2025-12-31
+E00475,Employee 00475,F,Operations,L1,Pune,2024-09-17,Active,,,,2025-12-31
+E00476,Employee 00476,M,Engineering,L1,Chennai,2024-03-16,Active,,,,2025-12-31
+E00477,Employee 00477,M,Operations,L1,Chennai,2018-10-26,Active,,,,2025-12-31
+E00478,Employee 00478,M,Sales,L5,Hyderabad,2017-09-01,Active,,,,2025-12-31
+E00479,Employee 00479,M,Sales,L1,Bengaluru,2024-10-14,Active,,,,2025-12-31
+E00481,Employee 00481,M,Engineering,L1,Bengaluru,2023-08-04,Active,,,,2025-12-31
+E00482,Employee 00482,F,Operations,L2,Bengaluru,2021-12-17,Active,,,,2025-12-31
+E00483,Employee 00483,M,Operations,L4,Hyderabad,2022-08-27,Active,,,,2025-12-31
+E00484,Employee 00484,M,Finance,L4,Chennai,2019-07-20,Active,,,,2025-12-31
+E00485,Employee 00485,M,Finance,L2,Chennai,2019-07-21,Active,,,,2025-12-31
+E00487,Employee 00487,M,Operations,L1,Chennai,2017-03-26,Active,,,,2025-12-31
+E00488,Employee 00488,F,Sales,L4,Pune,2022-01-30,Active,,,,2025-12-31
+E00489,Employee 00489,M,Customer Success,L2,Pune,2022-07-02,Active,,,,2025-12-31
+E00491,Employee 00491,M,Engineering,L3,Hyderabad,2021-09-26,Active,,,,2025-12-31
+E00493,Employee 00493,M,Engineering,L1,Hyderabad,2020-08-09,Active,,,,2025-12-31
+E00495,Employee 00495,M,HR,L1,Pune,2021-07-10,Active,,,,2025-12-31
+E00496,Employee 00496,F,Engineering,L1,Chennai,2023-07-25,Active,,,,2025-12-31
+E00497,Employee 00497,M,Sales,L3,Hyderabad,2018-05-06,Active,,,,2025-12-31
+E00498,Employee 00498,M,Operations,L2,Bengaluru,2021-10-19,Active,,,,2025-12-31
+E00499,Employee 00499,F,HR,L3,Hyderabad,2017-01-13,Active,,,,2025-12-31
+E00500,Employee 00500,F,Engineering,L4,Bengaluru,2023-07-05,Active,,,,2025-12-31
+E00501,Employee 00501,M,Sales,L3,Hyderabad,2017-09-13,Active,,,,2025-12-31
+E00502,Employee 00502,F,HR,L4,Pune,2018-06-20,Active,,,,2025-12-31
+E00504,Employee 00504,F,Engineering,L2,Pune,2020-03-09,Active,,,,2025-12-31
+E00505,Employee 00505,F,Finance,L3,Chennai,2023-11-23,Active,,,,2025-12-31
+E00506,Employee 00506,F,HR,L2,Hyderabad,2017-11-13,Active,,,,2025-12-31
+E00508,Employee 00508,F,Customer Success,L1,Pune,2016-10-29,Active,,,,2025-12-31
+E00510,Employee 00510,M,Customer Success,L2,Hyderabad,2017-12-29,Active,,,,2025-12-31
+E00511,Employee 00511,F,Customer Success,L1,Hyderabad,2018-01-22,Active,,,,2025-12-31
+E00513,Employee 00513,M,HR,L3,Chennai,2024-05-07,Active,,,,2025-12-31
+E00515,Employee 00515,M,Engineering,L3,Pune,2018-09-21,Active,,,,2025-12-31
+E00516,Employee 00516,F,Engineering,L1,Bengaluru,2022-08-17,Active,,,,2025-12-31
+E00517,Employee 00517,M,Engineering,L2,Pune,2024-11-24,Active,,,,2025-12-31
+E00518,Employee 00518,F,Engineering,L2,Pune,2023-07-23,Active,,,,2025-12-31
+E00519,Employee 00519,F,Operations,L2,Pune,2021-03-06,Active,,,,2025-12-31
+E00522,Employee 00522,F,Sales,L1,Pune,2019-03-15,Active,,,,2025-12-31
+E00524,Employee 00524,F,Customer Success,L3,Chennai,2020-08-11,Active,,,,2025-12-31
+E00526,Employee 00526,M,Engineering,L1,Bengaluru,2023-12-17,Active,,,,2025-12-31
+E00527,Employee 00527,M,Operations,L3,Bengaluru,2024-02-03,Active,,,,2025-12-31
+E00528,Employee 00528,M,Operations,L3,Chennai,2017-03-18,Active,,,,2025-12-31
+E00531,Employee 00531,F,Sales,L3,Chennai,2020-07-14,Active,,,,2025-12-31
+E00532,Employee 00532,M,Operations,L2,Chennai,2017-09-18,Active,,,,2025-12-31
+E00534,Employee 00534,F,Engineering,L3,Hyderabad,2022-12-28,Active,,,,2025-12-31
+E00535,Employee 00535,M,Customer Success,L1,Pune,2019-02-09,Active,,,,2025-12-31
+E00537,Employee 00537,F,Sales,L2,Hyderabad,2021-05-21,Active,,,,2025-12-31
+E00538,Employee 00538,F,Engineering,L1,Hyderabad,2023-08-30,Active,,,,2025-12-31
+E00539,Employee 00539,M,Engineering,L3,Chennai,2019-11-12,Active,,,,2025-12-31
+E00540,Employee 00540,F,Operations,L2,Pune,2022-05-09,Active,,,,2025-12-31
+E00541,Employee 00541,F,Sales,L1,Hyderabad,2019-12-28,Active,,,,2025-12-31
+E00543,Employee 00543,F,Sales,L1,Hyderabad,2022-05-17,Active,,,,2025-12-31
+E00544,Employee 00544,F,HR,L2,Bengaluru,2020-01-27,Active,,,,2025-12-31
+E00545,Employee 00545,M,Engineering,L1,Hyderabad,2017-07-29,Active,,,,2025-12-31
+E00546,Employee 00546,M,Engineering,L1,Chennai,2016-11-12,Active,,,,2025-12-31
+E00547,Employee 00547,M,Operations,L2,Hyderabad,2022-09-04,Active,,,,2025-12-31
+E00549,Employee 00549,M,Sales,L1,Bengaluru,2024-05-20,Active,,,,2025-12-31
+E00550,Employee 00550,F,HR,L3,Pune,2019-01-11,Active,,,,2025-12-31
+E00551,Employee 00551,F,Finance,L2,Hyderabad,2018-07-18,Active,,,,2025-12-31
+E00552,Employee 00552,M,Engineering,L3,Chennai,2022-07-08,Active,,,,2025-12-31
+E00553,Employee 00553,F,Operations,L1,Hyderabad,2021-07-28,Active,,,,2025-12-31
+E00554,Employee 00554,F,Operations,L1,Chennai,2020-10-19,Active,,,,2025-12-31
+E00555,Employee 00555,F,Operations,L1,Bengaluru,2020-03-07,Active,,,,2025-12-31
+E00556,Employee 00556,M,Operations,L2,Bengaluru,2024-09-20,Active,,,,2025-12-31
+E00557,Employee 00557,F,Customer Success,L2,Hyderabad,2022-03-29,Active,,,,2025-12-31
+E00559,Employee 00559,F,Engineering,L2,Chennai,2022-07-08,Active,,,,2025-12-31
+E00560,Employee 00560,F,Engineering,L2,Hyderabad,2021-03-31,Active,,,,2025-12-31
+E00561,Employee 00561,M,Operations,L1,Pune,2019-08-24,Active,,,,2025-12-31
+E00562,Employee 00562,M,Engineering,L2,Pune,2023-09-03,Active,,,,2025-12-31
+E00563,Employee 00563,F,Sales,L2,Bengaluru,2020-12-31,Active,,,,2025-12-31
+E00564,Employee 00564,F,Engineering,L3,Pune,2017-01-14,Active,,,,2025-12-31
+E00565,Employee 00565,F,Engineering,L3,Pune,2018-08-20,Active,,,,2025-12-31
+E00566,Employee 00566,M,Operations,L2,Chennai,2020-01-28,Active,,,,2025-12-31
+E00567,Employee 00567,F,Operations,L5,Hyderabad,2019-02-27,Active,,,,2025-12-31
+E00568,Employee 00568,F,Customer Success,L2,Bengaluru,2022-10-27,Active,,,,2025-12-31
+E00569,Employee 00569,M,Engineering,L3,Hyderabad,2019-05-22,Active,,,,2025-12-31
+E00570,Employee 00570,F,Operations,L2,Chennai,2021-11-26,Active,,,,2025-12-31
+E00571,Employee 00571,F,Operations,L1,Bengaluru,2018-05-25,Active,,,,2025-12-31
+E00572,Employee 00572,F,Engineering,L3,Bengaluru,2016-11-14,Active,,,,2025-12-31
+E00573,Employee 00573,M,HR,L1,Bengaluru,2021-05-30,Active,,,,2025-12-31
+E00574,Employee 00574,M,Sales,L4,Pune,2017-12-31,Active,,,,2025-12-31
+E00576,Employee 00576,F,Operations,L1,Hyderabad,2023-11-17,Active,,,,2025-12-31
+E00577,Employee 00577,M,Engineering,L2,Pune,2024-04-30,Active,,,,2025-12-31
+E00578,Employee 00578,F,Engineering,L2,Bengaluru,2021-06-17,Active,,,,2025-12-31
+E00580,Employee 00580,M,Sales,L3,Pune,2018-07-30,Active,,,,2025-12-31
+E00581,Employee 00581,M,Operations,L2,Bengaluru,2021-01-21,Active,,,,2025-12-31
+E00582,Employee 00582,M,Engineering,L2,Pune,2017-11-28,Active,,,,2025-12-31
+E00583,Employee 00583,M,Engineering,L1,Chennai,2021-12-13,Active,,,,2025-12-31
+E00584,Employee 00584,M,Finance,L2,Pune,2019-08-07,Active,,,,2025-12-31
+E00585,Employee 00585,F,Engineering,L2,Bengaluru,2021-07-31,Active,,,,2025-12-31
+E00586,Employee 00586,F,HR,L2,Pune,2019-08-28,Active,,,,2025-12-31
+E00587,Employee 00587,F,Sales,L2,Pune,2024-05-07,Active,,,,2025-12-31
+E00588,Employee 00588,M,Engineering,L1,Chennai,2020-08-15,Active,,,,2025-12-31
+E00589,Employee 00589,M,Finance,L4,Chennai,2019-01-17,Active,,,,2025-12-31
+E00590,Employee 00590,M,Engineering,L2,Hyderabad,2023-08-31,Active,,,,2025-12-31
+E00591,Employee 00591,F,Engineering,L2,Hyderabad,2020-04-28,Active,,,,2025-12-31
+E00592,Employee 00592,M,Sales,L3,Chennai,2018-01-30,Active,,,,2025-12-31
+E00593,Employee 00593,M,Operations,L2,Bengaluru,2020-08-03,Active,,,,2025-12-31
+E00596,Employee 00596,F,Finance,L2,Chennai,2022-05-13,Active,,,,2025-12-31
+E00597,Employee 00597,F,Customer Success,L3,Pune,2019-01-02,Active,,,,2025-12-31
+E00599,Employee 00599,F,Engineering,L5,Chennai,2021-10-16,Active,,,,2025-12-31
+E00601,Employee 00601,M,Finance,L2,Pune,2025-01-27,Active,,,,2025-12-31
+E00602,Employee 00602,F,Engineering,L2,Chennai,2025-01-28,Active,,,,2025-12-31
+E00603,Employee 00603,M,Operations,L1,Chennai,2025-01-30,Active,,,,2025-12-31
+E00604,Employee 00604,M,Sales,L1,Hyderabad,2025-01-29,Active,,,,2025-12-31
+E00606,Employee 00606,F,Engineering,L4,Hyderabad,2025-01-09,Active,,,,2025-12-31
+E00607,Employee 00607,F,Engineering,L1,Bengaluru,2025-01-24,Active,,,,2025-12-31
+E00608,Employee 00608,M,Customer Success,L1,Pune,2025-01-21,Active,,,,2025-12-31
+E00609,Employee 00609,F,Sales,L1,Chennai,2025-01-21,Active,,,,2025-12-31
+E00610,Employee 00610,M,Engineering,L1,Hyderabad,2025-01-13,Active,,,,2025-12-31
+E00611,Employee 00611,M,Sales,L2,Hyderabad,2025-01-12,Active,,,,2025-12-31
+E00612,Employee 00612,M,Finance,L4,Bengaluru,2025-01-18,Active,,,,2025-12-31
+E00613,Employee 00613,M,HR,L1,Hyderabad,2025-01-18,Active,,,,2025-12-31
+E00614,Employee 00614,M,Engineering,L1,Chennai,2025-01-19,Active,,,,2025-12-31
+E00615,Employee 00615,M,Operations,L2,Chennai,2025-01-09,Active,,,,2025-12-31
+E00616,Employee 00616,M,HR,L1,Chennai,2025-02-10,Active,,,,2025-12-31
+E00617,Employee 00617,F,Engineering,L2,Pune,2025-02-09,Active,,,,2025-12-31
+E00618,Employee 00618,M,Customer Success,L3,Pune,2025-02-28,Active,,,,2025-12-31
+E00619,Employee 00619,F,Customer Success,L2,Bengaluru,2025-02-09,Active,,,,2025-12-31
+E00620,Employee 00620,M,Engineering,L3,Chennai,2025-02-08,Active,,,,2025-12-31
+E00622,Employee 00622,M,Engineering,L1,Hyderabad,2025-02-24,Active,,,,2025-12-31
+E00624,Employee 00624,F,Engineering,L2,Bengaluru,2025-02-15,Active,,,,2025-12-31
+E00625,Employee 00625,M,HR,L1,Bengaluru,2025-03-20,Active,,,,2025-12-31
+E00626,Employee 00626,F,Engineering,L5,Pune,2025-03-20,Active,,,,2025-12-31
+E00627,Employee 00627,F,Engineering,L2,Hyderabad,2025-03-21,Active,,,,2025-12-31
+E00629,Employee 00629,M,Finance,L3,Hyderabad,2025-03-11,Active,,,,2025-12-31
+E00630,Employee 00630,M,Engineering,L1,Bengaluru,2025-03-23,Active,,,,2025-12-31
+E00631,Employee 00631,F,Engineering,L4,Bengaluru,2025-03-13,Active,,,,2025-12-31
+E00632,Employee 00632,F,Engineering,L3,Hyderabad,2025-03-25,Active,,,,2025-12-31
+E00633,Employee 00633,F,Customer Success,L3,Pune,2025-03-25,Active,,,,2025-12-31
+E00634,Employee 00634,F,Engineering,L1,Hyderabad,2025-03-23,Active,,,,2025-12-31
+E00635,Employee 00635,F,Engineering,L4,Bengaluru,2025-03-20,Active,,,,2025-12-31
+E00636,Employee 00636,F,Customer Success,L1,Pune,2025-04-05,Active,,,,2025-12-31
+E00637,Employee 00637,F,HR,L1,Hyderabad,2025-04-07,Active,,,,2025-12-31
+E00638,Employee 00638,F,Finance,L1,Hyderabad,2025-04-20,Active,,,,2025-12-31
+E00639,Employee 00639,M,Sales,L1,Hyderabad,2025-04-24,Active,,,,2025-12-31
+E00640,Employee 00640,F,Engineering,L3,Chennai,2025-04-07,Active,,,,2025-12-31
+E00641,Employee 00641,M,Operations,L2,Hyderabad,2025-04-18,Active,,,,2025-12-31
+E00642,Employee 00642,M,Engineering,L5,Pune,2025-04-12,Active,,,,2025-12-31
+E00644,Employee 00644,M,Engineering,L2,Chennai,2025-04-28,Active,,,,2025-12-31
+E00645,Employee 00645,F,Operations,L3,Hyderabad,2025-04-14,Active,,,,2025-12-31
+E00646,Employee 00646,F,Sales,L3,Pune,2025-04-18,Active,,,,2025-12-31
+E00648,Employee 00648,M,Sales,L1,Chennai,2025-04-09,Active,,,,2025-12-31
+E00649,Employee 00649,F,HR,L2,Hyderabad,2025-05-17,Active,,,,2025-12-31
+E00651,Employee 00651,F,Operations,L3,Pune,2025-05-11,Active,,,,2025-12-31
+E00652,Employee 00652,F,Customer Success,L3,Pune,2025-05-11,Active,,,,2025-12-31
+E00653,Employee 00653,M,Engineering,L3,Bengaluru,2025-05-13,Active,,,,2025-12-31
+E00654,Employee 00654,F,Customer Success,L2,Pune,2025-05-17,Active,,,,2025-12-31
+E00655,Employee 00655,F,Engineering,L3,Chennai,2025-05-29,Active,,,,2025-12-31
+E00656,Employee 00656,F,Customer Success,L3,Hyderabad,2025-05-18,Active,,,,2025-12-31
+E00657,Employee 00657,M,Customer Success,L1,Bengaluru,2025-05-06,Active,,,,2025-12-31
+E00658,Employee 00658,F,Sales,L3,Bengaluru,2025-05-07,Active,,,,2025-12-31
+E00659,Employee 00659,M,Operations,L5,Hyderabad,2025-05-21,Active,,,,2025-12-31
+E00660,Employee 00660,F,Engineering,L4,Bengaluru,2025-05-18,Terminated,2025-12-08,Involuntary,Restructuring,2025-12-31
+E00661,Employee 00661,M,Operations,L1,Bengaluru,2025-05-09,Active,,,,2025-12-31
+E00662,Employee 00662,M,Operations,L2,Pune,2025-05-22,Active,,,,2025-12-31
+E00663,Employee 00663,F,Finance,L2,Chennai,2025-06-17,Active,,,,2025-12-31
+E00666,Employee 00666,F,Engineering,L2,Bengaluru,2025-06-06,Active,,,,2025-12-31
+E00668,Employee 00668,F,Finance,L2,Bengaluru,2025-06-12,Active,,,,2025-12-31
+E00669,Employee 00669,F,Operations,L1,Hyderabad,2025-06-20,Active,,,,2025-12-31
+E00670,Employee 00670,M,Engineering,L4,Pune,2025-06-10,Active,,,,2025-12-31
+E00671,Employee 00671,M,Customer Success,L3,Chennai,2025-06-26,Active,,,,2025-12-31
+E00672,Employee 00672,F,Sales,L1,Bengaluru,2025-06-28,Active,,,,2025-12-31
+E00673,Employee 00673,F,Customer Success,L2,Bengaluru,2025-07-30,Active,,,,2025-12-31
+E00674,Employee 00674,F,Engineering,L1,Pune,2025-07-12,Active,,,,2025-12-31
+E00675,Employee 00675,M,Finance,L4,Hyderabad,2025-07-17,Active,,,,2025-12-31
+E00676,Employee 00676,M,Engineering,L2,Pune,2025-07-30,Active,,,,2025-12-31
+E00677,Employee 00677,M,Operations,L1,Hyderabad,2025-07-08,Active,,,,2025-12-31
+E00678,Employee 00678,F,Engineering,L1,Chennai,2025-07-09,Active,,,,2025-12-31
+E00679,Employee 00679,M,Customer Success,L1,Pune,2025-07-27,Active,,,,2025-12-31
+E00681,Employee 00681,F,Operations,L3,Bengaluru,2025-07-24,Active,,,,2025-12-31
+E00682,Employee 00682,M,Engineering,L1,Hyderabad,2025-07-18,Active,,,,2025-12-31
+E00683,Employee 00683,F,Finance,L1,Bengaluru,2025-07-14,Active,,,,2025-12-31
+E00684,Employee 00684,M,Engineering,L1,Pune,2025-08-15,Active,,,,2025-12-31
+E00685,Employee 00685,M,Engineering,L1,Chennai,2025-08-29,Active,,,,2025-12-31
+E00686,Employee 00686,F,Engineering,L1,Chennai,2025-08-14,Active,,,,2025-12-31
+E00687,Employee 00687,F,Customer Success,L2,Bengaluru,2025-08-23,Active,,,,2025-12-31
+E00688,Employee 00688,F,Engineering,L2,Pune,2025-08-12,Active,,,,2025-12-31
+E00689,Employee 00689,M,Customer Success,L2,Bengaluru,2025-08-24,Active,,,,2025-12-31
+E00690,Employee 00690,M,Sales,L2,Pune,2025-08-26,Active,,,,2025-12-31
+E00691,Employee 00691,M,Operations,L1,Hyderabad,2025-08-30,Active,,,,2025-12-31
+E00692,Employee 00692,M,Engineering,L1,Bengaluru,2025-08-28,Active,,,,2025-12-31
+E00693,Employee 00693,M,HR,L4,Hyderabad,2025-08-25,Active,,,,2025-12-31
+E00694,Employee 00694,F,Customer Success,L2,Chennai,2025-08-08,Active,,,,2025-12-31
+E00695,Employee 00695,M,Sales,L2,Pune,2025-08-19,Active,,,,2025-12-31
+E00696,Employee 00696,F,Sales,L5,Pune,2025-08-14,Active,,,,2025-12-31
+E00697,Employee 00697,M,Sales,L4,Chennai,2025-08-20,Active,,,,2025-12-31
+E00698,Employee 00698,F,Engineering,L1,Chennai,2025-08-22,Active,,,,2025-12-31
+E00699,Employee 00699,M,Operations,L2,Bengaluru,2025-08-30,Active,,,,2025-12-31
+E00700,Employee 00700,F,Operations,L3,Chennai,2025-09-24,Active,,,,2025-12-31
+E00701,Employee 00701,M,Engineering,L1,Pune,2025-09-12,Active,,,,2025-12-31
+E00702,Employee 00702,F,Engineering,L5,Pune,2025-09-22,Active,,,,2025-12-31
+E00703,Employee 00703,M,HR,L3,Chennai,2025-09-06,Active,,,,2025-12-31
+E00704,Employee 00704,F,Finance,L2,Chennai,2025-09-25,Active,,,,2025-12-31
+E00705,Employee 00705,F,HR,L4,Pune,2025-09-22,Active,,,,2025-12-31
+E00706,Employee 00706,M,HR,L4,Pune,2025-09-06,Active,,,,2025-12-31
+E00707,Employee 00707,M,Sales,L1,Pune,2025-09-13,Active,,,,2025-12-31
+E00708,Employee 00708,F,Operations,L4,Pune,2025-09-27,Active,,,,2025-12-31
+E00709,Employee 00709,M,Operations,L1,Chennai,2025-09-15,Active,,,,2025-12-31
+E00710,Employee 00710,M,Engineering,L2,Bengaluru,2025-09-16,Active,,,,2025-12-31
+E00711,Employee 00711,F,Operations,L3,Chennai,2025-09-13,Active,,,,2025-12-31
+E00712,Employee 00712,M,Operations,L1,Pune,2025-10-30,Active,,,,2025-12-31
+E00713,Employee 00713,M,Customer Success,L2,Pune,2025-10-29,Active,,,,2025-12-31
+E00714,Employee 00714,F,Customer Success,L2,Pune,2025-10-08,Active,,,,2025-12-31
+E00715,Employee 00715,F,Engineering,L3,Pune,2025-10-11,Active,,,,2025-12-31
+E00716,Employee 00716,M,Customer Success,L2,Chennai,2025-10-06,Active,,,,2025-12-31
+E00717,Employee 00717,F,Engineering,L2,Chennai,2025-10-06,Active,,,,2025-12-31
+E00718,Employee 00718,M,Sales,L5,Hyderabad,2025-10-28,Active,,,,2025-12-31
+E00719,Employee 00719,F,Engineering,L3,Chennai,2025-10-30,Active,,,,2025-12-31
+E00720,Employee 00720,M,Sales,L1,Hyderabad,2025-10-27,Active,,,,2025-12-31
+E00721,Employee 00721,F,Engineering,L2,Chennai,2025-10-26,Active,,,,2025-12-31
+E00722,Employee 00722,M,Sales,L2,Bengaluru,2025-10-15,Active,,,,2025-12-31
+E00723,Employee 00723,M,Finance,L2,Bengaluru,2025-10-18,Active,,,,2025-12-31
+E00724,Employee 00724,F,Customer Success,L1,Hyderabad,2025-10-11,Active,,,,2025-12-31
+E00725,Employee 00725,F,HR,L2,Bengaluru,2025-10-31,Active,,,,2025-12-31
+E00726,Employee 00726,F,Finance,L2,Pune,2025-10-07,Active,,,,2025-12-31
+E00727,Employee 00727,M,Engineering,L3,Chennai,2025-11-05,Active,,,,2025-12-31
+E00728,Employee 00728,F,Engineering,L2,Pune,2025-11-30,Active,,,,2025-12-31
+E00729,Employee 00729,F,Engineering,L5,Bengaluru,2025-11-12,Active,,,,2025-12-31
+E00730,Employee 00730,M,Operations,L1,Hyderabad,2025-11-07,Active,,,,2025-12-31
+E00731,Employee 00731,F,Engineering,L1,Chennai,2025-11-21,Active,,,,2025-12-31
+E00732,Employee 00732,M,Sales,L3,Bengaluru,2025-11-30,Active,,,,2025-12-31
+E00733,Employee 00733,M,Operations,L1,Pune,2025-11-13,Active,,,,2025-12-31
+E00734,Employee 00734,F,Customer Success,L5,Pune,2025-11-20,Active,,,,2025-12-31
+E00735,Employee 00735,F,Sales,L1,Bengaluru,2025-11-30,Active,,,,2025-12-31
+E00736,Employee 00736,F,Sales,L1,Hyderabad,2025-11-27,Active,,,,2025-12-31
+E00737,Employee 00737,F,Engineering,L2,Chennai,2025-11-13,Terminated,2025-12-19,Voluntary,Career Change,2025-12-31
+E00738,Employee 00738,F,Operations,L2,Pune,2025-11-12,Active,,,,2025-12-31
+E00739,Employee 00739,M,Engineering,L1,Hyderabad,2025-12-11,Active,,,,2025-12-31
+E00740,Employee 00740,M,Engineering,L3,Bengaluru,2025-12-22,Active,,,,2025-12-31
+E00741,Employee 00741,F,HR,L3,Hyderabad,2025-12-08,Active,,,,2025-12-31
+E00742,Employee 00742,M,Customer Success,L3,Bengaluru,2025-12-20,Active,,,,2025-12-31
+E00743,Employee 00743,F,Sales,L3,Bengaluru,2025-12-14,Active,,,,2025-12-31
+E00744,Employee 00744,M,HR,L5,Chennai,2025-12-13,Active,,,,2025-12-31
+E00745,Employee 00745,M,Engineering,L1,Chennai,2025-12-08,Active,,,,2025-12-31
+E00746,Employee 00746,F,Sales,L3,Chennai,2025-12-11,Active,,,,2025-12-31
+E00747,Employee 00747,M,Finance,L3,Bengaluru,2025-12-20,Active,,,,2025-12-31
+E00748,Employee 00748,M,HR,L1,Hyderabad,2025-12-23,Active,,,,2025-12-31

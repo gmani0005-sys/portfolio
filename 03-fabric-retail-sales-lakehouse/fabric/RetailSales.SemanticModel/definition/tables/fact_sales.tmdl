@@ -1,0 +1,179 @@
+table fact_sales
+
+	measure 'Net Sales' = SUM ( fact_sales[net_amount] ) - [Returns Value]
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: Sales
+		description: Net sales after discounts, excluding returned lines
+
+	measure 'Returns Value' = CALCULATE ( SUM ( fact_sales[net_amount] ), fact_sales[is_returned] = TRUE () )
+		formatString: \₹#,0
+		displayFolder: Sales
+		description: Value of returned order lines
+
+	measure 'Return Rate %' = DIVIDE ( [Returns Value], SUM ( fact_sales[net_amount] ) )
+		formatString: 0.0%
+		displayFolder: Sales
+		description: Returned value as a share of gross net sales
+
+	measure 'Orders' = DISTINCTCOUNT ( fact_sales[order_id] )
+		formatString: #,0
+		displayFolder: Sales
+		description: Distinct orders
+
+	measure 'Units Sold' = CALCULATE ( SUM ( fact_sales[quantity] ), fact_sales[is_returned] = FALSE () )
+		formatString: #,0
+		displayFolder: Sales
+		description: Units on non-returned lines
+
+	measure 'Average Order Value' = DIVIDE ( [Net Sales], [Orders] )
+		formatString: \₹#,0
+		displayFolder: Sales
+		description: Net sales per order
+
+	measure 'Gross Margin' = [Net Sales] - CALCULATE ( SUM ( fact_sales[cost_amount] ), fact_sales[is_returned] = FALSE () )
+		formatString: \₹#,0
+		displayFolder: Profitability
+		description: Net sales minus cost of goods sold
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Margin], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: Profitability
+		description: Gross margin as a share of net sales
+
+	measure 'Discount %' = DIVIDE ( SUM ( fact_sales[discount_amount] ), SUM ( fact_sales[gross_amount] ) )
+		formatString: 0.0%
+		displayFolder: Profitability
+		description: Discount given as a share of gross list value
+
+	measure 'Net Sales PY' = CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: \₹#,0
+		displayFolder: Time Intelligence
+		description: Net sales for the same period last year
+
+	measure 'Net Sales YoY %' =
+			VAR Curr = [Net Sales]
+			VAR Prev = [Net Sales PY]
+			RETURN
+			    IF ( NOT ISBLANK ( Prev ), DIVIDE ( Curr - Prev, Prev ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Intelligence
+		description: Year-over-year growth in net sales
+
+	measure 'Net Sales YTD' = TOTALYTD ( [Net Sales], dim_date[date] )
+		formatString: \₹#,0
+		displayFolder: Time Intelligence
+		description: Year-to-date net sales
+
+	measure 'Net Sales Rolling 3M' =
+			CALCULATE (
+			    [Net Sales],
+			    DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH )
+			)
+		formatString: \₹#,0
+		displayFolder: Time Intelligence
+		description: Net sales over the trailing three months
+
+	measure 'Active Customers' = CALCULATE ( DISTINCTCOUNT ( fact_sales[customer_id] ), fact_sales[is_returned] = FALSE () )
+		formatString: #,0
+		displayFolder: Customers
+		description: Customers with at least one non-returned purchase
+
+	measure 'Repeat Customer %' =
+			VAR Buyers =
+			    ADDCOLUMNS (
+			        VALUES ( fact_sales[customer_id] ),
+			        "@orders", CALCULATE ( DISTINCTCOUNT ( fact_sales[order_id] ) )
+			    )
+			RETURN
+			    DIVIDE ( COUNTROWS ( FILTER ( Buyers, [@orders] > 1 ) ), COUNTROWS ( Buyers ) )
+		formatString: 0.0%
+		displayFolder: Customers
+		description: Share of customers with more than one order in the period
+
+	measure 'Product Sales Rank' =
+			IF (
+			    ISINSCOPE ( dim_product[product_name] ),
+			    RANKX ( ALLSELECTED ( dim_product[product_name] ), [Net Sales], , DESC, DENSE )
+			)
+		formatString: 0
+		displayFolder: Ranking
+		description: Rank of a product by net sales within the current selection
+
+	column order_line_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_line_id
+
+	column order_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column customer_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column product_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column store_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column is_returned
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_returned
+
+	column quantity
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column gross_amount
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: gross_amount
+
+	column discount_amount
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: discount_amount
+
+	column net_amount
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: net_amount
+
+	column cost_amount
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: cost_amount
+
+	partition fact_sales = entity
+		mode: directLake
+		source
+			entityName: fact_sales
+			schemaName: dbo
+			expressionSource: DatabaseQuery

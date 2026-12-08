@@ -1,0 +1,10 @@
+machine_id,plant,line,machine_type,ideal_rate_per_min,commissioned_on
+M001,Chennai,Line-A,CNC,12.0,2017-02-01
+M002,Chennai,Line-A,Press,20.0,2019-02-01
+M003,Chennai,Line-A,Packer,30.0,2022-08-01
+M004,Chennai,Line-B,CNC,12.0,2022-07-01
+M005,Chennai,Line-B,Press,20.0,2018-02-01
+M006,Chennai,Line-B,Packer,30.0,2022-01-01
+M007,Pune,Line-C,CNC,12.0,2021-07-01
+M008,Pune,Line-C,Press,20.0,2015-08-01
+M009,Pune,Line-C,Packer,30.0,2019-04-01

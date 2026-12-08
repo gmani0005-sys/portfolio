@@ -1,0 +1,11 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-IN
+
+ref table dim_date
+ref table dim_customer
+ref table dim_product
+ref table dim_store
+ref table fact_sales

@@ -1,0 +1,10 @@
+{
+  "name": "LS_ADLS_FinanceLake",
+  "properties": {
+    "type": "AzureBlobFS",
+    "typeProperties": {
+      "url": "https://stfinancelake.dfs.core.windows.net/"
+    },
+    "description": "Data lake; authenticates with the factory's managed identity"
+  }
+}

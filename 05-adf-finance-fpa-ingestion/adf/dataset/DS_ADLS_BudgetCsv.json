@@ -1,0 +1,31 @@
+{
+  "name": "DS_ADLS_BudgetCsv",
+  "properties": {
+    "type": "DelimitedText",
+    "linkedServiceName": {
+      "referenceName": "LS_ADLS_FinanceLake",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "file_name": {
+        "type": "string"
+      }
+    },
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileSystem": "finance",
+        "folderPath": "inbound/budget",
+        "fileName": {
+          "value": "@dataset().file_name",
+          "type": "Expression"
+        }
+      },
+      "columnDelimiter": ",",
+      "firstRowAsHeader": true,
+      "quoteChar": "\"",
+      "escapeChar": "\\",
+      "encodingName": "UTF-8"
+    }
+  }
+}

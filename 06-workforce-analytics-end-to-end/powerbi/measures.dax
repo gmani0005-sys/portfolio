@@ -1,0 +1,107 @@
+// ============================================================================
+// Workforce Analytics semantic model: DAX measures
+// Model: fact_workforce_monthly (month x department x location x level)
+//        dim_employee (SCD2, current rows used for tenure/demographics)
+//        dim_date (month grain, marked as date table), dim_department, dim_location
+// Headcount is SEMI-ADDITIVE: it sums across departments but NOT across months.
+// ============================================================================
+
+// ---------- Core ----------
+Headcount =
+// Month-end headcount; for a multi-month selection show the LAST month, never the sum
+CALCULATE (
+    SUM ( fact_workforce_monthly[headcount] ),
+    LASTDATE ( dim_date[month_end] )
+)
+
+Hires = SUM ( fact_workforce_monthly[hires] )
+
+Exits = SUM ( fact_workforce_monthly[exits] )
+
+Voluntary Exits = SUM ( fact_workforce_monthly[voluntary_exits] )
+
+Net Headcount Change = [Hires] - [Exits]
+
+// ---------- Attrition (standard trailing-12-month definition) ----------
+Exits 12M =
+CALCULATE (
+    [Exits],
+    DATESINPERIOD ( dim_date[month_end], MAX ( dim_date[month_end] ), -12, MONTH )
+)
+
+Avg Headcount 12M =
+AVERAGEX (
+    DATESINPERIOD ( dim_date[month_end], MAX ( dim_date[month_end] ), -12, MONTH ),
+    CALCULATE ( SUM ( fact_workforce_monthly[headcount] ) )
+)
+
+Attrition Rate 12M =
+VAR MonthsAvailable =
+    COUNTROWS (
+        FILTER (
+            DATESINPERIOD ( dim_date[month_end], MAX ( dim_date[month_end] ), -12, MONTH ),
+            CALCULATE ( SUM ( fact_workforce_monthly[headcount] ) ) > 0
+        )
+    )
+RETURN
+    // Blank until a full 12-month window exists, so early months don't look artificially low
+    IF ( MonthsAvailable = 12, DIVIDE ( [Exits 12M], [Avg Headcount 12M] ) )
+
+Voluntary Attrition Rate 12M =
+VAR VolExits12M =
+    CALCULATE (
+        [Voluntary Exits],
+        DATESINPERIOD ( dim_date[month_end], MAX ( dim_date[month_end] ), -12, MONTH )
+    )
+RETURN
+    IF ( NOT ISBLANK ( [Attrition Rate 12M] ), DIVIDE ( VolExits12M, [Avg Headcount 12M] ) )
+
+Voluntary Share of Exits = DIVIDE ( [Voluntary Exits], [Exits] )
+
+// ---------- Growth ----------
+Headcount PY =
+CALCULATE ( [Headcount], DATEADD ( dim_date[month_end], -12, MONTH ) )
+
+Headcount YoY % =
+VAR Prev = [Headcount PY]
+RETURN
+    IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Headcount] - Prev, Prev ) )
+
+Hire to Exit Ratio = DIVIDE ( [Hires], [Exits] )
+
+// ---------- Tenure & composition (current employees) ----------
+Avg Tenure (Years) =
+VAR AsOf = MAX ( dim_date[month_end] )
+RETURN
+    AVERAGEX (
+        FILTER (
+            dim_employee,
+            dim_employee[valid_from] <= AsOf
+                && dim_employee[valid_to] >= AsOf
+                && dim_employee[employment_status] = "Active"
+        ),
+        DATEDIFF ( dim_employee[hire_date], AsOf, DAY ) / 365.25
+    )
+
+Female Representation % =
+VAR AsOf = MAX ( dim_date[month_end] )
+VAR Active =
+    FILTER (
+        dim_employee,
+        dim_employee[valid_from] <= AsOf
+            && dim_employee[valid_to] >= AsOf
+            && dim_employee[employment_status] = "Active"
+    )
+RETURN
+    DIVIDE ( COUNTROWS ( FILTER ( Active, dim_employee[gender] = "F" ) ), COUNTROWS ( Active ) )
+
+// ---------- Dynamic headline for the summary page ----------
+Attrition Headline =
+VAR Rate = [Attrition Rate 12M]
+VAR Worst =
+    TOPN ( 1, VALUES ( fact_workforce_monthly[department] ), [Attrition Rate 12M], DESC )
+VAR WorstName = MAXX ( Worst, fact_workforce_monthly[department] )
+VAR WorstRate = CALCULATE ( [Attrition Rate 12M], Worst )
+RETURN
+    "Trailing-12-month attrition is " & FORMAT ( Rate, "0.0%" )
+        & "; highest in " & WorstName & " at " & FORMAT ( WorstRate, "0.0%" ) & "."

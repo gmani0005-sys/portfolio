@@ -1,0 +1,28 @@
+{
+  "name": "DS_SFTP_HrisCsv",
+  "properties": {
+    "type": "DelimitedText",
+    "linkedServiceName": {
+      "referenceName": "LS_SFTP_HRIS",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "file_name": {
+        "type": "string"
+      }
+    },
+    "typeProperties": {
+      "location": {
+        "type": "SftpLocation",
+        "folderPath": "exports/monthly",
+        "fileName": {
+          "value": "@dataset().file_name",
+          "type": "Expression"
+        }
+      },
+      "columnDelimiter": ",",
+      "firstRowAsHeader": true,
+      "quoteChar": "\""
+    }
+  }
+}

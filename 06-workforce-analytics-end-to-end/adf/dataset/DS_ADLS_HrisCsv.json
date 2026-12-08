@@ -1,0 +1,29 @@
+{
+  "name": "DS_ADLS_HrisCsv",
+  "properties": {
+    "type": "DelimitedText",
+    "linkedServiceName": {
+      "referenceName": "LS_ADLS_HR",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "file_name": {
+        "type": "string"
+      }
+    },
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileSystem": "hr",
+        "folderPath": "landing/hris",
+        "fileName": {
+          "value": "@dataset().file_name",
+          "type": "Expression"
+        }
+      },
+      "columnDelimiter": ",",
+      "firstRowAsHeader": true,
+      "quoteChar": "\""
+    }
+  }
+}

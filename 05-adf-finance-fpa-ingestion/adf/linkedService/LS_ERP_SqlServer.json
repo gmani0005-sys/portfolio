@@ -1,0 +1,23 @@
+{
+  "name": "LS_ERP_SqlServer",
+  "properties": {
+    "type": "SqlServer",
+    "connectVia": {
+      "referenceName": "SHIR-OnPrem-Finance",
+      "type": "IntegrationRuntimeReference"
+    },
+    "typeProperties": {
+      "connectionString": "Data Source=erp-sql01.corp.local;Initial Catalog=ERP_PROD;Integrated Security=False;Encrypt=True;TrustServerCertificate=True",
+      "userName": "svc_adf_reader",
+      "password": {
+        "type": "AzureKeyVaultSecret",
+        "store": {
+          "referenceName": "LS_KeyVault",
+          "type": "LinkedServiceReference"
+        },
+        "secretName": "erp-sql-svc-adf-reader"
+      }
+    },
+    "description": "On-premises ERP (read-only service account) via self-hosted integration runtime"
+  }
+}

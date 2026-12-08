@@ -1,0 +1,18 @@
+store_id,store_name,city,region,channel
+S001,Delhi Store,Delhi,North,Store
+S002,Delhi Online,Delhi,North,Online
+S003,Chandigarh Store,Chandigarh,North,Store
+S004,Chandigarh Online,Chandigarh,North,Online
+S005,Chennai Store,Chennai,South,Store
+S006,Chennai Online,Chennai,South,Online
+S007,Bengaluru Store,Bengaluru,South,Store
+S008,Bengaluru Online,Bengaluru,South,Online
+S009,Mumbai Store,Mumbai,West,Store
+S010,Mumbai Online,Mumbai,West,Online
+S011,Pune Store,Pune,West,Store
+S012,Pune Online,Pune,West,Online
+S013,Kolkata Store,Kolkata,East,Store
+S014,Kolkata Online,Kolkata,East,Online
+S015,Bhubaneswar Store,Bhubaneswar,East,Store
+S016,Bhubaneswar Online,Bhubaneswar,East,Online
+S900,Marketplace Hub,Online,National,Marketplace

@@ -1,0 +1,23 @@
+{
+  "name": "LS_SFTP_HRIS",
+  "properties": {
+    "type": "Sftp",
+    "typeProperties": {
+      "host": "sftp.hris-vendor.example.com",
+      "port": 22,
+      "authenticationType": "Basic",
+      "userName": "svc_people_analytics",
+      "skipHostKeyValidation": false,
+      "hostKeyFingerprint": "<ssh-ed25519 fingerprint>",
+      "password": {
+        "type": "AzureKeyVaultSecret",
+        "store": {
+          "referenceName": "LS_KeyVault",
+          "type": "LinkedServiceReference"
+        },
+        "secretName": "hris-sftp-password"
+      }
+    },
+    "description": "HRIS vendor SFTP; monthly snapshot export"
+  }
+}

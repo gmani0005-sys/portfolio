@@ -1,0 +1,201 @@
+{
+  "name": "PL_HR_Monthly",
+  "properties": {
+    "description": "Monthly workforce refresh: HRIS snapshot (SFTP) -> ADLS landing -> Databricks SCD2 + facts -> Power BI dataset refresh.",
+    "folder": {
+      "name": "HR"
+    },
+    "parameters": {
+      "snapshot_date": {
+        "type": "string"
+      },
+      "powerbi_workspace_id": {
+        "type": "string",
+        "defaultValue": "<workspace-guid>"
+      },
+      "powerbi_dataset_id": {
+        "type": "string",
+        "defaultValue": "<dataset-guid>"
+      }
+    },
+    "activities": [
+      {
+        "name": "Copy HRIS snapshot to landing",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 300,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "DelimitedTextSource",
+            "storeSettings": {
+              "type": "SftpReadSettings",
+              "recursive": false
+            }
+          },
+          "sink": {
+            "type": "DelimitedTextSink",
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            },
+            "formatSettings": {
+              "type": "DelimitedTextWriteSettings",
+              "fileExtension": ".csv"
+            }
+          }
+        },
+        "inputs": [
+          {
+            "referenceName": "DS_SFTP_HrisCsv",
+            "type": "DatasetReference",
+            "parameters": {
+              "file_name": {
+                "value": "@concat('hris_snapshot_', pipeline().parameters.snapshot_date, '.csv')",
+                "type": "Expression"
+              }
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "DS_ADLS_HrisCsv",
+            "type": "DatasetReference",
+            "parameters": {
+              "file_name": {
+                "value": "@concat('hris_snapshot_', pipeline().parameters.snapshot_date, '.csv')",
+                "type": "Expression"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Build employee SCD2",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "Copy HRIS snapshot to landing",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 300,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "linkedServiceName": {
+          "referenceName": "LS_Databricks_HR",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "notebookPath": "/Repos/people-analytics/portfolio/06-workforce-analytics-end-to-end/databricks/notebooks/01_employee_scd2",
+          "baseParameters": {
+            "catalog": "hr",
+            "snapshot_date": {
+              "value": "@pipeline().parameters.snapshot_date",
+              "type": "Expression"
+            },
+            "snapshot_path": {
+              "value": "@concat('/Volumes/hr/raw/landing/hris/hris_snapshot_', pipeline().parameters.snapshot_date, '.csv')",
+              "type": "Expression"
+            }
+          }
+        }
+      },
+      {
+        "name": "Build workforce facts",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "Build employee SCD2",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 300,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "linkedServiceName": {
+          "referenceName": "LS_Databricks_HR",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "notebookPath": "/Repos/people-analytics/portfolio/06-workforce-analytics-end-to-end/databricks/notebooks/02_workforce_facts",
+          "baseParameters": {
+            "catalog": "hr"
+          }
+        }
+      },
+      {
+        "name": "Refresh Power BI dataset",
+        "type": "WebActivity",
+        "dependsOn": [
+          {
+            "activity": "Build workforce facts",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 300,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "method": "POST",
+          "url": {
+            "value": "@concat('https://api.powerbi.com/v1.0/myorg/groups/', pipeline().parameters.powerbi_workspace_id, '/datasets/', pipeline().parameters.powerbi_dataset_id, '/refreshes')",
+            "type": "Expression"
+          },
+          "body": {
+            "notifyOption": "NoNotification"
+          },
+          "authentication": {
+            "type": "MSI",
+            "resource": "https://analysis.windows.net/powerbi/api"
+          }
+        }
+      },
+      {
+        "name": "Fail with context",
+        "type": "Fail",
+        "dependsOn": [
+          {
+            "activity": "Refresh Power BI dataset",
+            "dependencyConditions": [
+              "Failed",
+              "Skipped"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "message": {
+            "value": "@concat('HR monthly refresh failed for snapshot ', pipeline().parameters.snapshot_date, '. Run ', pipeline().RunId)",
+            "type": "Expression"
+          },
+          "errorCode": "HR_REFRESH_FAILED"
+        }
+      }
+    ],
+    "annotations": [
+      "people-analytics"
+    ]
+  }
+}

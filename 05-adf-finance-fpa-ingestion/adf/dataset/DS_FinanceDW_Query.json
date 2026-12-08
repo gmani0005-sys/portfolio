@@ -1,0 +1,11 @@
+{
+  "name": "DS_FinanceDW_Query",
+  "properties": {
+    "type": "AzureSqlTable",
+    "linkedServiceName": {
+      "referenceName": "LS_AzureSql_FinanceDW",
+      "type": "LinkedServiceReference"
+    },
+    "typeProperties": {}
+  }
+}

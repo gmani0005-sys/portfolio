@@ -1,0 +1,215 @@
+{
+  "properties": {
+    "description": "Daily retail load: source extracts -> bronze -> silver -> gold -> Direct Lake semantic model refresh.",
+    "activities": [
+      {
+        "name": "Copy source extracts to landing",
+        "type": "ForEach",
+        "dependsOn": [],
+        "typeProperties": {
+          "items": {
+            "value": "@pipeline().parameters.entities",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 5,
+          "activities": [
+            {
+              "name": "Copy entity CSV",
+              "type": "Copy",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60
+              },
+              "typeProperties": {
+                "source": {
+                  "type": "DelimitedTextSource",
+                  "storeSettings": {
+                    "type": "AzureBlobFSReadSettings",
+                    "recursive": true,
+                    "wildcardFolderPath": {
+                      "value": "@concat('retail/exports/', item())",
+                      "type": "Expression"
+                    },
+                    "wildcardFileName": "*.csv"
+                  },
+                  "formatSettings": {
+                    "type": "DelimitedTextReadSettings"
+                  }
+                },
+                "sink": {
+                  "type": "DelimitedTextSink",
+                  "storeSettings": {
+                    "type": "LakehouseWriteSettings"
+                  },
+                  "formatSettings": {
+                    "type": "DelimitedTextWriteSettings",
+                    "quoteAllText": true,
+                    "fileExtension": ".csv"
+                  }
+                },
+                "enableStaging": false
+              },
+              "inputs": [],
+              "outputs": [],
+              "externalReferences": {
+                "connection": "<adls-source-connection-id>"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Bronze ingest",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Copy source extracts to landing",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "<01_bronze_ingest-id>",
+          "workspaceId": "<workspace-id>",
+          "parameters": {
+            "batch_id": {
+              "value": "@formatDateTime(pipeline().TriggerTime, 'yyyy-MM-ddTHH')",
+              "type": "string"
+            },
+            "landing_root": {
+              "value": "@concat('Files/landing/', formatDateTime(pipeline().TriggerTime, 'yyyy/MM/dd'))",
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Silver transform",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Bronze ingest",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "<02_silver_transform-id>",
+          "workspaceId": "<workspace-id>",
+          "parameters": {
+            "batch_id": {
+              "value": "@formatDateTime(pipeline().TriggerTime, 'yyyy-MM-ddTHH')",
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Gold star schema",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Silver transform",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "<03_gold_star_schema-id>",
+          "workspaceId": "<workspace-id>",
+          "parameters": {}
+        }
+      },
+      {
+        "name": "Refresh semantic model",
+        "type": "PBISemanticModelRefresh",
+        "dependsOn": [
+          {
+            "activity": "Gold star schema",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60
+        },
+        "typeProperties": {
+          "method": "post",
+          "groupId": "<workspace-id>",
+          "datasetId": "<retail-sales-model-id>",
+          "commitMode": "Transactional",
+          "waitOnCompletion": true
+        },
+        "externalReferences": {
+          "connection": "<powerbi-connection-id>"
+        }
+      },
+      {
+        "name": "Fail on error",
+        "type": "Fail",
+        "dependsOn": [
+          {
+            "activity": "Refresh semantic model",
+            "dependencyConditions": [
+              "Failed",
+              "Skipped"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "message": {
+            "value": "@concat('Retail daily load failed. Run: ', pipeline().RunId)",
+            "type": "Expression"
+          },
+          "errorCode": "RETAIL_LOAD_FAILED"
+        }
+      }
+    ],
+    "parameters": {
+      "entities": {
+        "type": "array",
+        "defaultValue": [
+          "customers",
+          "products",
+          "stores",
+          "orders",
+          "order_lines"
+        ]
+      }
+    },
+    "annotations": [
+      "retail",
+      "medallion"
+    ]
+  }
+}

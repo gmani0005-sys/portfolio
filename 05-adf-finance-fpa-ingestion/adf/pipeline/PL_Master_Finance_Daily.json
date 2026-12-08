@@ -1,0 +1,175 @@
+{
+  "name": "PL_Master_Finance_Daily",
+  "properties": {
+    "description": "Daily orchestrator: reads the control table, loads every active ERP table in parallel, loads the budget, then rebuilds the FP&A model.",
+    "folder": {
+      "name": "Finance"
+    },
+    "parameters": {
+      "source_system": {
+        "type": "string",
+        "defaultValue": "ERP"
+      },
+      "budget_file": {
+        "type": "string",
+        "defaultValue": "budget.csv"
+      }
+    },
+    "concurrency": 1,
+    "activities": [
+      {
+        "name": "Get tables to load",
+        "type": "Lookup",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderStoredProcedureName": "control.usp_get_ingestion_list",
+            "storedProcedureParameters": {
+              "source_system": {
+                "type": "String",
+                "value": {
+                  "value": "@pipeline().parameters.source_system",
+                  "type": "Expression"
+                }
+              }
+            }
+          },
+          "dataset": {
+            "referenceName": "DS_FinanceDW_Query",
+            "type": "DatasetReference"
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "For each table",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "Get tables to load",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@activity('Get tables to load').output.value",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 4,
+          "activities": [
+            {
+              "name": "Ingest table",
+              "type": "ExecutePipeline",
+              "dependsOn": [],
+              "typeProperties": {
+                "pipeline": {
+                  "referenceName": "PL_Ingest_Table",
+                  "type": "PipelineReference"
+                },
+                "waitOnCompletion": true,
+                "parameters": {
+                  "config_id": {
+                    "value": "@item().config_id",
+                    "type": "Expression"
+                  },
+                  "source_schema": {
+                    "value": "@item().source_schema",
+                    "type": "Expression"
+                  },
+                  "source_table": {
+                    "value": "@item().source_table",
+                    "type": "Expression"
+                  },
+                  "load_type": {
+                    "value": "@item().load_type",
+                    "type": "Expression"
+                  },
+                  "watermark_column": {
+                    "value": "@item().watermark_column",
+                    "type": "Expression"
+                  },
+                  "last_watermark": {
+                    "value": "@item().last_watermark",
+                    "type": "Expression"
+                  },
+                  "target_table": {
+                    "value": "@item().target_table",
+                    "type": "Expression"
+                  },
+                  "lake_folder": {
+                    "value": "@item().lake_folder",
+                    "type": "Expression"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Load budget",
+        "type": "ExecutePipeline",
+        "dependsOn": [],
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "PL_Load_Budget_File",
+            "type": "PipelineReference"
+          },
+          "waitOnCompletion": true,
+          "parameters": {
+            "file_name": {
+              "value": "@pipeline().parameters.budget_file",
+              "type": "Expression"
+            }
+          }
+        }
+      },
+      {
+        "name": "Build FP&A model",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "For each table",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "Load budget",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "linkedServiceName": {
+          "referenceName": "LS_AzureSql_FinanceDW",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "storedProcedureName": "fpa.usp_load_fpa_model"
+        }
+      }
+    ],
+    "annotations": [
+      "orchestrator"
+    ]
+  }
+}

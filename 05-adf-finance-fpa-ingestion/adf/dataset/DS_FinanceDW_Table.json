@@ -1,0 +1,28 @@
+{
+  "name": "DS_FinanceDW_Table",
+  "properties": {
+    "type": "AzureSqlTable",
+    "linkedServiceName": {
+      "referenceName": "LS_AzureSql_FinanceDW",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "schema_name": {
+        "type": "string"
+      },
+      "table_name": {
+        "type": "string"
+      }
+    },
+    "typeProperties": {
+      "schema": {
+        "value": "@dataset().schema_name",
+        "type": "Expression"
+      },
+      "table": {
+        "value": "@dataset().table_name",
+        "type": "Expression"
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+product_id,product_name,category,unit_cost,list_price
+P0001,Headphones Basic,  electronics ,40.74,78.53
+P0002,Headphones Pro,Electronics,34.18,55.2
+P0003,Smartwatch Basic,Electronics,59.77,107.6
+P0004,Smartwatch Pro,Electronics,8.74,15.17
+P0005,Charger Basic,Electronics,4.93,8.05
+P0006,Charger Pro,Electronics,72.75,121.8
+P0007,Speaker Basic,  electronics ,63.9,98.08
+P0008,Speaker Pro,Electronics,75.05,153.51
+P0009,Keyboard Basic,Electronics,54.45,115.08
+P0010,Keyboard Pro,Electronics,17.44,29.02
+P0011,Lamp Basic,Home,57.13,97.82
+P0012,Lamp Pro,Home,123.74,210.43
+P0013,Cushion Basic,Home,66.8,100.38
+P0014,Cushion Pro,Home,59.3,128.51
+P0015,Kettle Basic,Home,14.67,31.21
+P0016,Kettle Pro,Home,29.71,57.19
+P0017,Rug Basic,Home,42.37,78.1
+P0018,Rug Pro,Home,35.83,52.37
+P0019,Frame Basic,Home,39.19,79.52
+P0020,Frame Pro,Home,87.14,159.93
+P0021,T-Shirt Basic,Apparel,70.0,118.8
+P0022,T-Shirt Pro,Apparel,97.06,150.72
+P0023,Jacket Basic,  apparel ,16.57,31.34
+P0024,Jacket Pro,Apparel,44.18,64.42
+P0025,Sneakers Basic,Apparel,64.94,105.78
+P0026,Sneakers Pro,Apparel,51.33,90.9
+P0027,Cap Basic,Apparel,20.93,35.46
+P0028,Cap Pro,Apparel,42.75,63.39
+P0029,Backpack Basic,Apparel,35.62,50.93
+P0030,Backpack Pro,Apparel,52.86,114.47
+P0031,Serum Basic,Beauty,11.41,17.61
+P0032,Serum Pro,Beauty,52.57,96.39
+P0033,Perfume Basic,Beauty,82.82,119.55
+P0034,Perfume Pro,  beauty ,117.96,187.18
+P0035,Lotion Basic,Beauty,43.09,83.4
+P0036,Lotion Pro,Beauty,79.15,141.68
+P0037,Shampoo Basic,Beauty,38.25,57.18
+P0038,Shampoo Pro,Beauty,31.42,63.52
+P0039,Lipstick Basic,Beauty,57.68,109.95
+P0040,Lipstick Pro,Beauty,68.97,141.26
+P0041,Coffee Basic,Grocery,59.75,92.69
+P0042,Coffee Pro,  grocery ,63.08,118.78
+P0043,Tea Basic,Grocery,4.85,7.24
+P0044,Tea Pro,Grocery,84.14,181.15
+P0045,Olive Oil Basic,Grocery,49.96,105.97
+P0046,Olive Oil Pro,Grocery,70.16,109.6
+P0047,Chocolate Basic,Grocery,52.94,93.07
+P0048,Chocolate Pro,Grocery,82.05,122.81
+P0049,Granola Basic,Grocery,31.38,53.66
+P0050,Granola Pro,Grocery,84.52,160.1

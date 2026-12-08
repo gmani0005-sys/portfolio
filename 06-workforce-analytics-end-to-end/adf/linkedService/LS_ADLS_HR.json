@@ -1,0 +1,10 @@
+{
+  "name": "LS_ADLS_HR",
+  "properties": {
+    "type": "AzureBlobFS",
+    "typeProperties": {
+      "url": "https://sthrlake.dfs.core.windows.net/"
+    },
+    "description": "Backing storage for the hr.raw.landing Unity Catalog volume; managed identity"
+  }
+}

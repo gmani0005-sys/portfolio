@@ -1,0 +1,20 @@
+{
+  "name": "LS_Databricks_HR",
+  "properties": {
+    "type": "AzureDatabricks",
+    "typeProperties": {
+      "domain": "https://adb-<workspace-id>.azuredatabricks.net",
+      "authentication": "MSI",
+      "workspaceResourceId": "/subscriptions/<sub>/resourceGroups/rg-hr-data/providers/Microsoft.Databricks/workspaces/dbw-hr",
+      "newClusterVersion": "16.4.x-scala2.12",
+      "newClusterNumOfWorker": "1",
+      "newClusterNodeType": "Standard_D4ds_v5",
+      "policyId": "<hr-job-cluster-policy-id>",
+      "newClusterInitScripts": [],
+      "newClusterSparkConf": {
+        "spark.databricks.delta.optimizeWrite.enabled": "true"
+      }
+    },
+    "description": "Job cluster per run under a cluster policy; workspace access via the factory's managed identity"
+  }
+}

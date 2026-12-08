@@ -1,0 +1,7 @@
+cost_centre_code,cost_centre_name,function
+CC100,Sales - North,Sales
+CC110,Sales - South,Sales
+CC200,Operations,Operations
+CC300,Engineering,Technology
+CC400,Finance & Admin,G&A
+CC500,Marketing,Marketing

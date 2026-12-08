@@ -1,0 +1,14 @@
+[tool.pytest.ini_options]
+testpaths = [
+  "03-fabric-retail-sales-lakehouse/tests",
+  "04-databricks-manufacturing-oee/tests",
+  "05-adf-finance-fpa-ingestion/tests",
+  "06-workforce-analytics-end-to-end/tests",
+]
+pythonpath = [
+  "03-fabric-retail-sales-lakehouse/src",
+  "04-databricks-manufacturing-oee/src",
+  "06-workforce-analytics-end-to-end/src",
+]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

@@ -1,0 +1,35 @@
+{
+  "name": "TR_Daily_0600_IST",
+  "properties": {
+    "type": "ScheduleTrigger",
+    "runtimeState": "Started",
+    "typeProperties": {
+      "recurrence": {
+        "frequency": "Day",
+        "interval": 1,
+        "startTime": "2026-12-01T06:00:00",
+        "timeZone": "India Standard Time",
+        "schedule": {
+          "hours": [
+            6
+          ],
+          "minutes": [
+            0
+          ]
+        }
+      }
+    },
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "PL_Master_Finance_Daily",
+          "type": "PipelineReference"
+        },
+        "parameters": {
+          "source_system": "ERP",
+          "budget_file": "budget.csv"
+        }
+      }
+    ]
+  }
+}

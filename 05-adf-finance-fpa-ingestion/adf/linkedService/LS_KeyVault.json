@@ -1,0 +1,12 @@
+{
+  "name": "LS_KeyVault",
+  "properties": {
+    "type": "AzureKeyVault",
+    "typeProperties": {
+      "baseUrl": "https://kv-finance-data.vault.azure.net/"
+    },
+    "annotations": [
+      "secrets resolved at runtime; no credentials in the factory"
+    ]
+  }
+}

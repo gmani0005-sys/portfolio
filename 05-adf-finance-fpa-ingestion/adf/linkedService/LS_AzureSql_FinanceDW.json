@@ -1,0 +1,11 @@
+{
+  "name": "LS_AzureSql_FinanceDW",
+  "properties": {
+    "type": "AzureSqlDatabase",
+    "typeProperties": {
+      "connectionString": "Data Source=tcp:sql-finance-dw.database.windows.net,1433;Initial Catalog=FinanceDW;Encrypt=True;Connection Timeout=30",
+      "authenticationType": "SystemAssignedManagedIdentity"
+    },
+    "description": "Finance DW (control framework, staging and FP&A model)"
+  }
+}

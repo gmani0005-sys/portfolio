@@ -1,0 +1,11 @@
+account_code,account_name,account_group
+4000,Product Revenue,Revenue
+4100,Services Revenue,Revenue
+5000,Cost of Goods Sold,COGS
+5100,Freight & Logistics,COGS
+6000,Salaries & Wages,Opex
+6100,Contractors,Opex
+6200,Travel,Opex
+6300,Software & Cloud,Opex
+6400,Marketing,Opex
+6500,Facilities,Opex

@@ -1,0 +1,16 @@
+relationship fact_sales_to_dim_date
+	fromColumn: fact_sales.date_key
+	toColumn: dim_date.date_key
+
+relationship fact_sales_to_dim_customer
+	fromColumn: fact_sales.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship fact_sales_to_dim_product
+	fromColumn: fact_sales.product_id
+	toColumn: dim_product.product_id
+
+relationship fact_sales_to_dim_store
+	fromColumn: fact_sales.store_id
+	toColumn: dim_store.store_id
+

@@ -1,0 +1,141 @@
+{
+  "name": "PL_Load_Budget_File",
+  "properties": {
+    "description": "Validates and loads the FP&A budget CSV (dropped by Finance into inbound/budget) into staging.",
+    "folder": {
+      "name": "Finance/Ingestion"
+    },
+    "parameters": {
+      "file_name": {
+        "type": "string",
+        "defaultValue": "budget.csv"
+      }
+    },
+    "activities": [
+      {
+        "name": "Check budget file exists",
+        "type": "GetMetadata",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "dataset": {
+            "referenceName": "DS_ADLS_BudgetCsv",
+            "type": "DatasetReference",
+            "parameters": {
+              "file_name": {
+                "value": "@pipeline().parameters.file_name",
+                "type": "Expression"
+              }
+            }
+          },
+          "fieldList": [
+            "exists",
+            "lastModified",
+            "size"
+          ]
+        }
+      },
+      {
+        "name": "If budget file present",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "Check budget file exists",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@activity('Check budget file exists').output.exists",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "Copy budget to staging",
+              "type": "Copy",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "source": {
+                  "type": "DelimitedTextSource",
+                  "storeSettings": {
+                    "type": "AzureBlobFSReadSettings"
+                  },
+                  "formatSettings": {
+                    "type": "DelimitedTextReadSettings"
+                  }
+                },
+                "sink": {
+                  "type": "AzureSqlSink",
+                  "preCopyScript": "TRUNCATE TABLE stg.budget",
+                  "writeBehavior": "insert"
+                },
+                "translator": {
+                  "type": "TabularTranslator",
+                  "typeConversion": true,
+                  "typeConversionSettings": {
+                    "allowDataTruncation": false,
+                    "treatBooleanAsNumber": false
+                  }
+                }
+              },
+              "inputs": [
+                {
+                  "referenceName": "DS_ADLS_BudgetCsv",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "file_name": {
+                      "value": "@pipeline().parameters.file_name",
+                      "type": "Expression"
+                    }
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "referenceName": "DS_FinanceDW_Table",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "schema_name": "stg",
+                    "table_name": "budget"
+                  }
+                }
+              ]
+            }
+          ],
+          "ifFalseActivities": [
+            {
+              "name": "Budget file missing",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Budget file ', pipeline().parameters.file_name, ' not found in inbound/budget')",
+                  "type": "Expression"
+                },
+                "errorCode": "BUDGET_FILE_MISSING"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "annotations": [
+      "budget"
+    ]
+  }
+}

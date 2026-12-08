@@ -1,0 +1,18 @@
+resources:
+  pipelines:
+    manufacturing_oee:
+      name: manufacturing_oee_${bundle.target}
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      photon: true
+      channel: current
+      continuous: false
+      # root_path is added to sys.path, so transformations can `import manufacturing_oee`
+      root_path: ../src
+      libraries:
+        - glob:
+            include: ../src/transformations/**
+      configuration:
+        telemetry_landing_path: /Volumes/${var.catalog}/raw/landing/telemetry/
+        machines_path: /Volumes/${var.catalog}/raw/landing/master/machines.csv

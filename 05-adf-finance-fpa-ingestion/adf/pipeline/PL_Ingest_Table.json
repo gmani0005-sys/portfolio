@@ -1,0 +1,427 @@
+{
+  "name": "PL_Ingest_Table",
+  "properties": {
+    "description": "Generic, metadata-driven copy of one ERP table: source -> ADLS raw (Parquet) -> DW staging. Incremental tables use a high-watermark.",
+    "folder": {
+      "name": "Finance/Ingestion"
+    },
+    "parameters": {
+      "config_id": {
+        "type": "string"
+      },
+      "source_schema": {
+        "type": "string"
+      },
+      "source_table": {
+        "type": "string"
+      },
+      "load_type": {
+        "type": "string"
+      },
+      "watermark_column": {
+        "type": "string"
+      },
+      "last_watermark": {
+        "type": "string"
+      },
+      "target_table": {
+        "type": "string"
+      },
+      "lake_folder": {
+        "type": "string"
+      }
+    },
+    "activities": [
+      {
+        "name": "Set run stamp",
+        "type": "SetVariable",
+        "dependsOn": [],
+        "typeProperties": {
+          "variableName": "run_stamp",
+          "value": {
+            "value": "@formatDateTime(utcNow(), 'yyyyMMddHHmmss')",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "Get new watermark",
+        "type": "Lookup",
+        "dependsOn": [
+          {
+            "activity": "Set run stamp",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "@if(equals(pipeline().parameters.load_type, 'INCREMENTAL'), concat('SELECT CONVERT(VARCHAR(19), MAX(', pipeline().parameters.watermark_column, '), 120) AS new_watermark FROM ', pipeline().parameters.source_schema, '.', pipeline().parameters.source_table), 'SELECT CONVERT(VARCHAR(19), SYSUTCDATETIME(), 120) AS new_watermark')",
+              "type": "Expression"
+            }
+          },
+          "dataset": {
+            "referenceName": "DS_ERP_SqlTable",
+            "type": "DatasetReference",
+            "parameters": {
+              "schema_name": {
+                "value": "@pipeline().parameters.source_schema",
+                "type": "Expression"
+              },
+              "table_name": {
+                "value": "@pipeline().parameters.source_table",
+                "type": "Expression"
+              }
+            }
+          },
+          "firstRowOnly": true
+        }
+      },
+      {
+        "name": "Copy source to raw lake",
+        "type": "Copy",
+        "dependsOn": [
+          {
+            "activity": "Get new watermark",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "@if(equals(pipeline().parameters.load_type, 'INCREMENTAL'), concat('SELECT * FROM ', pipeline().parameters.source_schema, '.', pipeline().parameters.source_table, ' WHERE ', pipeline().parameters.watermark_column, ' > ''', pipeline().parameters.last_watermark, ''' AND ', pipeline().parameters.watermark_column, ' <= ''', activity('Get new watermark').output.firstRow.new_watermark, ''''), concat('SELECT * FROM ', pipeline().parameters.source_schema, '.', pipeline().parameters.source_table))",
+              "type": "Expression"
+            },
+            "queryTimeout": "02:00:00"
+          },
+          "sink": {
+            "type": "ParquetSink",
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            }
+          },
+          "enableStaging": false
+        },
+        "inputs": [
+          {
+            "referenceName": "DS_ERP_SqlTable",
+            "type": "DatasetReference",
+            "parameters": {
+              "schema_name": {
+                "value": "@pipeline().parameters.source_schema",
+                "type": "Expression"
+              },
+              "table_name": {
+                "value": "@pipeline().parameters.source_table",
+                "type": "Expression"
+              }
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "DS_ADLS_Parquet",
+            "type": "DatasetReference",
+            "parameters": {
+              "folder_path": {
+                "value": "@concat(pipeline().parameters.lake_folder, '/load_date=', substring(variables('run_stamp'), 0, 8))",
+                "type": "Expression"
+              },
+              "file_name": {
+                "value": "@concat(pipeline().parameters.source_table, '_', variables('run_stamp'), '.parquet')",
+                "type": "Expression"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Load raw to DW staging",
+        "type": "Copy",
+        "dependsOn": [
+          {
+            "activity": "Copy source to raw lake",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "ParquetSource",
+            "storeSettings": {
+              "type": "AzureBlobFSReadSettings"
+            }
+          },
+          "sink": {
+            "type": "AzureSqlSink",
+            "writeBehavior": "insert",
+            "sqlWriterUseTableLock": true,
+            "preCopyScript": {
+              "value": "@concat('TRUNCATE TABLE ', pipeline().parameters.target_table)",
+              "type": "Expression"
+            },
+            "tableOption": "none"
+          }
+        },
+        "inputs": [
+          {
+            "referenceName": "DS_ADLS_Parquet",
+            "type": "DatasetReference",
+            "parameters": {
+              "folder_path": {
+                "value": "@concat(pipeline().parameters.lake_folder, '/load_date=', substring(variables('run_stamp'), 0, 8))",
+                "type": "Expression"
+              },
+              "file_name": {
+                "value": "@concat(pipeline().parameters.source_table, '_', variables('run_stamp'), '.parquet')",
+                "type": "Expression"
+              }
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "DS_FinanceDW_Table",
+            "type": "DatasetReference",
+            "parameters": {
+              "schema_name": {
+                "value": "@split(pipeline().parameters.target_table, '.')[0]",
+                "type": "Expression"
+              },
+              "table_name": {
+                "value": "@split(pipeline().parameters.target_table, '.')[1]",
+                "type": "Expression"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Advance watermark",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "Load raw to DW staging",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "linkedServiceName": {
+          "referenceName": "LS_AzureSql_FinanceDW",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "storedProcedureName": "control.usp_update_watermark",
+          "storedProcedureParameters": {
+            "config_id": {
+              "value": {
+                "value": "@pipeline().parameters.config_id",
+                "type": "Expression"
+              },
+              "type": "Int32"
+            },
+            "new_watermark": {
+              "value": {
+                "value": "@activity('Get new watermark').output.firstRow.new_watermark",
+                "type": "Expression"
+              },
+              "type": "DateTime"
+            }
+          }
+        }
+      },
+      {
+        "name": "Log success",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "Advance watermark",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "linkedServiceName": {
+          "referenceName": "LS_AzureSql_FinanceDW",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "storedProcedureName": "audit.usp_log_pipeline_run",
+          "storedProcedureParameters": {
+            "pipeline_name": {
+              "value": {
+                "value": "@pipeline().Pipeline",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "config_id": {
+              "value": {
+                "value": "@pipeline().parameters.config_id",
+                "type": "Expression"
+              },
+              "type": "Int32"
+            },
+            "status": {
+              "value": "Succeeded",
+              "type": "String"
+            },
+            "rows_read": {
+              "value": {
+                "value": "@activity('Copy source to raw lake').output.rowsRead",
+                "type": "Expression"
+              },
+              "type": "Int64"
+            },
+            "rows_copied": {
+              "value": {
+                "value": "@activity('Load raw to DW staging').output.rowsCopied",
+                "type": "Expression"
+              },
+              "type": "Int64"
+            }
+          }
+        }
+      },
+      {
+        "name": "Log failure",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "Log success",
+            "dependencyConditions": [
+              "Failed",
+              "Skipped"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "linkedServiceName": {
+          "referenceName": "LS_AzureSql_FinanceDW",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "storedProcedureName": "audit.usp_log_pipeline_run",
+          "storedProcedureParameters": {
+            "pipeline_name": {
+              "value": {
+                "value": "@pipeline().Pipeline",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "config_id": {
+              "value": {
+                "value": "@pipeline().parameters.config_id",
+                "type": "Expression"
+              },
+              "type": "Int32"
+            },
+            "status": {
+              "value": "Failed",
+              "type": "String"
+            },
+            "error_message": {
+              "value": {
+                "value": "@concat('Ingestion failed for ', pipeline().parameters.source_table, '. See ADF run ', pipeline().RunId)",
+                "type": "Expression"
+              },
+              "type": "String"
+            }
+          }
+        }
+      },
+      {
+        "name": "Fail pipeline",
+        "type": "Fail",
+        "dependsOn": [
+          {
+            "activity": "Log failure",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "message": {
+            "value": "@concat('Ingestion failed for ', pipeline().parameters.source_table)",
+            "type": "Expression"
+          },
+          "errorCode": "INGEST_FAILED"
+        }
+      }
+    ],
+    "annotations": [
+      "metadata-driven",
+      "incremental"
+    ],
+    "variables": {
+      "run_stamp": {
+        "type": "String"
+      }
+    }
+  }
+}
