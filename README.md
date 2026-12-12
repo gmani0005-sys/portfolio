@@ -79,7 +79,7 @@ Five interactive executive dashboards that run in the browser, no Power BI licen
 
 ## Data Engineering
 
-Every engineering project (3–7) includes synthetic data, a script that runs it end to end on a laptop, and unit tests. Together with the dashboard and app projects (8–13) and RetailPulse (15), **172 tests** run on every push through [GitHub Actions](.github/workflows/ci.yml).
+Every engineering project (3–7) includes synthetic data, a script that runs it end to end on a laptop, and unit tests. Together with the dashboard and app projects (8–13) and RetailPulse (15), **176 tests** run on every push through [GitHub Actions](.github/workflows/ci.yml).
 
 ### 3. [Retail Sales Lakehouse on Microsoft Fabric](03-fabric-retail-sales-lakehouse/)
 Daily POS extracts move bronze → silver → gold in OneLake and are served through a **Direct Lake** semantic model. Order re-sends are deduplicated and late returns are upserted with **Delta MERGE**. Invalid lines are quarantined with a reason, and every row is accounted for. Items are in Fabric Git-integration format.
@@ -103,6 +103,8 @@ Monthly HRIS snapshots become a **Type 2 employee dimension** through a Delta ME
 
 ### 15. [RetailPulse: Batch + Real-Time Retail Analytics, built in a live Fabric tenant](15-fabric-retailpulse-live-build/)
 Built and run end to end in Microsoft Fabric, then exported with Git integration (32 items). Daily store sales go through a **metadata-driven** Bronze → Silver → Gold lakehouse (quarantine with reasons, **SCD Type 2**, `MERGE` for late rows, materialized lake views) into a **Warehouse** star schema. Online orders stream through **Eventstream → Eventhouse** with a KQL update policy, a live dashboard and an **Activator** alert on payment failures. A scheduled pipeline reconciles Silver against the warehouse on every run (**0.00 difference**, idempotent reruns over 34,639 rows), a **Direct Lake** model matches the warehouse to the rupee, and a **deployment pipeline** with a variable library promotes Dev to Prod.
+
+[Interactive dashboard ▶](https://gmani0005-sys.github.io/portfolio/15-fabric-retailpulse/) · [Step-by-step study guide](15-fabric-retailpulse-live-build/study-guide/)
 
 `Fabric Lakehouse` `Warehouse T-SQL` `Eventstream` `Eventhouse KQL` `Activator` `Data Factory` `Direct Lake` `TMDL` `Git integration` `Deployment pipelines`
 
@@ -144,7 +146,7 @@ Four generated three-page Power BI reports for manufacturing, finance, healthcar
 | Governance & security | Unity Catalog grants, row filters, column masks, Key Vault, managed identity |
 | Data quality | Quarantine with reasons, expectations, reconciliation checks built into pipelines |
 | DAX & Power BI | Time intelligence, rolling windows, dynamic headlines, Direct Lake, TMDL |
-| Engineering practice | Pure, testable transformation code, 172 tests in CI, infrastructure as code (DABs) |
+| Engineering practice | Pure, testable transformation code, 176 tests in CI, infrastructure as code (DABs) |
 | Architecture | Hot/warm streaming paths, ADRs, SLOs and runbooks, data contracts, replay-based evaluation |
 | Storytelling | One-line headline per page, decisions on the summary page, limitations stated openly |
 

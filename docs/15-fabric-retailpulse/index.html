@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23257de0%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetailPulse: Fabric Retail Analytics</title>
+<link rel="stylesheet" href="../assets/dash.css">
+<script src="../assets/echarts.min.js"></script>
+<script src="../assets/dash.js"></script>
+<script src="data.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="RetailPulse: Fabric Retail Analytics · Manikandan Gunasekaran">
+<meta property="og:description" content="Part of Manikandan Gunasekaran's analytics portfolio: Power BI · DAX · Fabric · Databricks.">
+<meta property="og:image" content="https://gmani0005-sys.github.io/portfolio/assets/thumbs/15-fabric-retailpulse.jpg">
+<meta property="og:url" content="https://gmani0005-sys.github.io/portfolio/15-fabric-retailpulse/">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<script>
+const PAGES = /*PAGES*/[{"id":"sales","name":"Sales Performance"},{"id":"quality","name":"Data Quality"},{"id":"pipeline","name":"Pipeline & Reconciliation"}]/*END*/;
+const { fmt, sum, unique, div, delta, PALETTE, SEQ, MUTED } = D;
+const S = DATA.sales, ST = DATA.stores, R = DATA.runs;
+const dates = unique(S, "date");
+const fullDays = dates.filter(d => d >= "2026-12-01");
+const REGIONS = ["North", "South", "East", "West", "Central", "Online"];
+const CATS = ["Grocery", "Electronics", "Apparel", "Home", "Beauty"];
+const TIERS = ["Bronze", "Silver", "Gold", "Platinum"];
+const regColor = r => PALETTE[REGIONS.indexOf(r)];
+const catColor = c => PALETTE[CATS.indexOf(c)];
+const day = d => new Date(d + "T00:00:00").toLocaleString("en-IN", { day: "numeric", month: "short" });
+const cr = (v, d = 2) => v == null || isNaN(v) ? "–" : "₹" + (v / 1e7).toLocaleString("en-IN", { maximumFractionDigits: d, minimumFractionDigits: d }) + " Cr";
+const lakh = v => "₹" + (v / 1e5).toLocaleString("en-IN", { maximumFractionDigits: 1 }) + " L";
+const inr = v => "₹" + Number(v).toLocaleString("en-IN", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+const lbl = { show: true, fontSize: 11, color: "#191919" };
+
+D.init({
+  title: "RetailPulse: Retail Sales on Microsoft Fabric",
+  subtitle: "Batch and real-time retail analytics built end to end in a live Fabric tenant: 40 stores, an online channel, one week of orders",
+  asOf: "7 Dec 2026",
+  repoUrl: "https://github.com/gmani0005-sys/portfolio/tree/master/15-fabric-retailpulse-live-build",
+  pages: PAGES,
+  filters: [
+    { key: "region", label: "Region", plural: "regions", values: REGIONS },
+    { key: "channel", label: "Channel", plural: "channels", values: ["Store", "Online"] },
+    { key: "category", label: "Category", plural: "categories", values: CATS },
+  ],
+  render: ({ filter, pages, state }) => {
+    const s = filter(S);
+    const on = d => s.filter(r => r.date === d);
+    const sales = rs => sum(rs, "sales"), orders = rs => sum(rs, "orders");
+    const total = sales(s), nOrd = orders(s);
+    const last = fullDays[fullDays.length - 1], prev = fullDays[fullDays.length - 2];
+
+    // ---------------- Page 1: Sales Performance ----------------
+    const p1 = pages.sales;
+    D.kpis(p1, [
+      { label: "Net sales", value: cr(total), spark: fullDays.map(d => sales(on(d))) },
+      { label: "Orders", value: fmt.num(nOrd), spark: fullDays.map(d => orders(on(d))) },
+      { label: "Average order value", value: "₹" + fmt.num(div(total, nOrd)),
+        delta: delta(div(sales(on(last)), orders(on(last))), div(sales(on(prev)), orders(on(prev))), { text: "7 Dec vs 6 Dec" }) },
+      { label: "Online share of sales", value: fmt.pct(div(sales(s.filter(r => r.channel === "Online")), total)) },
+      { label: "Paid in USD (online)", value: fmt.pct(div(orders(s.filter(r => r.currency === "USD")), orders(s.filter(r => r.channel === "Online")))) },
+      { label: "Late orders caught", value: fmt.num(orders(s.filter(r => r.arrival === "Late"))) },
+    ]);
+    const g1 = D.grid(p1);
+    const chans = ["Store", "Online"].filter(c => s.some(r => r.channel === c));
+    D.card(g1, {
+      title: "Daily net sales by channel", span: 8, height: 320,
+      note: "Order date, not load date. 30 Nov holds only orders that arrived late on 1 Dec.",
+      valueFmt: v => typeof v === "number" ? lakh(v) : v,
+      option: {
+        tooltip: { trigger: "axis", valueFormatter: lakh },
+        xAxis: { type: "category", data: dates.map(day) },
+        yAxis: { type: "value", axisLabel: { formatter: v => cr(v, 1) } },
+        series: chans.map((c, i) => ({ name: c, type: "bar", stack: "s", color: PALETTE[i === 0 ? 0 : 1], barMaxWidth: 46,
+          data: dates.map(d => sales(on(d).filter(r => r.channel === c))) })),
+      },
+    });
+    const regs = REGIONS.map(r => ({ r, v: sales(s.filter(x => x.region === r)) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+    D.card(g1, {
+      title: "Net sales by region", span: 4, height: 320, note: "Online is its own channel, so it shows as a region.",
+      valueFmt: v => typeof v === "number" ? cr(v) : v,
+      option: {
+        legend: false, tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => cr(v) },
+        grid: { left: 6, right: 70, top: 10, bottom: 6, containLabel: true },
+        xAxis: { type: "value", axisLabel: { formatter: v => cr(v, 0) } },
+        yAxis: { type: "category", data: regs.map(x => x.r), inverse: true },
+        series: [{ name: "Net sales", type: "bar", barMaxWidth: 26, data: regs.map(x => ({ value: x.v, itemStyle: { color: regColor(x.r) } })),
+                   label: Object.assign({ position: "right", formatter: p => cr(p.value, 1) }, lbl) }],
+      },
+    });
+    const cats = CATS.map(c => ({ c, v: sales(s.filter(x => x.category === c)), o: orders(s.filter(x => x.category === c)) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+    D.card(g1, {
+      title: "Net sales by category", span: 4, height: 290,
+      note: "Electronics is a fifth of orders but about three quarters of the money.",
+      valueFmt: v => typeof v === "number" ? cr(v) : v,
+      option: {
+        legend: false, tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: ps => {
+          const x = cats.find(c => c.c === ps[0].name); return `${x.c}<br>Sales <b>${cr(x.v)}</b><br>Orders ${fmt.num(x.o)}<br>AOV ₹${fmt.num(x.v / x.o)}`; } },
+        grid: { left: 6, right: 70, top: 10, bottom: 6, containLabel: true },
+        xAxis: { type: "value", axisLabel: { formatter: v => cr(v, 0) } },
+        yAxis: { type: "category", data: cats.map(x => x.c), inverse: true },
+        series: [{ name: "Net sales", type: "bar", barMaxWidth: 26, data: cats.map(x => ({ value: x.v, itemStyle: { color: catColor(x.c) } })),
+                   label: Object.assign({ position: "right", formatter: p => cr(p.value, 1) }, lbl) }],
+      },
+    });
+    D.card(g1, {
+      title: "Sales by loyalty tier, as it was on the order date", span: 4, height: 290,
+      note: "Customer tiers change during the week (SCD Type 2), so each order uses the tier valid that day.",
+      valueFmt: v => typeof v === "number" ? cr(v) : v,
+      option: {
+        legend: false, tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => cr(v) },
+        xAxis: { type: "category", data: TIERS },
+        yAxis: { type: "value", axisLabel: { formatter: v => cr(v, 0) } },
+        series: [{ name: "Net sales", type: "bar", barMaxWidth: 46, color: PALETTE[0],
+                   data: TIERS.map(t => sales(s.filter(x => x.tier === t))),
+                   label: Object.assign({ position: "top", formatter: p => cr(p.value, 1) }, lbl) }],
+      },
+    });
+    const promos = ["None", "WINTER10", "FEST20"];
+    const promoDays = fullDays.filter(d => d >= "2026-12-05");
+    D.card(g1, {
+      title: "Promo codes from 5 Dec", span: 4, height: 290,
+      note: "A new source column that arrived mid-week; the schema change loaded without breaking the pipeline.",
+      valueFmt: v => typeof v === "number" ? fmt.num(v) : v,
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        xAxis: { type: "category", data: promoDays.map(day) },
+        yAxis: { type: "value", name: "Orders" },
+        series: promos.map((p, i) => ({ name: p === "None" ? "No code" : p, type: "bar", stack: "p", barMaxWidth: 46,
+          color: p === "None" ? MUTED : PALETTE[i], data: promoDays.map(d => orders(on(d).filter(r => r.promo === p))) })),
+      },
+    });
+    const stores = filter(ST);
+    const byStore = {};
+    for (const r of stores) { const k = r.store; byStore[k] = byStore[k] || { store: k, region: r.region, orders: 0, sales: 0 }; byStore[k].orders += r.orders; byStore[k].sales += r.sales; }
+    const top = Object.values(byStore).sort((a, b) => b.sales - a.sales).slice(0, 10);
+    D.card(g1, {
+      title: "Top 10 stores by net sales", span: 12, height: 380,
+      html: D.tableHTML({ cols: [{ name: "Store" }, { name: "Region" }, { name: "Orders", num: true, fmt: v => fmt.num(v) },
+                                 { name: "Net sales", num: true, fmt: v => cr(v) }, { name: "Average order", num: true, fmt: v => "₹" + fmt.num(v) }],
+                          rows: top.map(t => [t.store === "ONLINE" ? "Online store" : t.store, t.region, t.orders, t.sales, t.sales / t.orders]) }),
+    });
+
+    // ---------------- Page 2: Data Quality ----------------
+    const p2 = pages.quality;
+    const rec = sum(R, "received"), dup = sum(R, "duplicates");
+    const quar = sum(R, r => r.invalid_timestamp + r.missing_customer + r.invalid_quantity);
+    D.kpis(p2, [
+      { label: "Rows received", value: fmt.num(rec) },
+      { label: "Exact duplicates removed", value: fmt.num(dup) },
+      { label: "Rows quarantined", value: fmt.num(quar), spark: R.map(r => r.invalid_timestamp + r.missing_customer + r.invalid_quantity) },
+      { label: "Quarantine rate", value: fmt.pct(div(quar, rec - dup), 2) },
+      { label: "Late rows loaded to the right day", value: fmt.num(sum(R, "late")) },
+      { label: "Rows loaded to silver", value: fmt.num(sum(R, "loaded")) },
+    ]);
+    const g2 = D.grid(p2);
+    const reasons = [["invalid_timestamp", "Invalid timestamp"], ["missing_customer", "Missing customer"], ["invalid_quantity", "Zero or negative quantity"]];
+    D.card(g2, {
+      title: "Quarantined rows by reason and load day", span: 7, height: 320,
+      note: "Bad rows are kept in a quarantine table with a reason, never silently dropped. Load-level figures, not affected by the filters.",
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        xAxis: { type: "category", data: R.map(r => day(r.run_date)) },
+        yAxis: { type: "value", name: "Rows" },
+        series: reasons.map(([k, n], i) => ({ name: n, type: "bar", stack: "q", barMaxWidth: 46, color: [PALETTE[7], PALETTE[3], PALETTE[1]][i], data: R.map(r => r[k]) })),
+      },
+    });
+    D.card(g2, {
+      title: "What happened to each day's file", span: 5, height: 320,
+      html: D.tableHTML({ cols: [{ name: "Load day" }, { name: "Received", num: true }, { name: "Duplicates", num: true }, { name: "Quarantined", num: true }, { name: "Loaded", num: true }],
+        rows: R.map(r => [day(r.run_date), r.received, r.duplicates, r.invalid_timestamp + r.missing_customer + r.invalid_quantity, r.loaded])
+               .concat([["Total", rec, dup, quar, sum(R, "loaded")]]) }, v => typeof v === "number" ? fmt.num(v) : v),
+    });
+    const fx = DATA.fx;
+    D.card(g2, {
+      title: "USD to INR rate used for online USD orders", span: 6, height: 280,
+      note: "Daily rate from a REST API, joined as of the order date. Weekend days use Friday's rate.",
+      valueFmt: v => typeof v === "number" ? v.toFixed(2) : v,
+      option: {
+        legend: false, tooltip: { trigger: "axis", valueFormatter: v => "₹" + v.toFixed(4) },
+        xAxis: { type: "category", data: fx.map(f => day(f.date)) },
+        yAxis: { type: "value", scale: true, axisLabel: { formatter: v => v.toFixed(2) } },
+        series: [{ name: "Rate", type: "line", step: "end", showSymbol: true, color: PALETTE[0], data: fx.map(f => f.rate) }],
+      },
+    });
+    const late = fullDays.map(d => ({ d, on: orders(on(d).filter(r => r.arrival === "On time")), late: orders(on(d).filter(r => r.arrival === "Late")) }));
+    const lateAll = [{ d: dates[0], on: 0, late: orders(on(dates[0])) }, ...late];
+    D.card(g2, {
+      title: "Late-arriving orders, by the day they belong to", span: 6, height: 280,
+      note: "About 50 orders a day arrive in the next day's file. They are booked to their true order date, so earlier days change slightly after the next load.",
+      option: {
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        xAxis: { type: "category", data: lateAll.map(x => day(x.d)) },
+        yAxis: { type: "value", name: "Orders" },
+        series: [{ name: "Arrived late", type: "bar", barMaxWidth: 40, color: PALETTE[1], data: lateAll.map(x => x.late) }],
+      },
+    });
+
+    // ---------------- Page 3: Pipeline & Reconciliation ----------------
+    const p3 = pages.pipeline;
+    const C = DATA.checks;
+    const ok = t => D.statusBadge("good", t);
+    const g3 = D.grid(p3);
+    D.card(g3, {
+      title: "Reconciliation checks from the live run", span: 6, height: 360,
+      html: D.tableHTML({ cols: [{ name: "Check" }, { name: "Value", num: true }, { name: "Result" }],
+        rows: [["Silver orders vs warehouse fact rows", fmt.num(C.silver_rows) + " = " + fmt.num(C.warehouse_rows), ok("Match")],
+               ["Week total, lakehouse vs warehouse", inr(C.total_inr), ok("Match")],
+               ["3 Dec total vs the Power BI report", inr(C.dec3), ok("Match")],
+               ["5 Dec total after late rows from 6 Dec", inr(C.dec5), ok("Match")],
+               ["Orders dated 5 Dec, including late ones in the 6 Dec file", "4,947 rows", ok("Match")],
+               ["Pipeline fails if a check differs", "IF_Mismatch → Fail", ok("Wired")]] }, v => v),
+    });
+    const steps = [
+      ["1", "Copy daily files into the Bronze lakehouse", "Metadata-driven: one control table row per source"],
+      ["2", "Fetch the USD to INR rate", "REST call for the run date"],
+      ["3", "Clean customers (SCD Type 2)", "History kept when a loyalty tier changes"],
+      ["4", "Clean orders into Silver", "Dedupe, quarantine bad rows, convert currency, MERGE by order"],
+      ["5", "Build Gold views", "Materialized lake views for daily store sales and data quality"],
+      ["6", "Load the warehouse star", "Stored procedure loads facts and dimensions"],
+      ["7", "Reconcile", "Row counts and totals must match, or the run fails"],
+    ];
+    D.card(g3, {
+      title: "Daily pipeline, 6:00 AM India time", span: 6, height: 360,
+      html: D.tableHTML({ cols: [{ name: "#" }, { name: "Step" }, { name: "What it does" }], rows: steps }, v => v),
+    });
+    D.card(g3, {
+      title: "What was built in Fabric", span: 12, height: 420,
+      html: D.tableHTML({ cols: [{ name: "Layer" }, { name: "Fabric items" }, { name: "Purpose" }],
+        rows: [["Ingest", "LH_Source, LH_Bronze, PL_Ingest_Bronze", "Raw daily files and FX rates, copied as is"],
+               ["Transform", "LH_Curated, notebooks NB_20 to NB_22, Gold materialized lake views", "Silver tables with quality rules, Gold summaries"],
+               ["Serve", "WH_RetailPulse (dw star schema), SM_RetailPulse semantic model, RPT_Sales_Performance", "Star schema, DAX measures, 3-page Power BI report"],
+               ["Real time", "Eventstream ES_Online_Orders, Eventhouse EH_RetailPulse, Activator alert", "Live online orders in KQL, alert on payment failures"],
+               ["Orchestrate", "PL_Process_Day, PL_Master_Daily, PL_Backfill", "Daily schedule, backfill by date range"],
+               ["Govern and deploy", "Git integration, variable library, deployment pipeline to Prod", "32 items promoted from Dev to Prod"]] }, v => v),
+    });
+
+    // ---------------- headline ----------------
+    const topReg = regs[0];
+    return `<b>${cr(total)}</b> net sales from <b>${fmt.num(nOrd)}</b> orders in the week to 7 Dec.
+      ${topReg ? `${topReg.r} leads with ${cr(topReg.v, 1)}.` : ""} Every row reconciles from lakehouse to warehouse;
+      <b>${fmt.num(quar)}</b> bad rows were quarantined with a reason instead of dropped.`;
+  },
+});
+</script>
+<p class="note" style="max-width:1200px;margin:8px auto 24px;padding:0 16px;color:#5f6670;font-size:12px">Data note: rebuilt from the project's seeded generator, so every row, count and daily total matches the live Fabric warehouse. The exact USD rates for 1, 2 and 7 Dec weren't kept, so those days use one averaged rate; that moves only the small USD share of those days, and the week total still matches to the rupee. All data is synthetic. © 2026 Manikandan Gunasekaran.</p>
+</body>
+</html>

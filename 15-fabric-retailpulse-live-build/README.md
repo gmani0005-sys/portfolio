@@ -6,6 +6,8 @@ RetailPulse is a retail analytics platform that I built and ran end to end in a 
 
 Every item in [`fabric/`](fabric/) is exported by **Fabric Git integration** from the working Dev workspace: 32 items, promoted to a Prod workspace through a **deployment pipeline**.
 
+**[Open the interactive dashboard ▶](https://gmani0005-sys.github.io/portfolio/15-fabric-retailpulse/)** · **[Read the step-by-step study guide](study-guide/)**: every phase explained in plain words, with a self-test.
+
 ---
 
 ## The business problem
@@ -142,7 +144,9 @@ fabric/                                  Fabric Git-integration export (Dev work
 ├── SM_RetailPulse.SemanticModel/        TMDL: 5 tables, 4 relationships, 9 measures
 ├── RPT_Sales_Performance.Report/        3 pages, 14 visuals
 └── VL_RetailPulse.VariableLibrary/      Dev / Prod values
-tests/                                   static checks on the exported items
+study-guide/                             step-by-step walkthrough of all 10 phases, with self-tests
+scripts/build_dashboard_data.py          rebuilds the Pages dashboard data from the seeded generator
+tests/                                   static checks on the exported items and the dashboard data
 ```
 
 ## Explore or deploy it
@@ -152,7 +156,7 @@ tests/                                   static checks on the exported items
    - store the Eventstream connection string in Azure Key Vault and set `KEY_VAULT_URL` in `NB_90_Stream_Simulator`;
    - set the Activator recipient (shown as `ops-alerts@example.com`);
    - run `NB_00`, then `PL_Backfill` for a date range, and `NB_70` to build the model.
-3. Run the static checks: `pytest 15-fabric-retailpulse-live-build/tests -v` from the repository root.
+3. Run the checks: `pytest 15-fabric-retailpulse-live-build/tests -v` from the repository root. They check the exported items and that the dashboard data matches the live warehouse.
 
 > The published copy differs from the live workspace in two ways. The Eventstream connection string is read from Key Vault instead of being stored in the notebook, and the semantic model is published without row-level security roles.
 
