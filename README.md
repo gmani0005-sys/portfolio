@@ -104,7 +104,7 @@ Monthly HRIS snapshots become a **Type 2 employee dimension** through a Delta ME
 ### 15. [RetailPulse: Batch + Real-Time Retail Analytics, built in a live Fabric tenant](15-fabric-retailpulse-live-build/)
 Built and run end to end in Microsoft Fabric, then exported with Git integration (32 items). Daily store sales go through a **metadata-driven** Bronze → Silver → Gold lakehouse (quarantine with reasons, **SCD Type 2**, `MERGE` for late rows, materialized lake views) into a **Warehouse** star schema. Online orders stream through **Eventstream → Eventhouse** with a KQL update policy, a live dashboard and an **Activator** alert on payment failures. A scheduled pipeline reconciles Silver against the warehouse on every run (**0.00 difference**, idempotent reruns over 34,639 rows), a **Direct Lake** model matches the warehouse to the rupee, and a **deployment pipeline** with a variable library promotes Dev to Prod.
 
-[Interactive dashboard ▶](https://gmani0005-sys.github.io/portfolio/15-fabric-retailpulse/) · [Step-by-step study guide](15-fabric-retailpulse-live-build/study-guide/)
+[Interactive dashboard ▶](https://gmani0005-sys.github.io/portfolio/15-fabric-retailpulse/) · [Knowledge transfer document](15-fabric-retailpulse-live-build/KNOWLEDGE-TRANSFER.md)
 
 `Fabric Lakehouse` `Warehouse T-SQL` `Eventstream` `Eventhouse KQL` `Activator` `Data Factory` `Direct Lake` `TMDL` `Git integration` `Deployment pipelines`
 
