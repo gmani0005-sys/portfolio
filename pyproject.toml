@@ -11,6 +11,7 @@ testpaths = [
   "11-supply-chain-inventory/tests",
   "12-marketing-attribution/tests",
   "13-shift-command-app/tests",
+  "15-fabric-retailpulse-live-build/tests",
 ]
 pythonpath = [
   "03-fabric-retail-sales-lakehouse/src",

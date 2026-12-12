@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Warehouse",
+    "displayName": "WH_RetailPulse",
+    "description": "Star schema (dw) and control tables (ctl), loaded daily by PL_Process_Day."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "56f71dac-b210-a889-4ff0-7784fa0efb10"
+  }
+}

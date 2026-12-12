@@ -1,0 +1,115 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "SetVariable",
+        "typeProperties": {
+          "variableName": "v_run_date",
+          "value": {
+            "value": "@if(empty(pipeline().parameters.run_date), formatDateTime(addDays(convertFromUtc(utcNow(), 'India Standard Time'), -1), 'yyyy-MM-dd'), pipeline().parameters.run_date)",
+            "type": "Expression"
+          }
+        },
+        "policy": {
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "SV_Run_Date",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "bbc12ecc-d7cd-aacd-43a6-de75484b196c",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "start_date": {
+              "value": {
+                "value": "@variables('v_run_date')",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "days": {
+              "value": "1",
+              "type": "int"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_Generate",
+        "dependsOn": [
+          {
+            "activity": "SV_Run_Date",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "83c55f3f-3212-b9a6-40df-a0e672ef39e1",
+            "type": "PipelineReference"
+          },
+          "parameters": {
+            "run_date": {
+              "value": "@variables('v_run_date')",
+              "type": "Expression"
+            }
+          },
+          "waitOnCompletion": true
+        },
+        "policy": {
+          "secureInput": false
+        },
+        "name": "EX_Process_Day",
+        "dependsOn": [
+          {
+            "activity": "NB_Generate",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Fail",
+        "typeProperties": {
+          "message": {
+            "value": "@concat('Daily run failed for ', variables('v_run_date'))",
+            "type": "Expression"
+          },
+          "errorCode": "DAILY_001"
+        },
+        "name": "FAIL_Daily",
+        "dependsOn": [
+          {
+            "activity": "EX_Process_Day",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "run_date": {
+        "type": "string"
+      }
+    },
+    "variables": {
+      "v_run_date": {
+        "type": "String"
+      }
+    }
+  }
+}

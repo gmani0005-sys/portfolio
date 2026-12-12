@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "LH_Source",
+    "description": "Simulated source system files (orders, customers, stores, products). Not for reporting."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a17ccabd-dd34-ab1f-402c-e41357446d38"
+  }
+}

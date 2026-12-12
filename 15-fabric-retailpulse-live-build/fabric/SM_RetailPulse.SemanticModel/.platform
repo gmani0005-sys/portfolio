@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SM_RetailPulse",
+    "description": "RetailPulse star schema, Direct Lake on WH_RetailPulse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1fad48ad-f4af-bd85-4fc5-2b000d42da1a"
+  }
+}

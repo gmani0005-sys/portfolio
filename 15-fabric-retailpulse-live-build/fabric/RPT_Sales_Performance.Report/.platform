@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "RPT_Sales_Performance",
+    "description": "Sales performance report on SM_RetailPulse: executive overview, store performance, customer tiers."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "40cc2a98-30cd-8c5f-4f41-6ad9cd7534d6"
+  }
+}

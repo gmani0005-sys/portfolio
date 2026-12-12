@@ -1,0 +1,30 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "DF_Store_Master",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "stores": {
+      "queryId": "b8dc3815-4282-4a76-a7a1-36a1159494b3",
+      "queryName": "stores",
+      "loadEnabled": false
+    },
+    "stores_DataDestination": {
+      "queryId": "d3b15e92-02e6-4c8c-a098-dd66eaf41a85",
+      "queryName": "stores_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"2a921a06-d08c-49a4-a543-c690e62e8d51\",\"DatasourceId\":\"99ca2ced-ceca-4425-a770-1f8e9c77cb09\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}

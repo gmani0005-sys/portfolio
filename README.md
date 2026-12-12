@@ -6,7 +6,7 @@
 
 **Senior Data Analyst / Analytics Engineer · Chennai · Power BI · DAX · SQL · Python · Microsoft Fabric · Databricks · Azure Data Factory**
 
-I have 10+ years of enterprise BI experience: semantic models, KPI frameworks, data governance and end-to-end pipelines. I currently work as a freelance analytics consultant for a global industrial technology company and lead a team of three analysts. This repository shows both halves of the job: **executive reporting**, and the **data platforms** that feed it, built as code and covered by 164 automated tests.
+I have 10+ years of enterprise BI experience: semantic models, KPI frameworks, data governance and end-to-end pipelines. I currently work as a freelance analytics consultant for a global industrial technology company and lead a team of three analysts. This repository shows both halves of the job: **executive reporting**, and the **data platforms** that feed it, built as code and covered by 172 automated tests.
 
 ### Start here (2 minutes)
 
@@ -36,6 +36,7 @@ I have 10+ years of enterprise BI experience: semantic models, KPI frameworks, d
 | 12 | [Marketing Performance & Attribution](12-marketing-attribution/) | [Live dashboard](https://gmani0005-sys.github.io/portfolio/12-marketing-attribution/) · Power BI kit | ROAS, funnel, five switchable attribution models |
 | 13 | [Shift Command app](13-shift-command-app/) | [Live app](https://gmani0005-sys.github.io/portfolio/13-shift-command-app/) · **Fabric Apps + Databricks Apps** | Operational app on the semantic model, one measure catalogue for DAX and metric views |
 | 14 | [Designed Power BI reports, reviewed](14-designed-power-bi-reports/) | [Showcase](https://gmani0005-sys.github.io/portfolio/14-designed-power-bi-reports/) · **Power BI Desktop** | Four sector reports (PBIR/TMDL); DAX review; Plant OEE rebuilt on my own model |
+| 15 | [RetailPulse: batch + real-time on Fabric, built live](15-fabric-retailpulse-live-build/) | **Microsoft Fabric** (live tenant) | Medallion + Warehouse + Eventhouse/Activator, Direct Lake, Dev → Prod deployment pipeline, ₹0.00 reconciliation |
 
 ---
 
@@ -78,7 +79,7 @@ Five interactive executive dashboards that run in the browser, no Power BI licen
 
 ## Data Engineering
 
-Every engineering project (3–7) includes synthetic data, a script that runs it end to end on a laptop, and unit tests. Together with the dashboard and app projects (8–13), **164 tests** run on every push through [GitHub Actions](.github/workflows/ci.yml).
+Every engineering project (3–7) includes synthetic data, a script that runs it end to end on a laptop, and unit tests. Together with the dashboard and app projects (8–13) and RetailPulse (15), **172 tests** run on every push through [GitHub Actions](.github/workflows/ci.yml).
 
 ### 3. [Retail Sales Lakehouse on Microsoft Fabric](03-fabric-retail-sales-lakehouse/)
 Daily POS extracts move bronze → silver → gold in OneLake and are served through a **Direct Lake** semantic model. Order re-sends are deduplicated and late returns are upserted with **Delta MERGE**. Invalid lines are quarantined with a reason, and every row is accounted for. Items are in Fabric Git-integration format.
@@ -99,6 +100,11 @@ An on-prem ERP GL and the FP&A budget load into an Azure SQL finance DW through 
 Monthly HRIS snapshots become a **Type 2 employee dimension** through a Delta MERGE, with a unit test proving the incremental load equals a full rebuild. The facts give point-in-time headcount, hires, exits and trailing-12-month attrition, with names masked in Unity Catalog. ADF orchestrates SFTP → Databricks → Power BI refresh.
 
 `SCD Type 2` `Delta MERGE` `Point-in-time` `Semi-additive DAX` `Column masking` `ADF + Databricks`
+
+### 15. [RetailPulse: Batch + Real-Time Retail Analytics, built in a live Fabric tenant](15-fabric-retailpulse-live-build/)
+Built and run end to end in Microsoft Fabric, then exported with Git integration (32 items). Daily store sales go through a **metadata-driven** Bronze → Silver → Gold lakehouse (quarantine with reasons, **SCD Type 2**, `MERGE` for late rows, materialized lake views) into a **Warehouse** star schema. Online orders stream through **Eventstream → Eventhouse** with a KQL update policy, a live dashboard and an **Activator** alert on payment failures. A scheduled pipeline reconciles Silver against the warehouse on every run (**0.00 difference**, idempotent reruns over 34,639 rows), a **Direct Lake** model matches the warehouse to the rupee, and a **deployment pipeline** with a variable library promotes Dev to Prod.
+
+`Fabric Lakehouse` `Warehouse T-SQL` `Eventstream` `Eventhouse KQL` `Activator` `Data Factory` `Direct Lake` `TMDL` `Git integration` `Deployment pipelines`
 
 ---
 
@@ -138,7 +144,7 @@ Four generated three-page Power BI reports for manufacturing, finance, healthcar
 | Governance & security | Unity Catalog grants, row filters, column masks, Key Vault, managed identity |
 | Data quality | Quarantine with reasons, expectations, reconciliation checks built into pipelines |
 | DAX & Power BI | Time intelligence, rolling windows, dynamic headlines, Direct Lake, TMDL |
-| Engineering practice | Pure, testable transformation code, 164 tests in CI, infrastructure as code (DABs) |
+| Engineering practice | Pure, testable transformation code, 172 tests in CI, infrastructure as code (DABs) |
 | Architecture | Hot/warm streaming paths, ADRs, SLOs and runbooks, data contracts, replay-based evaluation |
 | Storytelling | One-line headline per page, decisions on the summary page, limitations stated openly |
 
@@ -153,7 +159,7 @@ pytest -v
 
 [LinkedIn](https://www.linkedin.com/in/manikandan-guna) · [Live gallery](https://gmani0005-sys.github.io/portfolio/) · Chennai, India · Open to Senior Data Analyst / Analytics Engineer roles (remote)
 
-> Projects 3–14 use synthetic or sample data generated by scripts or tools in each project. No client data is used.
+> Projects 3–15 use synthetic or sample data generated by scripts or tools in each project. No client data is used.
 
 ---
 

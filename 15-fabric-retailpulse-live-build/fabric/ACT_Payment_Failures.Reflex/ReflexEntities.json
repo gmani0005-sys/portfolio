@@ -1,0 +1,71 @@
+[
+  {
+    "uniqueIdentifier": "a837d504-0a45-4601-bd36-6e5e01ca0e0e",
+    "payload": {
+      "name": "NewRTDashboard_1",
+      "description": "Container Description",
+      "type": "kqlQueries"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "984e09ba-ddb1-4f96-99e9-c7eab3b8eef3",
+    "payload": {
+      "name": "EH_RetailPulse event",
+      "runSettings": {
+        "isStopped": false,
+        "executionIntervalInSeconds": 300
+      },
+      "query": {
+        "queryString": "OrdersEnriched | where event_time > ago(5m) | summarize failure_rate_pct = round(100.0 * countif(is_failed) / count(), 2)"
+      },
+      "eventhouseItem": {
+        "itemId": "67c90888-a1ca-8152-4bac-a9b498301220",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemType": "KustoDatabase"
+      },
+      "queryParameters": [],
+      "metadata": {
+        "workspaceId": "431566e6-9108-4966-8063-e7fd251007da",
+        "dashboardId": "08c9f463-c570-4865-b6a3-81a142df5ad1",
+        "visualId": "60783fe8-b8e6-4344-a02e-f6d771f0a390"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "a837d504-0a45-4601-bd36-6e5e01ca0e0e"
+      }
+    },
+    "type": "kqlSource-v1"
+  },
+  {
+    "uniqueIdentifier": "57bfc43b-a039-40bc-b57c-2f37bafd8cd2",
+    "payload": {
+      "name": "EH_RetailPulse event",
+      "parentContainer": {
+        "targetUniqueIdentifier": "a837d504-0a45-4601-bd36-6e5e01ca0e0e"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"e7b81872-bc03-4e74-b01c-20644938ff8a\",\"name\":\"SourceEventStep\",\"rows\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"984e09ba-ddb1-4f96-99e9-c7eab3b8eef3\"}],\"kind\":\"SourceReference\",\"name\":\"SourceSelector\"}]}],\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "63ed0206-61ba-4e61-bc21-8ab10ffde34c",
+    "payload": {
+      "name": "Payment failure rate above 5 percent",
+      "parentContainer": {
+        "targetUniqueIdentifier": "a837d504-0a45-4601-bd36-6e5e01ca0e0e"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"EventTrigger\",\"templateVersion\":\"1.3.1\",\"steps\":[{\"name\":\"FieldsDefaultsStep\",\"id\":\"e7d4d0fa-f79f-4d77-ae91-319fe082454f\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"57bfc43b-a039-40bc-b57c-2f37bafd8cd2\"}],\"name\":\"event\"}]}]},{\"name\":\"EventDetectStep\",\"id\":\"34bafb5f-be5e-43cd-9678-261e741e9b75\",\"rows\":[{\"name\":\"EventFieldSelector\",\"kind\":\"EventField\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"failure_rate_pct\"}]},{\"name\":\"NumberValueCondition\",\"kind\":\"NumberValueCondition\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"IsGreaterThan\"},{\"name\":\"threshold\",\"type\":\"number\",\"value\":5.0}]}]},{\"name\":\"ActStep\",\"id\":\"79eeb35e-9766-404f-bb26-30515737fc23\",\"rows\":[{\"name\":\"EmailBinding\",\"kind\":\"EmailMessage\",\"arguments\":[{\"name\":\"messageLocale\",\"type\":\"string\",\"value\":\"en-us\"},{\"name\":\"sentTo\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"ops-alerts@example.com\"}]},{\"name\":\"copyTo\",\"type\":\"array\",\"values\":[]},{\"name\":\"bCCTo\",\"type\":\"array\",\"values\":[]},{\"name\":\"subject\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"Activator alert Payment failure rate above 5 percent\"}]},{\"name\":\"headline\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"The condition for 'Payment failure rate above 5 percent' has been met\"}]},{\"name\":\"optionalMessage\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"\"}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[]}]}]}]}",
+        "settings": {
+          "shouldRun": true,
+          "shouldApplyRuleOnUpdate": false
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  }
+]

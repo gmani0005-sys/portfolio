@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_90_Stream_Simulator"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "24d8c7e0-c5ac-9aa1-4f10-efbe4df49dd5"
+  }
+}

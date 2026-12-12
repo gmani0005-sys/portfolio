@@ -1,0 +1,65 @@
+table dim_customer
+	lineageTag: 9625c870-0c96-4947-86a6-d82c539a1c3b
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		lineageTag: e19a0069-1e44-4d58-b339-a125c6159845
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+	column customer_id
+		dataType: string
+		lineageTag: b69bbc1c-c072-4447-91c1-79d87b9fb81b
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column full_name
+		dataType: string
+		lineageTag: 10ea28df-5209-49e6-9b4a-17cca9db633e
+		summarizeBy: none
+		sourceColumn: full_name
+
+	column region
+		dataType: string
+		lineageTag: 258cd52b-4904-4b82-ae2b-91c4c6613259
+		summarizeBy: none
+		sourceColumn: region
+
+	column city
+		dataType: string
+		lineageTag: fbaadc7b-1171-449b-b443-ee4f378b72a8
+		summarizeBy: none
+		sourceColumn: city
+
+	column loyalty_tier
+		dataType: string
+		lineageTag: ca8be605-6da9-4e71-be8c-fadb6c828ce8
+		summarizeBy: none
+		sourceColumn: loyalty_tier
+
+	column valid_from
+		dataType: dateTime
+		lineageTag: d8df7d0a-85b8-4bcb-9162-eed54774dd9e
+		summarizeBy: none
+		sourceColumn: valid_from
+
+	column valid_to
+		dataType: dateTime
+		lineageTag: 5c84f197-da89-4d9b-babe-74c38bf2cc23
+		summarizeBy: none
+		sourceColumn: valid_to
+
+	column is_current
+		dataType: boolean
+		lineageTag: 7ffd572e-df20-47cb-98bb-3e9a17ff0b3d
+		summarizeBy: none
+		sourceColumn: is_current
+
+	partition dim_customer = entity
+		mode: directLake
+		source
+			entityName: dim_customer
+			schemaName: dw
+			expressionSource: DatabaseQuery
+

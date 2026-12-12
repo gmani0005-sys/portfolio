@@ -1,0 +1,45 @@
+{
+  "sources": [
+    {
+      "id": "f0ea2019-45ba-4294-9dfe-06cf9f32f815",
+      "name": "webapp",
+      "type": "CustomEndpoint",
+      "properties": {}
+    }
+  ],
+  "destinations": [
+    {
+      "id": "4e5509b2-7ba4-4f46-a512-52d8990ed1b8",
+      "name": "1a79f6e1-8d8a-494f-8c40-391a268d7fd9",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "DirectIngestion",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "67c90888-a1ca-8152-4bac-a9b498301220",
+        "tableName": "OrdersRaw",
+        "connectionName": "ES_Online_Orders_izk3xg",
+        "mappingRuleName": "OrdersRaw_mapping"
+      },
+      "inputNodes": [
+        {
+          "name": "ES_Online_Orders-stream"
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "0177f61c-0c88-4710-a727-7563dd16caa9",
+      "name": "ES_Online_Orders-stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": [
+        {
+          "name": "webapp"
+        }
+      ]
+    }
+  ],
+  "operators": [],
+  "compatibilityLevel": "1.1"
+}

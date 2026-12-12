@@ -1,0 +1,41 @@
+table dim_store
+	lineageTag: 99233396-2e2f-4302-8355-bda8262ce16e
+
+	column store_id
+		dataType: string
+		isHidden
+		lineageTag: 33318130-a7bb-41be-8931-f740cba0f86e
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column store_name
+		dataType: string
+		lineageTag: 71026231-0bb8-4f84-a295-7888d751ba40
+		summarizeBy: none
+		sourceColumn: store_name
+
+	column region
+		dataType: string
+		lineageTag: cb9428bf-2e93-4918-be85-ceb285e41d8e
+		summarizeBy: none
+		sourceColumn: region
+
+	column city
+		dataType: string
+		lineageTag: 02d46522-b602-4e76-8869-6c050128cf89
+		summarizeBy: none
+		sourceColumn: city
+
+	column region_manager_email
+		dataType: string
+		lineageTag: 0819e3e0-c0f4-421f-aac3-f7302d9305a4
+		summarizeBy: none
+		sourceColumn: region_manager_email
+
+	partition dim_store = entity
+		mode: directLake
+		source
+			entityName: dim_store
+			schemaName: dw
+			expressionSource: DatabaseQuery
+

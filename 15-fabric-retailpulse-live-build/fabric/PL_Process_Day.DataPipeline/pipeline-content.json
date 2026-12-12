@@ -1,0 +1,370 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "ExecutePipeline",
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "60af9621-bc30-9eea-4938-91445d7fb42b",
+            "type": "PipelineReference"
+          },
+          "parameters": {
+            "run_date": {
+              "value": "@pipeline().parameters.run_date",
+              "type": "Expression"
+            }
+          },
+          "waitOnCompletion": true
+        },
+        "policy": {
+          "secureInput": false
+        },
+        "name": "EX_Ingest",
+        "dependsOn": []
+      },
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@createArray('orders','customers','products','fx')",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "c415d5c1-df48-87b9-4c4b-85ed74f9345e",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "source_name": {
+                    "value": {
+                      "value": "@item()",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "run_date": {
+                    "value": {
+                      "value": "@pipeline().parameters.run_date",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "NB_Bronze",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "FE_Bronze",
+        "dependsOn": [
+          {
+            "activity": "EX_Ingest",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "f3bc28c3-313b-baf7-4219-997425754ed7",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "run_date": {
+              "value": {
+                "value": "@pipeline().parameters.run_date",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_Reference",
+        "dependsOn": [
+          {
+            "activity": "FE_Bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "3801fc9f-6b3d-ba2c-4547-9f259ea12521",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "run_date": {
+              "value": {
+                "value": "@pipeline().parameters.run_date",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_Customers",
+        "dependsOn": [
+          {
+            "activity": "NB_Reference",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "c4d8468c-10f4-a413-4cd6-1326761a3fcb",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "run_date": {
+              "value": {
+                "value": "@pipeline().parameters.run_date",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_Orders",
+        "dependsOn": [
+          {
+            "activity": "NB_Customers",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "IfCondition",
+        "typeProperties": {
+          "expression": {
+            "value": "@greater(mul(int(json(activity('NB_Orders').output.result.exitValue).quarantined), 100), mul(int(json(activity('NB_Orders').output.result.exitValue).good), pipeline().libraryVariables.reject_threshold_pct))",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "type": "SetVariable",
+              "typeProperties": {
+                "variableName": "v_reject_warning",
+                "value": {
+                  "value": "@concat('More than ', string(pipeline().libraryVariables.reject_threshold_pct), '% of orders were quarantined on ', pipeline().parameters.run_date)",
+                  "type": "Expression"
+                }
+              },
+              "policy": {
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "SV_Reject_Warning",
+              "dependsOn": []
+            }
+          ],
+          "ifFalseActivities": []
+        },
+        "name": "IF_High_Rejects",
+        "dependsOn": [
+          {
+            "activity": "NB_Orders",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "0360654d-9d3d-90c2-4a58-43826583f66d",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_Gold",
+        "dependsOn": [
+          {
+            "activity": "NB_Orders",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[dw].[usp_load_star]",
+          "storedProcedureParameters": {
+            "run_date": {
+              "value": {
+                "value": "@pipeline().parameters.run_date",
+                "type": "Expression"
+              },
+              "type": "String"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "WH_RetailPulse",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "56f71dac-b210-a889-4ff0-7784fa0efb10",
+              "endpoint": "dhdg7dnmmequxifuq2pdn2zqzy-4ztbkqyisftetadd476skeah3i.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "SP_Load_Star",
+        "dependsOn": [
+          {
+            "activity": "NB_Gold",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Script",
+        "typeProperties": {
+          "scripts": [
+            {
+              "text": "SELECT CAST(ABS((SELECT SUM(sales_inr) FROM dw.fact_sales) - (SELECT SUM(gross_amount_inr) FROM LH_Curated.silver.sales_orders)) AS DECIMAL(18,2)) AS diff;",
+              "type": "Query"
+            }
+          ],
+          "scriptBlockExecutionTimeout": "02:00:00"
+        },
+        "linkedService": {
+          "name": "WH_RetailPulse",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "56f71dac-b210-a889-4ff0-7784fa0efb10",
+              "endpoint": "dhdg7dnmmequxifuq2pdn2zqzy-4ztbkqyisftetadd476skeah3i.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "SC_Reconcile",
+        "dependsOn": [
+          {
+            "activity": "SP_Load_Star",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "IfCondition",
+        "typeProperties": {
+          "expression": {
+            "value": "@greater(float(activity('SC_Reconcile').output.resultSets[0].rows[0].diff), 1)",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "type": "Fail",
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Reconciliation failed for ', pipeline().parameters.run_date, ': diff = ', string(activity('SC_Reconcile').output.resultSets[0].rows[0].diff))",
+                  "type": "Expression"
+                },
+                "errorCode": "RECON_001"
+              },
+              "name": "FAIL_Reconcile",
+              "dependsOn": []
+            }
+          ],
+          "ifFalseActivities": []
+        },
+        "name": "IF_Mismatch",
+        "dependsOn": [
+          {
+            "activity": "SC_Reconcile",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "run_date": {
+        "type": "string",
+        "defaultValue": "2026-12-05"
+      }
+    },
+    "libraryVariables": {
+      "reject_threshold_pct": {
+        "type": "Int",
+        "variableName": "reject_threshold_pct",
+        "libraryName": "VL_RetailPulse"
+      }
+    },
+    "variables": {
+      "v_reject_warning": {
+        "type": "String"
+      }
+    }
+  }
+}

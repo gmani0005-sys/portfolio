@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventhouse",
+    "displayName": "EH_RetailPulse",
+    "description": "EH_RetailPulse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e7135069-effe-baaf-4ca6-d58014d2199d"
+  }
+}

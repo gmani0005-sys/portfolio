@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_70_Create_Semantic_Model",
+    "description": "Admin and model setup notebook: Create Semantic Model."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a3c8e301-ac81-8656-4264-cda5f29a1f22"
+  }
+}

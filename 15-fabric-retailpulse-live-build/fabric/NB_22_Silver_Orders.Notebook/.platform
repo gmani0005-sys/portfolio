@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_22_Silver_Orders",
+    "description": "Silver layer notebook: Silver Orders."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c4d8468c-10f4-a413-4cd6-1326761a3fcb"
+  }
+}

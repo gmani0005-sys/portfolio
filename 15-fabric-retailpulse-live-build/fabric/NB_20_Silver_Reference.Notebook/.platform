@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_20_Silver_Reference",
+    "description": "Silver layer notebook: Silver Reference."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f3bc28c3-313b-baf7-4219-997425754ed7"
+  }
+}

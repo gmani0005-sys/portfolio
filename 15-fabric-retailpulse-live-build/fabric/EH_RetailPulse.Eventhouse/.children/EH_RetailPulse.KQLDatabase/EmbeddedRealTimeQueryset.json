@@ -1,0 +1,28 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "bcf38067-e1db-42d1-98c8-bc6f89a4b53c",
+        "clusterUri": "https://trd-yc1p5zsjmwhh4j8jfw.z3.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "98301220-a9b4-4bac-8152-a1ca67c90888"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "8ed4705d-1cd7-4fc0-8319-bce2fe1d9959",
+        "content": "union withsource=T OrdersRaw, OrdersEnriched | summarize n = count(), latest = max(event_time) by T",
+        "title": "Tab",
+        "dataSourceId": "bcf38067-e1db-42d1-98c8-bc6f89a4b53c"
+      },
+      {
+        "id": "6708bcaf-aa69-48a3-ba9f-b0775bbe85ce",
+        "content": "OrdersRaw\n| getschema\n| project ColumnName, ColumnType",
+        "title": "",
+        "dataSourceId": "bcf38067-e1db-42d1-98c8-bc6f89a4b53c"
+      }
+    ],
+    "querysetType": "Embedded"
+  }
+}

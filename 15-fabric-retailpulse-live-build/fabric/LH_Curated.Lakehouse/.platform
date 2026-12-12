@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "LH_Curated",
+    "description": "Silver (cleaned, conformed) and Gold (business-ready) Delta tables."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a1dccc9d-dc92-a661-4ead-848397237340"
+  }
+}

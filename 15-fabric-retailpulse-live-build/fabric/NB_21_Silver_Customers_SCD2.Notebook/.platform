@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_21_Silver_Customers_SCD2",
+    "description": "Silver layer notebook: Silver Customers SCD2."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3801fc9f-6b3d-ba2c-4547-9f259ea12521"
+  }
+}

@@ -1,0 +1,35 @@
+table dim_product
+	lineageTag: ebcf0d3c-b330-4f9b-b984-39cbdf47aa5d
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: 1044b1bf-aeab-4de8-9575-e3a1c472c5a3
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		lineageTag: a30ff162-039e-4e64-be9c-b2031cf3f394
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		lineageTag: fc63e658-713d-42b1-aebc-cfea540f4d2a
+		summarizeBy: none
+		sourceColumn: category
+
+	column list_price_inr
+		dataType: decimal
+		lineageTag: c4cfa396-be80-4f32-a9b4-e5082db73224
+		summarizeBy: none
+		sourceColumn: list_price_inr
+
+	partition dim_product = entity
+		mode: directLake
+		source
+			entityName: dim_product
+			schemaName: dw
+			expressionSource: DatabaseQuery
+

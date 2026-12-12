@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_10_Bronze_Load",
+    "description": "Bronze layer notebook: Bronze Load."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c415d5c1-df48-87b9-4c4b-85ed74f9345e"
+  }
+}

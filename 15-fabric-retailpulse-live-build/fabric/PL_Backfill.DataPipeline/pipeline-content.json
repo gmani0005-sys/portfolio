@@ -1,0 +1,51 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@range(0, add(div(sub(ticks(pipeline().parameters.end_date), ticks(pipeline().parameters.start_date)), 864000000000), 1))",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "ExecutePipeline",
+              "typeProperties": {
+                "pipeline": {
+                  "referenceName": "83c55f3f-3212-b9a6-40df-a0e672ef39e1",
+                  "type": "PipelineReference"
+                },
+                "parameters": {
+                  "run_date": {
+                    "value": "@formatDateTime(addDays(pipeline().parameters.start_date, item()), 'yyyy-MM-dd')",
+                    "type": "Expression"
+                  }
+                },
+                "waitOnCompletion": true
+              },
+              "policy": {
+                "secureInput": false
+              },
+              "name": "EX_Process_Day",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "FE_Days",
+        "dependsOn": []
+      }
+    ],
+    "parameters": {
+      "start_date": {
+        "type": "string",
+        "defaultValue": "2026-12-01"
+      },
+      "end_date": {
+        "type": "string",
+        "defaultValue": "2026-12-03"
+      }
+    }
+  }
+}

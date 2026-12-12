@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_00_Generate_Source_Data",
+    "description": "Source data generation notebook: Generate Source Data."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bbc12ecc-d7cd-aacd-43a6-de75484b196c"
+  }
+}

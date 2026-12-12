@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventstream",
+    "displayName": "ES_Online_Orders",
+    "description": "Streams web app order events to the eventhouse and LH_Bronze."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "06c94d7c-6966-8e17-42a5-a8dffb6bc745"
+  }
+}

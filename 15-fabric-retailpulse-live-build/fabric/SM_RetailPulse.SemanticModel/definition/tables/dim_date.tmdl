@@ -1,0 +1,61 @@
+table dim_date
+	lineageTag: bc720f9f-10f7-4c0a-a00d-b7b982c673fb
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 404a6e38-e6f7-4e37-804d-cc71e61491c1
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column date
+		dataType: dateTime
+		isKey
+		lineageTag: ee69afa2-2f5a-4c2c-8540-6158bb0d6bb4
+		summarizeBy: none
+		sourceColumn: date
+
+	column year
+		dataType: int64
+		lineageTag: 32c3f3a3-7b57-4963-999a-fac9b49b743d
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		lineageTag: 7c712f2b-2fcd-4bdf-b5d1-69044cf58886
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column month
+		dataType: int64
+		lineageTag: 906a4713-40f6-4a5e-b63a-cd4f121e78b9
+		summarizeBy: none
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		lineageTag: 6bc9abdc-511c-4316-afb4-f39d0019e0b4
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column day_name
+		dataType: string
+		lineageTag: d45767fd-9fec-4972-9852-b82b74376970
+		summarizeBy: none
+		sourceColumn: day_name
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: 39a5110c-3300-4627-9d71-8507c5624f72
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: dw
+			expressionSource: DatabaseQuery
+

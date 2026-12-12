@@ -1,0 +1,235 @@
+{
+  "schema_version": 93,
+  "flavor": "RTDashboard_Regular",
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "minRefreshRate": "30s",
+    "fallbackRefreshRate": "5m",
+    "minRefreshRate_V2": "30s",
+    "minRefreshRate_V3": "30s"
+  },
+  "tiles": [
+    {
+      "id": "7a26e34f-dfae-42ba-80b6-794767aafd60",
+      "title": "Orders per minute",
+      "visualType": "timechart",
+      "pageId": "202b979f-237f-4d33-8f7a-ee3ac9e13717",
+      "layout": {
+        "x": 6,
+        "y": 0,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "9e469bf4-9541-4a5e-874b-4ae8b014d004"
+      },
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "seriesColors": {},
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumnTitle": "",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "xAxisScale": "linear",
+        "verticalLine": "",
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "forceAxisTicks": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "60783fe8-b8e6-4344-a02e-f6d771f0a390",
+      "title": "Failure rate, last 5 min (%)",
+      "visualType": "card",
+      "pageId": "202b979f-237f-4d33-8f7a-ee3ac9e13717",
+      "layout": {
+        "x": 15,
+        "y": 0,
+        "width": 3,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "27ffda78-705a-4618-8905-fb851cb3e06f"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": null,
+        "colorRulesDisabled": false,
+        "colorRules": []
+      }
+    },
+    {
+      "id": "f158001f-8c53-4750-9f4d-327f6c4f646d",
+      "title": "Revenue by payment method (INR)",
+      "visualType": "bar",
+      "pageId": "202b979f-237f-4d33-8f7a-ee3ac9e13717",
+      "layout": {
+        "x": 0,
+        "y": 7,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "fd20e633-280b-42c0-8b32-775cf1d1ffbe"
+      },
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "seriesColors": {},
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumnTitle": "",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "xAxisScale": "linear",
+        "verticalLine": "",
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "forceAxisTicks": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "f487b486-103e-40bf-914f-685dd4e70e53",
+      "title": "Top cities",
+      "visualType": "table",
+      "pageId": "202b979f-237f-4d33-8f7a-ee3ac9e13717",
+      "layout": {
+        "x": 15,
+        "y": 3,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "3fa74312-49c7-4276-9d36-5e60450f09ad"
+      },
+      "visualOptions": {
+        "table__enableRenderLinks": true,
+        "colorRulesDisabled": true,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": [],
+        "table__renderLinks": [],
+        "colorRules": []
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "39bfeb9a-8d84-41a0-b6fb-95db807eecdf",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "2a110d11-ff4b-4fae-8edf-1fbb0550cf1b",
+      "kind": "kusto-trident",
+      "clusterUri": "",
+      "databaseArtifactId": "98301220-a9b4-4bac-8152-a1ca67c90888",
+      "database": "67c90888-a1ca-8152-4bac-a9b498301220",
+      "workspace": "00000000-0000-0000-0000-000000000000",
+      "name": "EH_RetailPulse"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "202b979f-237f-4d33-8f7a-ee3ac9e13717"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "2a110d11-ff4b-4fae-8edf-1fbb0550cf1b"
+      },
+      "text": "OrdersPerMinute | where window between (_startTime .. _endTime) | summarize orders = sum(orders) by window | order by window asc",
+      "id": "9e469bf4-9541-4a5e-874b-4ae8b014d004",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "2a110d11-ff4b-4fae-8edf-1fbb0550cf1b"
+      },
+      "text": "OrdersEnriched | where event_time > ago(5m) | summarize failure_rate_pct = round(100.0 * countif(is_failed) / count(), 2)",
+      "id": "27ffda78-705a-4618-8905-fb851cb3e06f",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "2a110d11-ff4b-4fae-8edf-1fbb0550cf1b"
+      },
+      "text": "OrdersPerMinute | where window between (_startTime .. _endTime) | summarize revenue_inr = round(sum(revenue_inr), 0) by payment_method | order by revenue_inr desc",
+      "id": "fd20e633-280b-42c0-8b32-775cf1d1ffbe",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "2a110d11-ff4b-4fae-8edf-1fbb0550cf1b"
+      },
+      "text": "OrdersEnriched | where event_time between (_startTime .. _endTime) | summarize orders = count(), revenue_inr = round(sum(amount_inr), 0), failed = countif(is_failed) by city | top 8 by orders desc",
+      "id": "3fa74312-49c7-4276-9d36-5e60450f09ad",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    }
+  ],
+  "embeddedApps": []
+}

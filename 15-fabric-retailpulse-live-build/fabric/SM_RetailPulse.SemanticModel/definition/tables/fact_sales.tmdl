@@ -1,0 +1,139 @@
+table fact_sales
+	lineageTag: b578bc7e-afe8-4bf3-ae12-48ee82e69009
+
+	measure 'Sales INR' = SUM ( fact_sales[sales_inr] )
+		formatString: #,0.00
+		displayFolder: Measures
+		lineageTag: eda5c806-f386-4909-9530-0bc319b244d5
+
+	measure Orders = DISTINCTCOUNT ( fact_sales[order_id] )
+		formatString: #,0
+		displayFolder: Measures
+		lineageTag: 5c6d42e9-58f5-4fb0-8bbb-508c0996bac0
+
+	measure Units = SUM ( fact_sales[quantity] )
+		formatString: #,0
+		displayFolder: Measures
+		lineageTag: d746ffed-462b-4bd2-bc5e-7cdd466927d6
+
+	measure 'Avg Order Value' = DIVIDE ( [Sales INR], [Orders] )
+		formatString: #,0.00
+		displayFolder: Measures
+		lineageTag: 8ed3b285-6144-4554-951a-ce8fd5c1dc5e
+
+	measure 'Sales MTD' = TOTALMTD ( [Sales INR], dim_date[date] )
+		formatString: #,0.00
+		displayFolder: Measures
+		lineageTag: d1b326ee-0061-4cdc-9e87-49e272213945
+
+	measure 'Sales 7D Avg' = AVERAGEX ( DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -7, DAY ), [Sales INR] )
+		formatString: #,0.00
+		displayFolder: Measures
+		lineageTag: ec9c3f51-6be3-46b3-a979-f33397ce78dd
+
+	measure 'Online Share %' = DIVIDE ( CALCULATE ( [Sales INR], fact_sales[channel] = "Online" ), [Sales INR] )
+		formatString: 0.0%
+		displayFolder: Measures
+		lineageTag: f6bb2070-107c-47ed-9bc4-debc01fb537d
+
+	measure 'USD Sales Share %' = DIVIDE ( CALCULATE ( [Sales INR], fact_sales[currency] = "USD" ), [Sales INR] )
+		formatString: 0.0%
+		displayFolder: Measures
+		lineageTag: 0bc1a833-790b-4e36-ac22-7c905a5b63c9
+
+	measure 'Unmatched Customer Sales' = CALCULATE ( [Sales INR], dim_customer[customer_sk] = -1 )
+		formatString: #,0.00
+		displayFolder: Measures
+		lineageTag: 180fae6c-01e1-41c0-a8df-bc828795910b
+
+	column order_id
+		dataType: string
+		lineageTag: 0a4ea93d-1c34-4f83-8869-f0968b176da6
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 63719e53-109a-42ec-a49f-df248a92338e
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column store_id
+		dataType: string
+		isHidden
+		lineageTag: 7aebc206-20fd-4260-809b-818f7b7ed7f0
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: df10f8ed-b515-4342-82cf-623815f99748
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		lineageTag: d1b50c33-5ff3-4105-bd21-a9f287030bbe
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+	column channel
+		dataType: string
+		lineageTag: 24fff6c7-2da9-42d5-9d28-8943e1c248e1
+		summarizeBy: none
+		sourceColumn: channel
+
+	column currency
+		dataType: string
+		lineageTag: 72343dc6-f0e3-40d4-ad82-529ec5bc88a3
+		summarizeBy: none
+		sourceColumn: currency
+
+	column promo_code
+		dataType: string
+		lineageTag: f43ada5e-e3ac-4e23-9c1a-8973b7126564
+		summarizeBy: none
+		sourceColumn: promo_code
+
+	column quantity
+		dataType: int64
+		isHidden
+		lineageTag: eccebfb2-ee8a-4e1f-80a7-f053a500b538
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column gross_amount
+		dataType: decimal
+		lineageTag: e56df57d-c5f9-478c-aae5-50563c878606
+		summarizeBy: none
+		sourceColumn: gross_amount
+
+	column fx_rate_used
+		dataType: decimal
+		lineageTag: 88c90478-8743-46ad-a3a0-99dbebbaf58d
+		summarizeBy: none
+		sourceColumn: fx_rate_used
+
+	column sales_inr
+		dataType: decimal
+		isHidden
+		lineageTag: d494d4ea-2035-4eed-af79-06b141e500a4
+		summarizeBy: none
+		sourceColumn: sales_inr
+
+	column load_date
+		dataType: dateTime
+		lineageTag: 953a5b8a-8a1b-407e-9068-1ae118f3d3db
+		summarizeBy: none
+		sourceColumn: load_date
+
+	partition fact_sales = entity
+		mode: directLake
+		source
+			entityName: fact_sales
+			schemaName: dw
+			expressionSource: DatabaseQuery
+

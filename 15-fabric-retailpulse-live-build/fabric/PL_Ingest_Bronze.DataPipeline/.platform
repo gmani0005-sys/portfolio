@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_Ingest_Bronze",
+    "description": "Copies one day's source files into LH_Bronze."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "60af9621-bc30-9eea-4938-91445d7fb42b"
+  }
+}

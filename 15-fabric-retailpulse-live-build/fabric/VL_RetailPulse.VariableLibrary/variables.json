@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/variables/1.0.0/schema.json",
+  "variables": [
+    {
+      "name": "alert_email",
+      "note": "Where pipeline alerts go",
+      "type": "String",
+      "value": ""
+    },
+    {
+      "name": "reject_threshold_pct",
+      "note": "Max quarantined % before a warning",
+      "type": "Integer",
+      "value": 5
+    }
+  ]
+}

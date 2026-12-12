@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_Process_Day",
+    "description": "Processes one day end to end: Bronze, Silver, Gold, star load, reconciliation."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "83c55f3f-3212-b9a6-40df-a0e672ef39e1"
+  }
+}
