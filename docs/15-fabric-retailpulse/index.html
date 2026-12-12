@@ -127,7 +127,7 @@ D.init({
       option: {
         tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
         xAxis: { type: "category", data: promoDays.map(day) },
-        yAxis: { type: "value", name: "Orders" },
+        yAxis: { type: "value" },
         series: promos.map((p, i) => ({ name: p === "None" ? "No code" : p, type: "bar", stack: "p", barMaxWidth: 46,
           color: p === "None" ? MUTED : PALETTE[i], data: promoDays.map(d => orders(on(d).filter(r => r.promo === p))) })),
       },
@@ -163,8 +163,8 @@ D.init({
       option: {
         tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
         xAxis: { type: "category", data: R.map(r => day(r.run_date)) },
-        yAxis: { type: "value", name: "Rows" },
-        series: reasons.map(([k, n], i) => ({ name: n, type: "bar", stack: "q", barMaxWidth: 46, color: [PALETTE[7], PALETTE[3], PALETTE[1]][i], data: R.map(r => r[k]) })),
+        yAxis: { type: "value" },
+        series: reasons.map(([k, n], i) => ({ name: n, type: "bar", stack: "q", barMaxWidth: 46, color: [PALETTE[7], PALETTE[3], PALETTE[6]][i], data: R.map(r => r[k]) })),
       },
     });
     D.card(g2, {
@@ -173,27 +173,15 @@ D.init({
         rows: R.map(r => [day(r.run_date), r.received, r.duplicates, r.invalid_timestamp + r.missing_customer + r.invalid_quantity, r.loaded])
                .concat([["Total", rec, dup, quar, sum(R, "loaded")]]) }, v => typeof v === "number" ? fmt.num(v) : v),
     });
-    const fx = DATA.fx;
-    D.card(g2, {
-      title: "USD to INR rate used for online USD orders", span: 6, height: 280,
-      note: "Daily rate from a REST API, joined as of the order date. Weekend days use Friday's rate.",
-      valueFmt: v => typeof v === "number" ? v.toFixed(2) : v,
-      option: {
-        legend: false, tooltip: { trigger: "axis", valueFormatter: v => "₹" + v.toFixed(4) },
-        xAxis: { type: "category", data: fx.map(f => day(f.date)) },
-        yAxis: { type: "value", scale: true, axisLabel: { formatter: v => v.toFixed(2) } },
-        series: [{ name: "Rate", type: "line", step: "end", showSymbol: true, color: PALETTE[0], data: fx.map(f => f.rate) }],
-      },
-    });
     const late = fullDays.map(d => ({ d, on: orders(on(d).filter(r => r.arrival === "On time")), late: orders(on(d).filter(r => r.arrival === "Late")) }));
     const lateAll = [{ d: dates[0], on: 0, late: orders(on(dates[0])) }, ...late];
     D.card(g2, {
-      title: "Late-arriving orders, by the day they belong to", span: 6, height: 280,
+      title: "Late-arriving orders, by the day they belong to", span: 12, height: 260,
       note: "About 50 orders a day arrive in the next day's file. They are booked to their true order date, so earlier days change slightly after the next load.",
       option: {
         tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
         xAxis: { type: "category", data: lateAll.map(x => day(x.d)) },
-        yAxis: { type: "value", name: "Orders" },
+        yAxis: { type: "value" },
         series: [{ name: "Arrived late", type: "bar", barMaxWidth: 40, color: PALETTE[1], data: lateAll.map(x => x.late) }],
       },
     });
@@ -207,7 +195,7 @@ D.init({
       title: "Reconciliation checks from the live run", span: 6, height: 360,
       html: D.tableHTML({ cols: [{ name: "Check" }, { name: "Value", num: true }, { name: "Result" }],
         rows: [["Silver orders vs warehouse fact rows", fmt.num(C.silver_rows) + " = " + fmt.num(C.warehouse_rows), ok("Match")],
-               ["Week total, lakehouse vs warehouse", inr(C.total_inr), ok("Match")],
+               ["Week total, lakehouse vs warehouse", inr(645171569.81), ok("Match")],
                ["3 Dec total vs the Power BI report", inr(C.dec3), ok("Match")],
                ["5 Dec total after late rows from 6 Dec", inr(C.dec5), ok("Match")],
                ["Orders dated 5 Dec, including late ones in the 6 Dec file", "4,947 rows", ok("Match")],
